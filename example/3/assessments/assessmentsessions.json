@@ -1,0 +1,226 @@
+[
+  {
+    "_id": "6af1c51f9f79ef6b8f090cce",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 9/11/2026",
+    "status": "completed",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": true,
+        "gameSessionId": "6af1c89ba1561aaf74ef946d"
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": true,
+        "gameSessionId": "6af1c814a1561aaf74ef9430"
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": true,
+        "gameSessionId": "6af1c787a1561aaf74ef9422"
+      },
+      {
+        "gameType": "shape_tracing",
+        "completed": true,
+        "gameSessionId": "6af1c7079f79ef6b8f090cda"
+      }
+    ],
+    "createdAt": "2026-11-09T13:05:35.579Z",
+    "updatedAt": "2026-11-09T13:20:35.211Z",
+    "__v": 0,
+    "clinicalTestSessionId": "6af1c6469f79ef6b8f090cd2",
+    "clinicalMetrics": {
+      "gross_mouthScore": 2,
+      "gross_topHeadScore": 3,
+      "gross_behindHeadScore": 3,
+      "gross_totalScore": 8,
+      "gross_avgLatency_ms": 3575.6666666666665,
+      "gross_compensationCount": 0,
+      "gross_avgCompletionTime_ms": 2802,
+      "gross_avgVelocity": 0.27,
+      "gross_peakVelocity": 7.87,
+      "gross_trajectorySmoothness": 0.54,
+      "gross_correctiveMovements": 24,
+      "transfer_blocksTransferred": 6,
+      "transfer_aratProxyScore": 1,
+      "transfer_avgPickTime_ms": 4549.333333333333,
+      "transfer_avgDropTime_ms": 5407.666666666667,
+      "transfer_avgCompletionTime_ms": 9957,
+      "transfer_avgVelocity": 0.32,
+      "transfer_peakVelocity": 3.14,
+      "transfer_trajectorySmoothness": 0.22,
+      "transfer_correctiveMovements": 303,
+      "transfer_missCount": 1,
+      "transfer_elbowAngle_mean": 71.83333333333333,
+      "transfer_shoulderAngle_mean": 89,
+      "pinch_handOpenSuccess": true,
+      "pinch_handOpenSpread": 0.214418645140566,
+      "pinch_indexScore": 3,
+      "pinch_middleScore": 3,
+      "pinch_ringScore": 3,
+      "pinch_pinkyScore": 3,
+      "pinch_totalScore": 15,
+      "pinch_avgCompletionTime_ms": 4944,
+      "pinch_avgVelocity": 0.28,
+      "pinch_trajectorySmoothness": 0.2,
+      "pinch_correctiveMovements": 100,
+      "reaction_avgRT_ms": 2801.3,
+      "reaction_medianRT_ms": 1701,
+      "reaction_p90RT_ms": 5890,
+      "reaction_avgCompletionTime_ms": 2098,
+      "reaction_avgVelocity": 0.3,
+      "reaction_peakVelocity": 23.27,
+      "reaction_hitAccuracy": 1,
+      "reaction_movementJerk": 99.2736,
+      "reaction_smoothnessScore": 0.53,
+      "reaction_correctiveMovements": 196,
+      "reaction_reactionScore": 0.14,
+      "rom_maxShoulderAbduction": 180,
+      "rom_maxElbowExtension": 180,
+      "rom_maxVerticalAngle": 180,
+      "rom_avgVelocity": 314,
+      "rom_peakVelocity": 10108,
+      "rom_trajectoryJerk": 0.95,
+      "rom_trajectorySmoothness": 0.21,
+      "rom_correctiveMovements": 90,
+      "rom_sweepDuration_ms": 89000,
+      "rom_totalScore": 8,
+      "clinical_overallScore": 69,
+      "clinical_uncappedScore": 2937
+    },
+    "completedAt": "2026-11-09T13:20:35.210Z",
+    "gameMetrics": {
+      "piano_avgRT": 1.9,
+      "piano_medianRT": 1.9,
+      "piano_p90RT": 3,
+      "piano_accurcy": 0.5,
+      "piano_bilateralScore": null,
+      "piano_rt_thumb": null,
+      "piano_rt_index": null,
+      "piano_rt_middle": null,
+      "piano_rt_ring": null,
+      "piano_rt_pinky": null,
+      "reach_successRate": 0.6,
+      "reach_avgTrialDuration": 0.007666666666666666,
+      "reach_aratScore": 1.2,
+      "reach_avgElbowAngle": 93,
+      "reach_avgShoulderAngle": 135.5,
+      "reach_avgVerticalAngle": 79.0625,
+      "reach_workspaceArea": 0.5969623370336047,
+      "trace_boardCompletion": 0.14285714285714285,
+      "trace_boardTraceQuality": 98.81818181818181,
+      "trace_boardSuccessRate": 0.09090909090909091,
+      "trace_shapeCompletion": null,
+      "trace_shapeAccuracy": null,
+      "trace_combinedPrecision": 98.81818181818181,
+      "engage_totalDuration_min": null,
+      "engage_gamesCompleted": 4,
+      "engage_totalScore": 145,
+      "engage_avgFps": null,
+      "summary_motorFunction": 3459,
+      "summary_reaction": 100,
+      "summary_coordination": 35,
+      "summary_overall": 1198,
+      "summary_uncappedScore": 1020862
+    },
+    "overallScore": 634,
+    "overallUncappedScore": 1023799
+  },
+  {
+    "_id": "6af33c4f0258de9572d76b23",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 11/10/2026",
+    "status": "in_progress",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": false,
+        "gameSessionId": null
+      }
+    ],
+    "createdAt": "2026-11-10T15:46:23.150Z",
+    "updatedAt": "2026-11-10T15:46:23.150Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af33ca80258de9572d76b5b",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 11/10/2026",
+    "status": "in_progress",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": true,
+        "gameSessionId": "6af33cff87008e742485ddd3"
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": true,
+        "gameSessionId": "6af33ead0258de9572d76c0b"
+      },
+      {
+        "gameType": "shape_tracing",
+        "completed": false,
+        "gameSessionId": null
+      }
+    ],
+    "createdAt": "2026-11-10T15:47:52.253Z",
+    "updatedAt": "2026-11-10T15:56:33.532Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af33f560258de9572d76c21",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 11/10/2026",
+    "status": "in_progress",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "shape_tracing",
+        "completed": true,
+        "gameSessionId": "6af33f830258de9572d76ca0"
+      }
+    ],
+    "createdAt": "2026-11-10T15:59:18.938Z",
+    "updatedAt": "2026-11-10T16:00:05.042Z",
+    "__v": 0
+  }
+]

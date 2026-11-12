@@ -1,12 +1,12 @@
 # LimbPlay Data Pipeline & Daily Export Protocol
 
-This document provides complete persistent context, schema definitions, completeness verification criteria, and execution instructions for exporting, validating, and managing clinical study datasets for **Patient 1** (`patient1@demo.com`) and **Patient 2** (`patient2@demo.com`).
+This document provides complete persistent context, schema definitions, completeness verification criteria, and execution instructions for exporting, validating, and managing clinical study datasets for **Patient 1** (`patient1@demo.com`), **Patient 2** (`patient2@demo.com`), **Patient 3** (`patient3@demo.com`), and **Patient 4** (`patient4@demo.com`).
 
 ---
 
 ## 1. Directory Structure
 
-Inside `example/`, data is segregated into numbered folders (`1/` and `2/`, also mirrored under `patient1/` and `patient2/`):
+Inside `example/`, data is segregated into numbered folders (`1/`, `2/`, `3/`, `4/`, also mirrored under `patient1/`, `patient2/`, `patient3/`, `patient4/`):
 
 ```
 example/
@@ -15,25 +15,10 @@ example/
 ├── TrackB_Kinematics_Matrix_Left_2026-11-04.csv  <-- Reference baseline CSV
 ├── TrackB_Kinematics_Matrix_Left_2026-11-04.json <-- Reference baseline JSON
 │
-├── 1/ (or patient1/)
-│   ├── games/                                 <-- Track A Game kinematic sessions
-│   │   ├── pianosessions.json                 <-- Piano reaction, laptop & mobile finger kinematics
-│   │   ├── boarddrawingsessions.json          <-- Board drawing / shape tracer sessions & 300 coords
-│   │   ├── boarddrawinggames.json             <-- Game attempt tracking & total score
-│   │   ├── boarddrawingtries.json             <-- Per-shape tries (circle, square, spiral, etc.)
-│   │   ├── fruitbasketsessions.json           <-- Arm Orchard gross arm reaching & coordinates
-│   │   └── patientgameconfigs.json            <-- Doctor-prescribed zones & parameters
-│   └── assessments/                           <-- Track B Clinical Assessments
-│       ├── assessmentsessions.json            <-- Top-level assessment container records
-│       ├── clinicaltestsessions.json          <-- Complete 5-test clinical kinematic records
-│       ├── TrackB_Kinematics_Matrix_Left_YYYY-MM-DD.json  <-- Formatted matrix report (JSON)
-│       ├── TrackB_Kinematics_Matrix_Left_YYYY-MM-DD.csv   <-- Formatted matrix report (CSV)
-│       ├── TrackB_Kinematics_Matrix_Latest.json           <-- Symlink/copy to most recent JSON
-│       └── TrackB_Kinematics_Matrix_Latest.csv            <-- Symlink/copy to most recent CSV
-│
-└── 2/ (or patient2/)
-    ├── games/                                 <-- Identical Track A structure for Patient 2
-    └── assessments/                           <-- Identical Track B structure for Patient 2
+├── 1/ (or patient1/)                          <-- Study Patient 1
+├── 2/ (or patient2/)                          <-- Study Patient 2
+├── 3/ (or patient3/)                          <-- Study Patient 3
+└── 4/ (or patient4/)                          <-- Study Patient 4
 ```
 
 ---
@@ -88,18 +73,26 @@ When validating daily exports for Study Patient 1 or 2, verify that every item b
 
 ---
 
-## 4. How to Run the Automated Daily Export Pipeline
+## 4. How to Run the Automated End-to-End Pipeline
 
-Run the pipeline from the project root with a single command:
+Run the complete pipeline from the project root with a single command:
 
 ```bash
-node example/export_daily_data.js
+bash example/run_pipeline.sh
 ```
 
-### What This Command Does:
-1. Connects directly to production MongoDB via `backend/.env`.
-2. Queries all collections for `patient1@demo.com` (`6aead3aeddbab47f9d68adff`) and `patient2@demo.com` (`6aead3afddbab47f9d68ae05`).
-3. Writes formatted JSON files into both `example/1/` and `example/2/` (and mirrors to `example/patient1/` and `example/patient2/`).
-4. Generates the full `TrackB_Kinematics_Matrix` JSON and CSV reports automatically from the latest clinical session.
-5. Outputs a human-readable **Completeness Report** to the console showing exact trial counts and completion statuses for all 5 tests.
+### What This Command Executes:
+1. **Data Export (`export_daily_data.js`)**:
+   - Connects to MongoDB via credentials in `backend/.env`.
+   - Fetches and updates all sessions across all 4 patients (`1/`, `2/`, `3/`, `4/`).
+   - Automatically parses all historical dates and generates dated `TrackB_Kinematics_Matrix_Left_<Date>.json` and `.csv` files for each assessment date.
+   - Outputs a human-readable **Completeness Report** for all patients.
+2. **Statistical & Kinematic Engine (`analyze_clinical_study.py`)**:
+   - Processes all game and clinical sessions across all 5 evaluation dates.
+   - Aggregates multi-trial and multi-shape metrics (mean, std, peak, path efficiency, smoothness).
+   - Generates tabular CSVs (`daily_patient_metrics.csv`, `clinical_battery_matrix.csv`, `shape_drawing_metrics.csv`).
+   - Renders 6 high-resolution figures in `example/analysis_outputs/figures/`.
+   - Generates the comprehensive Markdown study report `example/analysis_outputs/CLINICAL_STUDY_REPORT.md`.
+3. **Interactive Jupyter Notebook (`clinical_study_analysis.ipynb`)**:
+   - Executes headlessly via `jupyter nbconvert --execute --inplace` to guarantee all interactive charts, tables, and statistics stay in sync with the latest database records.
 

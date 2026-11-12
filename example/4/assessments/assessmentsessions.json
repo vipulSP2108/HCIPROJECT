@@ -1,0 +1,198 @@
+[
+  {
+    "_id": "6aecb610d612c8ad02e0a990",
+    "user": "6aead3b0ddbab47f9d68ae11",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 11/5/2026",
+    "status": "in_progress",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": false,
+        "gameSessionId": null
+      },
+      {
+        "gameType": "shape_tracing",
+        "completed": false,
+        "gameSessionId": null
+      }
+    ],
+    "createdAt": "2026-11-05T17:00:00.820Z",
+    "updatedAt": "2026-11-05T17:00:00.820Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1cec29f79ef6b8f090eda",
+    "user": "6aead3b0ddbab47f9d68ae11",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 9/11/2026",
+    "status": "completed",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": true,
+        "gameSessionId": "6af1d2549f79ef6b8f090efd"
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": true,
+        "gameSessionId": "6af1d22b730521c033424a8c"
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": true,
+        "gameSessionId": "6af1d1bb730521c033424a7c"
+      },
+      {
+        "gameType": "shape_tracing",
+        "completed": true,
+        "gameSessionId": "6af1d15d9f79ef6b8f090ee6"
+      }
+    ],
+    "createdAt": "2026-11-09T13:46:42.633Z",
+    "updatedAt": "2026-11-09T14:02:03.470Z",
+    "__v": 0,
+    "clinicalTestSessionId": "6af1d0099f79ef6b8f090ede",
+    "clinicalMetrics": {
+      "gross_mouthScore": 2,
+      "gross_topHeadScore": 2,
+      "gross_behindHeadScore": 3,
+      "gross_totalScore": 7,
+      "gross_avgLatency_ms": 6458.333333333333,
+      "gross_compensationCount": 0,
+      "gross_avgCompletionTime_ms": 6118,
+      "gross_avgVelocity": 0.76,
+      "gross_peakVelocity": 19.22,
+      "gross_trajectorySmoothness": 0.21,
+      "gross_correctiveMovements": 41,
+      "transfer_blocksTransferred": 3,
+      "transfer_aratProxyScore": 0,
+      "transfer_avgPickTime_ms": 5231.333333333333,
+      "transfer_avgDropTime_ms": 12816.666666666666,
+      "transfer_avgCompletionTime_ms": 18048,
+      "transfer_avgVelocity": 0.48,
+      "transfer_peakVelocity": 10.35,
+      "transfer_trajectorySmoothness": 0.14,
+      "transfer_correctiveMovements": 61,
+      "transfer_missCount": 10,
+      "transfer_elbowAngle_mean": 90,
+      "transfer_shoulderAngle_mean": 61.666666666666664,
+      "pinch_handOpenSuccess": true,
+      "pinch_handOpenSpread": 0.1825626186206468,
+      "pinch_indexScore": 3,
+      "pinch_middleScore": 3,
+      "pinch_ringScore": 3,
+      "pinch_pinkyScore": 3,
+      "pinch_totalScore": 15,
+      "pinch_avgCompletionTime_ms": 3208,
+      "pinch_avgVelocity": 0.13,
+      "pinch_trajectorySmoothness": 0.19,
+      "pinch_correctiveMovements": 135,
+      "reaction_avgRT_ms": 3809.8888888888887,
+      "reaction_medianRT_ms": 1363,
+      "reaction_p90RT_ms": 20465,
+      "reaction_avgCompletionTime_ms": 3359,
+      "reaction_avgVelocity": 0.2,
+      "reaction_peakVelocity": 8.72,
+      "reaction_hitAccuracy": 1,
+      "reaction_movementJerk": 23.87022222222222,
+      "reaction_smoothnessScore": 0.42,
+      "reaction_correctiveMovements": 87,
+      "reaction_reactionScore": 0.24,
+      "rom_maxShoulderAbduction": 180,
+      "rom_maxElbowExtension": 180,
+      "rom_maxVerticalAngle": 180,
+      "rom_avgVelocity": 107,
+      "rom_peakVelocity": 1829,
+      "rom_trajectoryJerk": 0.95,
+      "rom_trajectorySmoothness": 0.21,
+      "rom_correctiveMovements": 89,
+      "rom_sweepDuration_ms": 89000,
+      "rom_totalScore": 4,
+      "clinical_overallScore": 54,
+      "clinical_uncappedScore": 2253
+    },
+    "completedAt": "2026-11-09T14:02:03.469Z",
+    "gameMetrics": {
+      "piano_avgRT": 1.4363636363636363,
+      "piano_medianRT": 1.3,
+      "piano_p90RT": 1.9,
+      "piano_accurcy": 0.9166666666666666,
+      "piano_bilateralScore": null,
+      "piano_rt_thumb": null,
+      "piano_rt_index": null,
+      "piano_rt_middle": null,
+      "piano_rt_ring": null,
+      "piano_rt_pinky": null,
+      "reach_successRate": 0.7142857142857143,
+      "reach_avgTrialDuration": 0.0068000000000000005,
+      "reach_aratScore": 1.5714285714285714,
+      "reach_avgElbowAngle": 67.91666666666667,
+      "reach_avgShoulderAngle": 153.58333333333334,
+      "reach_avgVerticalAngle": 74.33333333333333,
+      "reach_workspaceArea": 0.7135946782787811,
+      "trace_boardCompletion": 1,
+      "trace_boardTraceQuality": 95,
+      "trace_boardSuccessRate": 1,
+      "trace_shapeCompletion": null,
+      "trace_shapeAccuracy": null,
+      "trace_combinedPrecision": 95,
+      "engage_totalDuration_min": null,
+      "engage_gamesCompleted": 4,
+      "engage_totalScore": 215,
+      "engage_avgFps": null,
+      "summary_motorFunction": 3326,
+      "summary_reaction": 100,
+      "summary_coordination": 86,
+      "summary_overall": 1171,
+      "summary_uncappedScore": 1176203
+    },
+    "overallScore": 613,
+    "overallUncappedScore": 1178456
+  },
+  {
+    "_id": "6af3406987008e742485de62",
+    "user": "6aead3b0ddbab47f9d68ae11",
+    "phase": "pre",
+    "track": "both",
+    "label": "Pre-Therapy — 11/10/2026",
+    "status": "in_progress",
+    "prescribedGames": [
+      {
+        "gameType": "piano",
+        "completed": true,
+        "gameSessionId": "6af340b787008e742485de84"
+      },
+      {
+        "gameType": "fruit_basket",
+        "completed": true,
+        "gameSessionId": "6af340f90258de9572d76cd9"
+      },
+      {
+        "gameType": "board_drawing",
+        "completed": true,
+        "gameSessionId": "6af341360258de9572d76ce8"
+      },
+      {
+        "gameType": "shape_tracing",
+        "completed": true,
+        "gameSessionId": "6af341680258de9572d76cf2"
+      }
+    ],
+    "createdAt": "2026-11-10T16:03:53.375Z",
+    "updatedAt": "2026-11-10T16:08:16.187Z",
+    "__v": 0
+  }
+]

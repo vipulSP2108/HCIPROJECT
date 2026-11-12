@@ -1,0 +1,13 @@
+patient_id,patient_name,cohort,date,day_number,test1_arat_score,test1_mt_ms,test1_peak_velocity,test1_smoothness,test1_postural_compensations,test2_blocks_transferred,test2_wall_collisions,test2_avg_transport_ms,test3_pinch_score,test3_hand_spread,test3_rapid_touches,test4_reaction_rt_ms,test4_hits_scored,test4_total_targets,test4_smoothness_score,test5_circle_coverage_pct,test5_degrees_swept,test5_max_shoulder_deg,test5_max_elbow_deg
+1,Study Patient 1,High Responder,2026-11-05,1,9,1002,1.14,0.62,0,8,4,4488,17.0,True,0,2257,6,6,0.44,98,881,178,180
+1,Study Patient 1,High Responder,2026-11-06,2,8,1660,7.41,0.47,0,12,0,4770,16.5,True,0,1655,10,10,0.53,83,2475,175,177
+1,Study Patient 1,High Responder,2026-11-07,3,7,1571,5.29,0.51,0,12,2,4507,15.5,True,0,1551,10,10,0.65,73,1431,180,180
+1,Study Patient 1,High Responder,2026-11-09,4,8,1013,1.38,0.47,0,8,3,7345,16.0,True,0,1129,10,10,0.59,77,1777,180,180
+1,Study Patient 1,High Responder,2026-11-10,5,9,1137,12.7,0.49,0,10,0,5629,15.5,True,0,1324,10,10,0.55,47,415,180,180
+2,Study Patient 2,High Responder,2026-11-05,1,9,488,20.45,0.46,0,11,0,3154,18.0,True,0,1602,10,10,0.44,95,1554,180,180
+2,Study Patient 2,High Responder,2026-11-06,2,7,3106,8.09,0.14,0,11,0,5073,14.5,True,0,1864,10,10,0.48,85,2272,180,180
+2,Study Patient 2,High Responder,2026-11-07,3,6,7003,8.06,0.13,0,9,3,6596,16.0,True,0,2917,10,10,0.44,77,1830,180,180
+2,Study Patient 2,High Responder,2026-11-09,4,7,1258,1.43,0.35,0,12,0,4854,14.0,True,0,1837,10,10,0.47,68,885,180,180
+2,Study Patient 2,High Responder,2026-11-10,5,8,1957,14.14,0.11,0,12,2,4698,17.0,True,0,1184,10,10,0.56,43,1596,180,180
+3,Study Patient 3,Moderate Impairment,2026-11-09,1,7,2802,7.87,0.54,0,6,1,9957,14.0,True,0,2801,10,10,0.53,68,1884,180,180
+4,Study Patient 4,Severe Deficit / Spastic,2026-11-09,1,5,6118,19.22,0.21,0,3,10,18048,15.5,True,0,3810,9,9,0.42,37,252,180,180

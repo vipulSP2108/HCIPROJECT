@@ -24,6 +24,8 @@ const { buildJsonMatrixReport, buildCsvFromReport } = require(path.resolve(__dir
 const TARGET_USERS = [
   { folderName: '1', alias: 'patient1', email: 'patient1@demo.com', id: '6aead3aeddbab47f9d68adff' },
   { folderName: '2', alias: 'patient2', email: 'patient2@demo.com', id: '6aead3afddbab47f9d68ae05' },
+  { folderName: '3', alias: 'patient3', email: 'patient3@demo.com', id: '6aead3afddbab47f9d68ae0b' },
+  { folderName: '4', alias: 'patient4', email: 'patient4@demo.com', id: '6aead3b0ddbab47f9d68ae11' },
 ];
 
 async function run() {
@@ -98,40 +100,52 @@ async function run() {
     console.log(`  -> assessments/assessmentsessions.json: ${assessments.length} records`);
     console.log(`  -> assessments/clinicaltestsessions.json: ${clinicalSessions.length} records`);
 
-    // ── 3. GENERATE FULL TRACK B MATRIX (JSON & CSV) ────────────────────
+    // ── 3. GENERATE FULL TRACK B MATRIX (JSON & CSV) FOR ALL DATES ─────
     if (clinicalSessions.length > 0) {
+      for (const cs of clinicalSessions) {
+        const matrixReport = buildJsonMatrixReport(userDoc, {}, cs);
+        const csvContent = buildCsvFromReport(matrixReport);
+
+        const arm = cs.activeArm || 'Left';
+        const dateStr = new Date(cs.completedAt || cs.createdAt || Date.now()).toISOString().split('T')[0];
+        const jsonName = `TrackB_Kinematics_Matrix_${arm}_${dateStr}.json`;
+        const csvName = `TrackB_Kinematics_Matrix_${arm}_${dateStr}.csv`;
+
+        fs.writeFileSync(path.join(targetDir, 'assessments', jsonName), JSON.stringify(matrixReport, null, 2), 'utf8');
+        fs.writeFileSync(path.join(targetDir, 'assessments', csvName), csvContent, 'utf8');
+        console.log(`  -> assessments/${jsonName} (Track B Matrix for ${dateStr})`);
+      }
+
       const latestClinical = clinicalSessions[clinicalSessions.length - 1];
       const latestAssess = assessments[assessments.length - 1] || {};
+      const latestReport = buildJsonMatrixReport(userDoc, latestAssess, latestClinical);
+      const latestCsv = buildCsvFromReport(latestReport);
 
-      const matrixReport = buildJsonMatrixReport(userDoc, latestAssess, latestClinical);
-      const csvContent = buildCsvFromReport(matrixReport);
-
-      const arm = latestClinical.activeArm || 'Left';
-      const dateStr = new Date(latestClinical.completedAt || latestClinical.createdAt || Date.now()).toISOString().split('T')[0];
-      const jsonName = `TrackB_Kinematics_Matrix_${arm}_${dateStr}.json`;
-      const csvName = `TrackB_Kinematics_Matrix_${arm}_${dateStr}.csv`;
-
-      fs.writeFileSync(path.join(targetDir, 'assessments', jsonName), JSON.stringify(matrixReport, null, 2), 'utf8');
-      fs.writeFileSync(path.join(targetDir, 'assessments', csvName), csvContent, 'utf8');
-      fs.writeFileSync(path.join(targetDir, 'assessments', 'TrackB_Kinematics_Matrix_Latest.json'), JSON.stringify(matrixReport, null, 2), 'utf8');
-      fs.writeFileSync(path.join(targetDir, 'assessments', 'TrackB_Kinematics_Matrix_Latest.csv'), csvContent, 'utf8');
-      console.log(`  -> assessments/${jsonName} (Full Track B Kinematics Matrix)`);
-      console.log(`  -> assessments/${csvName} (Full Track B CSV)`);
+      fs.writeFileSync(path.join(targetDir, 'assessments', 'TrackB_Kinematics_Matrix_Latest.json'), JSON.stringify(latestReport, null, 2), 'utf8');
+      fs.writeFileSync(path.join(targetDir, 'assessments', 'TrackB_Kinematics_Matrix_Latest.csv'), latestCsv, 'utf8');
     }
 
     // ── 4. PRINT COMPLETENESS SUMMARY ───────────────────────────────────
-    console.log(`\n--- Completeness Check for ${target.alias} ---`);
+    const allSessionDates = new Set();
+    [...pianoSessions, ...bdSessions, ...fruitSessions, ...clinicalSessions].forEach(s => {
+      const dt = s.time || s.completedAt || s.createdAt;
+      if (dt) allSessionDates.add(new Date(dt).toISOString().split('T')[0]);
+    });
+    const sortedDates = Array.from(allSessionDates).sort();
+
+    console.log(`\n--- Completeness Check for ${target.alias} (${target.email}) ---`);
+    console.log(`Total Days Active: ${sortedDates.length} days (${sortedDates.join(', ') || 'None'})`);
     console.log(`[✓] Track A Piano Sessions:          ${pianoSessions.length} sessions (laptop + mobile kinematics)`);
     console.log(`[✓] Track A Board Drawing:           ${bdSessions.length} sessions, ${bdGames.length} games, ${bdTries.length} shape tries`);
-    console.log(`[✓] Track A Fruit Basket (Arm):      ${fruitSessions.length} sessions (full 300-coord reaching traces)`);
-    console.log(`[✓] Track B Standardised Battery:    ${clinicalSessions.length} complete 5-test clinical sessions`);
+    console.log(`[✓] Track A Fruit Basket (Arm):      ${fruitSessions.length} sessions (reaching traces)`);
+    console.log(`[${clinicalSessions.length > 0 ? '✓' : '⚠️'}] Track B Standardised Battery:    ${clinicalSessions.length} complete 5-test clinical sessions`);
     if (clinicalSessions.length > 0) {
-      const cs = clinicalSessions[clinicalSessions.length - 1];
-      console.log(`    - Test 1 (Gross Arm Reach):      ${cs.test1_grossReach ? 'COMPLETE (' + (cs.test1_grossReach.zones?.length || 0) + ' zones)' : 'MISSING'}`);
-      console.log(`    - Test 2 (BBT Object Transfer):  ${cs.test2_objectTransfer ? 'COMPLETE (' + (cs.test2_objectTransfer.blocksTransferred || 0) + ' blocks)' : 'MISSING'}`);
-      console.log(`    - Test 3 (Finger Pinch):         ${cs.test3_pinch ? 'COMPLETE (' + (cs.test3_pinch.pinchAttempts?.length || 0) + ' fingers)' : 'MISSING'}`);
-      console.log(`    - Test 4 (Timed Strike):         ${cs.test4_reactionStrike ? 'COMPLETE (' + (cs.test4_reactionStrike.trials?.length || 0) + ' targets)' : 'MISSING'}`);
-      console.log(`    - Test 5 (Active ROM Sweep):     ${cs.test5_romSweep ? 'COMPLETE (' + (cs.test5_romSweep.circleCoveragePct || 100) + '% coronal coverage)' : 'MISSING'}`);
+      clinicalSessions.forEach((cs, i) => {
+        const dStr = new Date(cs.completedAt || cs.createdAt).toISOString().split('T')[0];
+        console.log(`    - Day #${i + 1} (${dStr}): Reach=${cs.test1_grossReach?.totalScore ?? 'N/A'}/9 | BBT Blocks=${cs.test2_objectTransfer?.blocksTransferred ?? 'N/A'} | Pinch=${cs.test3_pinch?.totalScore ?? 'N/A'} | Strike RT=${cs.test4_reactionStrike?.avgReactionTime_ms ?? 'N/A'}ms | ROM=${cs.test5_romSweep?.circleCoveragePct ?? 'N/A'}%`);
+      });
+    } else {
+      console.log(`    - Track B Pending: No clinical test sessions completed yet.`);
     }
   }
 

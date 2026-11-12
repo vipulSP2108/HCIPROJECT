@@ -1,0 +1,1470 @@
+[
+  {
+    "_id": "6af1d0099f79ef6b8f090ede",
+    "user": "6aead3b0ddbab47f9d68ae11",
+    "phase": "pre",
+    "activeArm": "Left",
+    "completedAt": "2026-11-09T13:52:09.692Z",
+    "test1_grossReach": {
+      "zones": [
+        {
+          "zone": "mouth",
+          "success": true,
+          "latency_ms": 9981,
+          "completionTime_ms": 9411,
+          "reactionLatency_ms": 570,
+          "avgVelocity": 1.86,
+          "peakVelocity": 19.22,
+          "trajectorySmoothness": 0.1,
+          "correctiveMovements": 19,
+          "pathLength": 14.03,
+          "directnessRatio": 0.02,
+          "downsampledPath": [
+            {
+              "x": 0.752,
+              "y": 0.743
+            },
+            {
+              "x": 0.222,
+              "y": 1.318
+            },
+            {
+              "x": 0.72,
+              "y": 0.743
+            },
+            {
+              "x": 0.23,
+              "y": 1.364
+            },
+            {
+              "x": 0.243,
+              "y": 1.333
+            },
+            {
+              "x": 0.38,
+              "y": 1.18
+            },
+            {
+              "x": 0.353,
+              "y": 1.098
+            },
+            {
+              "x": 0.209,
+              "y": 0.822
+            },
+            {
+              "x": 0.229,
+              "y": 0.793
+            },
+            {
+              "x": 0.369,
+              "y": 1.076
+            },
+            {
+              "x": 0.435,
+              "y": 0.723
+            },
+            {
+              "x": 0.333,
+              "y": 0.901
+            },
+            {
+              "x": 0.336,
+              "y": 0.904
+            },
+            {
+              "x": 0.401,
+              "y": 0.725
+            },
+            {
+              "x": 0.391,
+              "y": 0.724
+            },
+            {
+              "x": 0.391,
+              "y": 0.724
+            }
+          ],
+          "shoulderAngle": 94,
+          "elbowAngle": 38,
+          "compensationDetected": false,
+          "score": 1
+        },
+        {
+          "zone": "top_head",
+          "success": true,
+          "latency_ms": 6521,
+          "completionTime_ms": 6363,
+          "reactionLatency_ms": 158,
+          "avgVelocity": 0.35,
+          "peakVelocity": 12.08,
+          "trajectorySmoothness": 0.1,
+          "correctiveMovements": 4,
+          "pathLength": 2.618,
+          "directnessRatio": 0.13,
+          "downsampledPath": [
+            {
+              "x": 0.393,
+              "y": 0.724
+            },
+            {
+              "x": 0.966,
+              "y": 0.451
+            },
+            {
+              "x": 0.361,
+              "y": 0.669
+            },
+            {
+              "x": 0.362,
+              "y": 0.672
+            },
+            {
+              "x": 0.366,
+              "y": 0.673
+            },
+            {
+              "x": 0.366,
+              "y": 0.673
+            },
+            {
+              "x": 0.367,
+              "y": 0.675
+            },
+            {
+              "x": 0.369,
+              "y": 0.673
+            },
+            {
+              "x": 0.364,
+              "y": 0.665
+            },
+            {
+              "x": 0.356,
+              "y": 0.632
+            },
+            {
+              "x": 0.361,
+              "y": 0.603
+            },
+            {
+              "x": 0.355,
+              "y": 0.564
+            },
+            {
+              "x": 0.358,
+              "y": 0.532
+            },
+            {
+              "x": 0.371,
+              "y": 0.503
+            },
+            {
+              "x": 0.371,
+              "y": 0.46
+            },
+            {
+              "x": 0.374,
+              "y": 0.451
+            }
+          ],
+          "shoulderAngle": 109,
+          "elbowAngle": 5,
+          "compensationDetected": false,
+          "score": 1
+        },
+        {
+          "zone": "behind_head",
+          "success": true,
+          "latency_ms": 2873,
+          "completionTime_ms": 2580,
+          "reactionLatency_ms": 293,
+          "avgVelocity": 0.07,
+          "peakVelocity": 0.44,
+          "trajectorySmoothness": 0.42,
+          "correctiveMovements": 18,
+          "pathLength": 0.203,
+          "directnessRatio": 0.64,
+          "downsampledPath": [
+            {
+              "x": 0.373,
+              "y": 0.453
+            },
+            {
+              "x": 0.379,
+              "y": 0.446
+            },
+            {
+              "x": 0.388,
+              "y": 0.439
+            },
+            {
+              "x": 0.389,
+              "y": 0.441
+            },
+            {
+              "x": 0.384,
+              "y": 0.443
+            },
+            {
+              "x": 0.382,
+              "y": 0.445
+            },
+            {
+              "x": 0.382,
+              "y": 0.444
+            },
+            {
+              "x": 0.382,
+              "y": 0.444
+            },
+            {
+              "x": 0.381,
+              "y": 0.445
+            },
+            {
+              "x": 0.38,
+              "y": 0.447
+            },
+            {
+              "x": 0.38,
+              "y": 0.448
+            },
+            {
+              "x": 0.372,
+              "y": 0.457
+            },
+            {
+              "x": 0.344,
+              "y": 0.497
+            },
+            {
+              "x": 0.326,
+              "y": 0.531
+            },
+            {
+              "x": 0.309,
+              "y": 0.54
+            },
+            {
+              "x": 0.304,
+              "y": 0.542
+            }
+          ],
+          "shoulderAngle": 94,
+          "elbowAngle": 9,
+          "compensationDetected": false,
+          "score": 3
+        }
+      ],
+      "totalScore": 5,
+      "avgCompletionTime_ms": 6118,
+      "avgVelocity": 0.76,
+      "peakVelocity": 19.22,
+      "trajectorySmoothness": 0.21,
+      "totalCorrectiveMovements": 41
+    },
+    "test2_objectTransfer": {
+      "durationSec": 60,
+      "trials": [
+        {
+          "success": true,
+          "pickTime_ms": 3888,
+          "dropTime_ms": 29555,
+          "completionTime_ms": 29045,
+          "avgVelocity": 0.46,
+          "peakVelocity": 10.35,
+          "trajectorySmoothness": 0.1,
+          "correctiveMovements": 20,
+          "pathLength": 6.012,
+          "directnessRatio": 0.05,
+          "downsampledPath": [
+            {
+              "x": 0.548,
+              "y": 0.33
+            },
+            {
+              "x": 0.502,
+              "y": 0.588
+            },
+            {
+              "x": 0.558,
+              "y": 0.411
+            },
+            {
+              "x": 0.605,
+              "y": 0.502
+            },
+            {
+              "x": 0.557,
+              "y": 0.802
+            },
+            {
+              "x": 0.456,
+              "y": 1.023
+            },
+            {
+              "x": 0.394,
+              "y": 1.08
+            },
+            {
+              "x": 0.394,
+              "y": 1.066
+            },
+            {
+              "x": 0.242,
+              "y": 0.705
+            },
+            {
+              "x": 0.264,
+              "y": 0.588
+            },
+            {
+              "x": 0.359,
+              "y": 0.3
+            },
+            {
+              "x": 0.509,
+              "y": 0.238
+            },
+            {
+              "x": 0.558,
+              "y": 0.293
+            },
+            {
+              "x": 0.607,
+              "y": 0.439
+            },
+            {
+              "x": 0.631,
+              "y": 0.609
+            },
+            {
+              "x": 0.661,
+              "y": 0.627
+            }
+          ],
+          "elbowAngle": 126,
+          "shoulderAngle": 28
+        },
+        {
+          "success": true,
+          "pickTime_ms": 5770,
+          "dropTime_ms": 6124,
+          "completionTime_ms": 6022,
+          "avgVelocity": 0.46,
+          "peakVelocity": 5.81,
+          "trajectorySmoothness": 0.11,
+          "correctiveMovements": 8,
+          "pathLength": 2.728,
+          "directnessRatio": 0.17,
+          "downsampledPath": [
+            {
+              "x": 0.221,
+              "y": 0.544
+            },
+            {
+              "x": 0.238,
+              "y": 0.599
+            },
+            {
+              "x": 0.25,
+              "y": 0.575
+            },
+            {
+              "x": 0.255,
+              "y": 0.571
+            },
+            {
+              "x": 0.265,
+              "y": 0.56
+            },
+            {
+              "x": 0.255,
+              "y": 0.498
+            },
+            {
+              "x": 0.254,
+              "y": 0.5
+            },
+            {
+              "x": 0.278,
+              "y": 0.456
+            },
+            {
+              "x": 0.424,
+              "y": 0.262
+            },
+            {
+              "x": 0.501,
+              "y": 0.237
+            },
+            {
+              "x": 0.591,
+              "y": 0.274
+            },
+            {
+              "x": 0.641,
+              "y": 0.336
+            },
+            {
+              "x": 0.675,
+              "y": 0.447
+            },
+            {
+              "x": 0.594,
+              "y": 0.712
+            },
+            {
+              "x": 0.682,
+              "y": 0.576
+            },
+            {
+              "x": 0.686,
+              "y": 0.569
+            }
+          ],
+          "elbowAngle": 60,
+          "shoulderAngle": 84
+        },
+        {
+          "success": true,
+          "pickTime_ms": 6036,
+          "dropTime_ms": 2771,
+          "completionTime_ms": 2580,
+          "avgVelocity": 0.53,
+          "peakVelocity": 4.28,
+          "trajectorySmoothness": 0.2,
+          "correctiveMovements": 23,
+          "pathLength": 1.465,
+          "directnessRatio": 0.33,
+          "downsampledPath": [
+            {
+              "x": 0.243,
+              "y": 0.652
+            },
+            {
+              "x": 0.248,
+              "y": 0.64
+            },
+            {
+              "x": 0.27,
+              "y": 0.54
+            },
+            {
+              "x": 0.295,
+              "y": 0.429
+            },
+            {
+              "x": 0.339,
+              "y": 0.296
+            },
+            {
+              "x": 0.374,
+              "y": 0.237
+            },
+            {
+              "x": 0.417,
+              "y": 0.213
+            },
+            {
+              "x": 0.478,
+              "y": 0.212
+            },
+            {
+              "x": 0.556,
+              "y": 0.215
+            },
+            {
+              "x": 0.594,
+              "y": 0.225
+            },
+            {
+              "x": 0.633,
+              "y": 0.264
+            },
+            {
+              "x": 0.561,
+              "y": 0.475
+            },
+            {
+              "x": 0.656,
+              "y": 0.363
+            },
+            {
+              "x": 0.669,
+              "y": 0.432
+            },
+            {
+              "x": 0.691,
+              "y": 0.499
+            },
+            {
+              "x": 0.715,
+              "y": 0.57
+            },
+            {
+              "x": 0.719,
+              "y": 0.603
+            },
+            {
+              "x": 0.719,
+              "y": 0.603
+            }
+          ],
+          "elbowAngle": 84,
+          "shoulderAngle": 73
+        }
+      ],
+      "blocksTransferred": 3,
+      "missCount": 10,
+      "collisionPenalty": 1,
+      "score": 2,
+      "avgPickTime_ms": 5231,
+      "avgDropTime_ms": 12817,
+      "avgCompletionTime_ms": 18048,
+      "avgVelocity": 0.48,
+      "peakVelocity": 10.35,
+      "trajectorySmoothness": 0.14,
+      "totalCorrectiveMovements": 61,
+      "elbowAngle_mean": 82,
+      "shoulderAngle_mean": 175,
+      "aratProxyScore": 1
+    },
+    "test3_pinch": {
+      "handOpenSuccess": true,
+      "handOpenSpread": 0.1825626186206468,
+      "pinchAttempts": [
+        {
+          "finger": "open",
+          "success": true,
+          "accuracy": 0.1825626186206468,
+          "dwellActual_ms": 600,
+          "completionTime_ms": 1294,
+          "avgVelocity": 0.24,
+          "peakVelocity": 2.34,
+          "trajectorySmoothness": 0.3,
+          "correctiveMovements": 4,
+          "score": 2.5
+        },
+        {
+          "finger": "index",
+          "success": true,
+          "accuracy": 0.03177813014532625,
+          "dwellActual_ms": 600,
+          "completionTime_ms": 1937,
+          "avgVelocity": 0.17,
+          "peakVelocity": 0.99,
+          "trajectorySmoothness": 0.15,
+          "correctiveMovements": 19,
+          "score": 3.5
+        },
+        {
+          "finger": "middle",
+          "success": true,
+          "accuracy": 0.017196270152159163,
+          "dwellActual_ms": 600,
+          "completionTime_ms": 7788,
+          "avgVelocity": 0.12,
+          "peakVelocity": 0.61,
+          "trajectorySmoothness": 0.1,
+          "correctiveMovements": 73,
+          "score": 3
+        },
+        {
+          "finger": "ring",
+          "success": true,
+          "accuracy": 0.007916179276443187,
+          "dwellActual_ms": 600,
+          "completionTime_ms": 3645,
+          "avgVelocity": 0.08,
+          "peakVelocity": 0.32,
+          "trajectorySmoothness": 0.17,
+          "correctiveMovements": 28,
+          "score": 3
+        },
+        {
+          "finger": "pinky",
+          "success": true,
+          "accuracy": 0.015290453644156932,
+          "dwellActual_ms": 600,
+          "completionTime_ms": 1377,
+          "avgVelocity": 0.04,
+          "peakVelocity": 0.18,
+          "trajectorySmoothness": 0.23,
+          "correctiveMovements": 11,
+          "score": 3.5
+        }
+      ],
+      "totalScore": 15.5,
+      "avgCompletionTime_ms": 3208,
+      "avgVelocity": 0.13,
+      "trajectorySmoothness": 0.19,
+      "totalCorrectiveMovements": 135
+    },
+    "test4_reactionStrike": {
+      "trials": [
+        {
+          "reactionTime_ms": 20465,
+          "initiationTime_ms": 2983,
+          "completionTime_ms": 17482,
+          "avgVelocity": 0.21,
+          "peakVelocity": 8.72,
+          "trajectorySmoothness": 0.1,
+          "correctiveMovements": 5,
+          "pathLength": 3.528,
+          "directnessRatio": 0.1,
+          "downsampledPath": [
+            {
+              "x": 0.589,
+              "y": 0.678
+            },
+            {
+              "x": 0.579,
+              "y": 0.673
+            },
+            {
+              "x": 0.451,
+              "y": 0.897
+            },
+            {
+              "x": 0.571,
+              "y": 0.715
+            },
+            {
+              "x": 0.571,
+              "y": 0.73
+            },
+            {
+              "x": 0.372,
+              "y": 0.838
+            },
+            {
+              "x": 0.363,
+              "y": 0.883
+            },
+            {
+              "x": 0.24,
+              "y": 0.854
+            },
+            {
+              "x": 0.253,
+              "y": 0.843
+            },
+            {
+              "x": 0.255,
+              "y": 0.832
+            },
+            {
+              "x": 0.263,
+              "y": 0.817
+            },
+            {
+              "x": 0.264,
+              "y": 0.842
+            },
+            {
+              "x": 0.326,
+              "y": 0.822
+            },
+            {
+              "x": 0.302,
+              "y": 0.843
+            },
+            {
+              "x": 0.287,
+              "y": 0.531
+            },
+            {
+              "x": 0.302,
+              "y": 0.475
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 42.86,
+          "score": 0
+        },
+        {
+          "reactionTime_ms": 4758,
+          "initiationTime_ms": 102,
+          "completionTime_ms": 4656,
+          "avgVelocity": 0.12,
+          "peakVelocity": 0.7,
+          "trajectorySmoothness": 0.43,
+          "correctiveMovements": 25,
+          "pathLength": 0.544,
+          "directnessRatio": 0.66,
+          "downsampledPath": [
+            {
+              "x": 0.342,
+              "y": 0.417
+            },
+            {
+              "x": 0.33,
+              "y": 0.474
+            },
+            {
+              "x": 0.322,
+              "y": 0.473
+            },
+            {
+              "x": 0.321,
+              "y": 0.476
+            },
+            {
+              "x": 0.322,
+              "y": 0.479
+            },
+            {
+              "x": 0.329,
+              "y": 0.48
+            },
+            {
+              "x": 0.34,
+              "y": 0.47
+            },
+            {
+              "x": 0.333,
+              "y": 0.468
+            },
+            {
+              "x": 0.373,
+              "y": 0.449
+            },
+            {
+              "x": 0.385,
+              "y": 0.454
+            },
+            {
+              "x": 0.371,
+              "y": 0.452
+            },
+            {
+              "x": 0.385,
+              "y": 0.449
+            },
+            {
+              "x": 0.445,
+              "y": 0.428
+            },
+            {
+              "x": 0.507,
+              "y": 0.426
+            },
+            {
+              "x": 0.596,
+              "y": 0.426
+            },
+            {
+              "x": 0.653,
+              "y": 0.419
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 11.683,
+          "score": 0
+        },
+        {
+          "reactionTime_ms": 1363,
+          "initiationTime_ms": 94,
+          "completionTime_ms": 1269,
+          "avgVelocity": 0.14,
+          "peakVelocity": 0.59,
+          "trajectorySmoothness": 0.49,
+          "correctiveMovements": 14,
+          "pathLength": 0.186,
+          "directnessRatio": 0.77,
+          "downsampledPath": [
+            {
+              "x": 0.652,
+              "y": 0.469
+            },
+            {
+              "x": 0.644,
+              "y": 0.469
+            },
+            {
+              "x": 0.642,
+              "y": 0.467
+            },
+            {
+              "x": 0.639,
+              "y": 0.472
+            },
+            {
+              "x": 0.643,
+              "y": 0.479
+            },
+            {
+              "x": 0.642,
+              "y": 0.48
+            },
+            {
+              "x": 0.644,
+              "y": 0.479
+            },
+            {
+              "x": 0.65,
+              "y": 0.474
+            },
+            {
+              "x": 0.66,
+              "y": 0.455
+            },
+            {
+              "x": 0.672,
+              "y": 0.429
+            },
+            {
+              "x": 0.677,
+              "y": 0.422
+            },
+            {
+              "x": 0.693,
+              "y": 0.413
+            },
+            {
+              "x": 0.7,
+              "y": 0.406
+            },
+            {
+              "x": 0.717,
+              "y": 0.405
+            },
+            {
+              "x": 0.728,
+              "y": 0.413
+            },
+            {
+              "x": 0.728,
+              "y": 0.413
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 13.525,
+          "score": 0
+        },
+        {
+          "reactionTime_ms": 1598,
+          "initiationTime_ms": 249,
+          "completionTime_ms": 1349,
+          "avgVelocity": 0.2,
+          "peakVelocity": 1.12,
+          "trajectorySmoothness": 0.36,
+          "correctiveMovements": 6,
+          "pathLength": 0.263,
+          "directnessRatio": 0.56,
+          "downsampledPath": [
+            {
+              "x": 0.698,
+              "y": 0.463
+            },
+            {
+              "x": 0.678,
+              "y": 0.447
+            },
+            {
+              "x": 0.677,
+              "y": 0.45
+            },
+            {
+              "x": 0.687,
+              "y": 0.426
+            },
+            {
+              "x": 0.698,
+              "y": 0.427
+            },
+            {
+              "x": 0.71,
+              "y": 0.412
+            },
+            {
+              "x": 0.709,
+              "y": 0.41
+            },
+            {
+              "x": 0.707,
+              "y": 0.414
+            },
+            {
+              "x": 0.705,
+              "y": 0.416
+            },
+            {
+              "x": 0.703,
+              "y": 0.418
+            },
+            {
+              "x": 0.701,
+              "y": 0.419
+            },
+            {
+              "x": 0.7,
+              "y": 0.418
+            },
+            {
+              "x": 0.698,
+              "y": 0.421
+            },
+            {
+              "x": 0.696,
+              "y": 0.424
+            },
+            {
+              "x": 0.69,
+              "y": 0.43
+            },
+            {
+              "x": 0.682,
+              "y": 0.442
+            },
+            {
+              "x": 0.669,
+              "y": 0.458
+            },
+            {
+              "x": 0.643,
+              "y": 0.505
+            },
+            {
+              "x": 0.628,
+              "y": 0.525
+            },
+            {
+              "x": 0.617,
+              "y": 0.54
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 18.013,
+          "score": 0
+        },
+        {
+          "reactionTime_ms": 1007,
+          "initiationTime_ms": 137,
+          "completionTime_ms": 870,
+          "avgVelocity": 0.07,
+          "peakVelocity": 0.21,
+          "trajectorySmoothness": 0.68,
+          "correctiveMovements": 4,
+          "pathLength": 0.063,
+          "directnessRatio": 1,
+          "downsampledPath": [
+            {
+              "x": 0.516,
+              "y": 0.598
+            },
+            {
+              "x": 0.517,
+              "y": 0.598
+            },
+            {
+              "x": 0.513,
+              "y": 0.602
+            },
+            {
+              "x": 0.513,
+              "y": 0.604
+            },
+            {
+              "x": 0.513,
+              "y": 0.605
+            },
+            {
+              "x": 0.522,
+              "y": 0.615
+            },
+            {
+              "x": 0.521,
+              "y": 0.616
+            },
+            {
+              "x": 0.523,
+              "y": 0.62
+            },
+            {
+              "x": 0.522,
+              "y": 0.626
+            },
+            {
+              "x": 0.521,
+              "y": 0.632
+            },
+            {
+              "x": 0.521,
+              "y": 0.632
+            },
+            {
+              "x": 0.521,
+              "y": 0.636
+            },
+            {
+              "x": 0.521,
+              "y": 0.636
+            },
+            {
+              "x": 0.522,
+              "y": 0.637
+            },
+            {
+              "x": 0.526,
+              "y": 0.641
+            },
+            {
+              "x": 0.526,
+              "y": 0.642
+            },
+            {
+              "x": 0.526,
+              "y": 0.641
+            },
+            {
+              "x": 0.532,
+              "y": 0.65
+            },
+            {
+              "x": 0.532,
+              "y": 0.65
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 25.327,
+          "score": 0.14
+        },
+        {
+          "reactionTime_ms": 1237,
+          "initiationTime_ms": 172,
+          "completionTime_ms": 1065,
+          "avgVelocity": 0.22,
+          "peakVelocity": 0.98,
+          "trajectorySmoothness": 0.55,
+          "correctiveMovements": 5,
+          "pathLength": 0.327,
+          "directnessRatio": 0.9,
+          "downsampledPath": [
+            {
+              "x": 0.523,
+              "y": 0.706
+            },
+            {
+              "x": 0.521,
+              "y": 0.705
+            },
+            {
+              "x": 0.521,
+              "y": 0.705
+            },
+            {
+              "x": 0.518,
+              "y": 0.707
+            },
+            {
+              "x": 0.515,
+              "y": 0.706
+            },
+            {
+              "x": 0.515,
+              "y": 0.705
+            },
+            {
+              "x": 0.513,
+              "y": 0.705
+            },
+            {
+              "x": 0.514,
+              "y": 0.706
+            },
+            {
+              "x": 0.517,
+              "y": 0.704
+            },
+            {
+              "x": 0.516,
+              "y": 0.704
+            },
+            {
+              "x": 0.524,
+              "y": 0.699
+            },
+            {
+              "x": 0.526,
+              "y": 0.69
+            },
+            {
+              "x": 0.526,
+              "y": 0.675
+            },
+            {
+              "x": 0.526,
+              "y": 0.677
+            },
+            {
+              "x": 0.53,
+              "y": 0.663
+            },
+            {
+              "x": 0.529,
+              "y": 0.664
+            },
+            {
+              "x": 0.531,
+              "y": 0.647
+            },
+            {
+              "x": 0.531,
+              "y": 0.647
+            },
+            {
+              "x": 0.532,
+              "y": 0.631
+            },
+            {
+              "x": 0.531,
+              "y": 0.632
+            },
+            {
+              "x": 0.535,
+              "y": 0.605
+            },
+            {
+              "x": 0.536,
+              "y": 0.604
+            },
+            {
+              "x": 0.542,
+              "y": 0.568
+            },
+            {
+              "x": 0.544,
+              "y": 0.567
+            },
+            {
+              "x": 0.549,
+              "y": 0.531
+            },
+            {
+              "x": 0.578,
+              "y": 0.413
+            },
+            {
+              "x": 0.578,
+              "y": 0.413
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 30.476,
+          "score": 0
+        },
+        {
+          "reactionTime_ms": 1061,
+          "initiationTime_ms": 99,
+          "completionTime_ms": 962,
+          "avgVelocity": 0.21,
+          "peakVelocity": 0.99,
+          "trajectorySmoothness": 0.46,
+          "correctiveMovements": 6,
+          "pathLength": 0.238,
+          "directnessRatio": 0.74,
+          "downsampledPath": [
+            {
+              "x": 0.595,
+              "y": 0.465
+            },
+            {
+              "x": 0.593,
+              "y": 0.47
+            },
+            {
+              "x": 0.593,
+              "y": 0.475
+            },
+            {
+              "x": 0.591,
+              "y": 0.481
+            },
+            {
+              "x": 0.59,
+              "y": 0.483
+            },
+            {
+              "x": 0.587,
+              "y": 0.483
+            },
+            {
+              "x": 0.585,
+              "y": 0.483
+            },
+            {
+              "x": 0.584,
+              "y": 0.482
+            },
+            {
+              "x": 0.582,
+              "y": 0.479
+            },
+            {
+              "x": 0.579,
+              "y": 0.477
+            },
+            {
+              "x": 0.576,
+              "y": 0.476
+            },
+            {
+              "x": 0.575,
+              "y": 0.475
+            },
+            {
+              "x": 0.564,
+              "y": 0.461
+            },
+            {
+              "x": 0.547,
+              "y": 0.448
+            },
+            {
+              "x": 0.523,
+              "y": 0.478
+            },
+            {
+              "x": 0.475,
+              "y": 0.455
+            },
+            {
+              "x": 0.437,
+              "y": 0.463
+            },
+            {
+              "x": 0.437,
+              "y": 0.463
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 16.767,
+          "score": 0.1
+        },
+        {
+          "reactionTime_ms": 1304,
+          "initiationTime_ms": 104,
+          "completionTime_ms": 1200,
+          "avgVelocity": 0.36,
+          "peakVelocity": 2.33,
+          "trajectorySmoothness": 0.32,
+          "correctiveMovements": 10,
+          "pathLength": 0.446,
+          "directnessRatio": 0.52,
+          "downsampledPath": [
+            {
+              "x": 0.317,
+              "y": 0.506
+            },
+            {
+              "x": 0.306,
+              "y": 0.509
+            },
+            {
+              "x": 0.297,
+              "y": 0.514
+            },
+            {
+              "x": 0.285,
+              "y": 0.519
+            },
+            {
+              "x": 0.275,
+              "y": 0.521
+            },
+            {
+              "x": 0.263,
+              "y": 0.529
+            },
+            {
+              "x": 0.25,
+              "y": 0.536
+            },
+            {
+              "x": 0.239,
+              "y": 0.546
+            },
+            {
+              "x": 0.242,
+              "y": 0.546
+            },
+            {
+              "x": 0.259,
+              "y": 0.53
+            },
+            {
+              "x": 0.268,
+              "y": 0.505
+            },
+            {
+              "x": 0.286,
+              "y": 0.494
+            },
+            {
+              "x": 0.312,
+              "y": 0.49
+            },
+            {
+              "x": 0.343,
+              "y": 0.492
+            },
+            {
+              "x": 0.374,
+              "y": 0.507
+            },
+            {
+              "x": 0.4,
+              "y": 0.533
+            },
+            {
+              "x": 0.398,
+              "y": 0.536
+            },
+            {
+              "x": 0.53,
+              "y": 0.509
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 28.105,
+          "score": 0
+        },
+        {
+          "reactionTime_ms": 1496,
+          "initiationTime_ms": 117,
+          "completionTime_ms": 1379,
+          "avgVelocity": 0.27,
+          "peakVelocity": 0.85,
+          "trajectorySmoothness": 0.42,
+          "correctiveMovements": 12,
+          "pathLength": 0.35,
+          "directnessRatio": 0.67,
+          "downsampledPath": [
+            {
+              "x": 0.548,
+              "y": 0.575
+            },
+            {
+              "x": 0.545,
+              "y": 0.573
+            },
+            {
+              "x": 0.544,
+              "y": 0.57
+            },
+            {
+              "x": 0.56,
+              "y": 0.558
+            },
+            {
+              "x": 0.592,
+              "y": 0.548
+            },
+            {
+              "x": 0.599,
+              "y": 0.558
+            },
+            {
+              "x": 0.606,
+              "y": 0.571
+            },
+            {
+              "x": 0.618,
+              "y": 0.573
+            },
+            {
+              "x": 0.645,
+              "y": 0.57
+            },
+            {
+              "x": 0.668,
+              "y": 0.57
+            },
+            {
+              "x": 0.692,
+              "y": 0.569
+            },
+            {
+              "x": 0.712,
+              "y": 0.575
+            },
+            {
+              "x": 0.732,
+              "y": 0.579
+            },
+            {
+              "x": 0.738,
+              "y": 0.587
+            },
+            {
+              "x": 0.742,
+              "y": 0.59
+            },
+            {
+              "x": 0.747,
+              "y": 0.598
+            },
+            {
+              "x": 0.744,
+              "y": 0.612
+            },
+            {
+              "x": 0.727,
+              "y": 0.656
+            }
+          ],
+          "hit": true,
+          "trajectoryJerk": 28.076,
+          "score": 0
+        }
+      ],
+      "trialScores": [
+        0,
+        0,
+        0,
+        0,
+        0.14,
+        0,
+        0.1,
+        0,
+        0
+      ],
+      "avgReactionTime_ms": 3810,
+      "medianRT_ms": 1363,
+      "p90RT_ms": 20465,
+      "avgCompletionTime_ms": 3359,
+      "avgVelocity": 0.2,
+      "peakVelocity": 8.72,
+      "hitAccuracy": 1,
+      "movementJerk": 32.52,
+      "smoothnessScore": 0.42,
+      "totalCorrectiveMovements": 87,
+      "reactionScore": 0.24,
+      "score": 0.24
+    },
+    "test5_romSweep": {
+      "maxShoulderAbduction_deg": 180,
+      "maxElbowExtension_deg": 180,
+      "maxVerticalAngle_deg": 180,
+      "circleCoveragePct": 37,
+      "cumulativeDegreesSwept": 252,
+      "lapsCompleted": 0.7,
+      "pathSimilarityPct": 53,
+      "avgAngularSpeed_deg_s": 107,
+      "avgVelocity": 107,
+      "peakVelocity": 1829,
+      "trajectoryJerk": 0.95,
+      "trajectorySmoothness": 0.21,
+      "correctiveMovements": 89,
+      "sweepDuration_ms": 89000,
+      "totalScore": 4
+    },
+    "startedAt": "2026-11-09T13:52:09.713Z",
+    "createdAt": "2026-11-09T13:52:09.795Z",
+    "updatedAt": "2026-11-09T13:52:09.795Z",
+    "__v": 0
+  }
+]

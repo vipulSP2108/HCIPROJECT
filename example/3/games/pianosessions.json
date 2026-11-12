@@ -1,0 +1,7255 @@
+[
+  {
+    "_id": "6aecae1f1b5a1c62f0faf055",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-05T16:26:07.946Z",
+    "levelspan": 5,
+    "sessionScore": 570,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x366"
+    },
+    "play": [
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf056"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf057"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf058"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf059"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf05a"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf05b"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf05c"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf05d"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf05e"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf05f"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf060"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf061"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf062"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf063"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aecae1f1b5a1c62f0faf064"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf065"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aecae1f1b5a1c62f0faf066"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf067"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf068"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf069"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf06a"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf06b"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf06c"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf06d"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf06e"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf06f"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf070"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf071"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf072"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf073"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf074"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf075"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf076"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf077"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf078"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf079"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf07a"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf07b"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf07c"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf07d"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf07e"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf07f"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf080"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf081"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf082"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf083"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf084"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf085"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf086"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf087"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf088"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf089"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf08a"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf08b"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf08c"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf08d"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf08e"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf08f"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae1f1b5a1c62f0faf090"
+      }
+    ],
+    "createdAt": "2026-11-05T16:26:07.969Z",
+    "updatedAt": "2026-11-05T16:26:07.969Z",
+    "__v": 0
+  },
+  {
+    "_id": "6aecae201b5a1c62f0faf094",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-05T16:26:08.258Z",
+    "levelspan": 5,
+    "sessionScore": 570,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x366"
+    },
+    "play": [
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf095"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf096"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf097"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf098"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf099"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf09a"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf09b"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf09c"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf09d"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf09e"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf09f"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a0"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a1"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a2"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aecae201b5a1c62f0faf0a3"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a4"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aecae201b5a1c62f0faf0a5"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a6"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a7"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a8"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0a9"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0aa"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ab"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ac"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ad"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ae"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0af"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b0"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b1"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b2"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b3"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b4"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b5"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b6"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b7"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b8"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0b9"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ba"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0bb"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0bc"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0bd"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0be"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0bf"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c0"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c1"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c2"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c3"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c4"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c5"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c6"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c7"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c8"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0c9"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ca"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0cb"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0cc"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0cd"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0ce"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aecae201b5a1c62f0faf0cf"
+      }
+    ],
+    "createdAt": "2026-11-05T16:26:08.286Z",
+    "updatedAt": "2026-11-05T16:26:08.286Z",
+    "__v": 0
+  },
+  {
+    "_id": "6aee0e1cc9544979e0275515",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-06T17:27:56.812Z",
+    "levelspan": 5,
+    "sessionScore": 370,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x442"
+    },
+    "play": [
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.4,
+        "correct": -1
+      },
+      {
+        "responsetime": 2.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0.4,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.2,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275516"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275517"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275518"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275519"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aee0e1cc9544979e027551a"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027551b"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": -1,
+        "_id": "6aee0e1cc9544979e027551c"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 0.4,
+        "correct": -1,
+        "_id": "6aee0e1cc9544979e027551d"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 2.7,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027551e"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027551f"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275520"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275521"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275522"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275523"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275524"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275525"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275526"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275527"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275528"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aee0e1cc9544979e0275529"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 0.4,
+        "correct": -1,
+        "_id": "6aee0e1cc9544979e027552a"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027552b"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027552c"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027552d"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027552e"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 2.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027552f"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275530"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275531"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275532"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275533"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275534"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275535"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275536"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275537"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275538"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275539"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027553a"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027553b"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027553c"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027553d"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027553e"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e027553f"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "pinky",
+        "responsetime": 2.2,
+        "correct": -1,
+        "_id": "6aee0e1cc9544979e0275540"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275541"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aee0e1cc9544979e0275542"
+      }
+    ],
+    "createdAt": "2026-11-06T17:27:56.860Z",
+    "updatedAt": "2026-11-06T17:27:56.860Z",
+    "__v": 0
+  },
+  {
+    "_id": "6aef4342ca6d11b297c7f1db",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-07T15:26:58.264Z",
+    "levelspan": 5,
+    "sessionScore": 175,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x442"
+    },
+    "play": [
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 2,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 2.9,
+        "correct": -1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.3,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0.9,
+        "correct": -1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1dc"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6aef4342ca6d11b297c7f1dd"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1de"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "ring",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1df"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e0"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e1"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e2"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e3"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e4"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1e5"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e6"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e7"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 2,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1e8"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1e9"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "pinky",
+        "responsetime": 0,
+        "correct": -1,
+        "_id": "6aef4342ca6d11b297c7f1ea"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1eb"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1ec"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1ed"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1ee"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1ef"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1f0"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1f1"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1f2"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "ring",
+        "responsetime": 0.3,
+        "correct": -1,
+        "_id": "6aef4342ca6d11b297c7f1f3"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 2.9,
+        "correct": -1,
+        "_id": "6aef4342ca6d11b297c7f1f4"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1f5"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1f6"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1f7"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 2.3,
+        "correct": 1,
+        "_id": "6aef4342ca6d11b297c7f1f8"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "index",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1f9"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6aef4342ca6d11b297c7f1fa"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1fb"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "index",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef4342ca6d11b297c7f1fc"
+      }
+    ],
+    "createdAt": "2026-11-07T15:26:58.273Z",
+    "updatedAt": "2026-11-07T15:26:58.273Z",
+    "__v": 0
+  },
+  {
+    "_id": "6aef434ac21dcf50ba6d4f7c",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-07T15:27:06.004Z",
+    "levelspan": 5,
+    "sessionScore": 3,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x442"
+    },
+    "play": [
+      {
+        "responsetime": 0,
+        "score": 0,
+        "eventName": "spawn_shape",
+        "shapeType": "circle"
+      },
+      {
+        "responsetime": 0,
+        "eventName": "session_start"
+      },
+      {
+        "responsetime": 22,
+        "eventName": "start_drawing",
+        "shapeType": "circle",
+        "hand": "Right"
+      },
+      {
+        "responsetime": 39,
+        "eventName": "end_drawing",
+        "shapeType": "circle",
+        "hand": "Right"
+      },
+      {
+        "responsetime": 39,
+        "eventName": "drawing_fail",
+        "shapeType": "circle",
+        "hand": "Right"
+      },
+      {
+        "responsetime": 300,
+        "score": 3,
+        "eventName": "session_end"
+      }
+    ],
+    "coordinates": [
+      {
+        "x": 0.4566702157258987,
+        "y": 0.62568039894104,
+        "timestamp": 3
+      },
+      {
+        "x": 0.4742261165380478,
+        "y": 0.6232404962182044,
+        "timestamp": 4
+      },
+      {
+        "x": 0.4902494768500328,
+        "y": 0.617714457064867,
+        "timestamp": 6
+      },
+      {
+        "x": 0.49281825572848326,
+        "y": 0.6251832456439733,
+        "timestamp": 8
+      },
+      {
+        "x": 0.5000771512109041,
+        "y": 0.6313670736864209,
+        "timestamp": 9
+      },
+      {
+        "x": 0.5046594893788696,
+        "y": 0.6348959586714208,
+        "timestamp": 10
+      },
+      {
+        "x": 0.5084415202097714,
+        "y": 0.6371563706306964,
+        "timestamp": 11
+      },
+      {
+        "x": 0.5126473404394573,
+        "y": 0.6360410473796234,
+        "timestamp": 13
+      },
+      {
+        "x": 0.5107941599913532,
+        "y": 0.6435677472368629,
+        "timestamp": 13
+      },
+      {
+        "x": 0.5250369632908134,
+        "y": 0.6368535558466837,
+        "timestamp": 14
+      },
+      {
+        "x": 0.6047881443699725,
+        "y": 0.6190808352853275,
+        "timestamp": 15
+      },
+      {
+        "x": 0.6449272563874879,
+        "y": 0.6218285535879557,
+        "timestamp": 17
+      },
+      {
+        "x": 0.7052744910365392,
+        "y": 0.5750525055857785,
+        "timestamp": 20
+      },
+      {
+        "x": 0.8281238778702561,
+        "y": 0.4592458517122175,
+        "timestamp": 22
+      },
+      {
+        "x": 0.8331596000275656,
+        "y": 0.434824394010541,
+        "timestamp": 23
+      },
+      {
+        "x": 0.8372310228133691,
+        "y": 0.4259478899309149,
+        "timestamp": 26
+      },
+      {
+        "x": 0.8482894738609938,
+        "y": 0.46500772692171066,
+        "timestamp": 28
+      },
+      {
+        "x": 0.8608172875671193,
+        "y": 0.5043210129660586,
+        "timestamp": 31
+      },
+      {
+        "x": 0.8593438447126329,
+        "y": 0.588305588386125,
+        "timestamp": 33
+      },
+      {
+        "x": 0.8163629836025411,
+        "y": 0.6922069930498799,
+        "timestamp": 35
+      },
+      {
+        "x": 0.8163629836025411,
+        "y": 0.6922069930498799,
+        "timestamp": 39
+      }
+    ],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f7d"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6aef434ac21dcf50ba6d4f7e"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f7f"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "ring",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f80"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f81"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f82"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f83"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f84"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f85"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f86"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f87"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f88"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 2,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f89"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f8a"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "pinky",
+        "responsetime": 0,
+        "correct": -1,
+        "_id": "6aef434ac21dcf50ba6d4f8b"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f8c"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f8d"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f8e"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f8f"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f90"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f91"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f92"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f93"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "ring",
+        "responsetime": 0.3,
+        "correct": -1,
+        "_id": "6aef434ac21dcf50ba6d4f94"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 2.9,
+        "correct": -1,
+        "_id": "6aef434ac21dcf50ba6d4f95"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f96"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f97"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f98"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 2.3,
+        "correct": 1,
+        "_id": "6aef434ac21dcf50ba6d4f99"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "index",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f9a"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6aef434ac21dcf50ba6d4f9b"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f9c"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "index",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6aef434ac21dcf50ba6d4f9d"
+      }
+    ],
+    "createdAt": "2026-11-07T15:27:06.017Z",
+    "updatedAt": "2026-11-07T15:27:06.017Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1c840a1561aaf74ef943d",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-09T13:18:56.668Z",
+    "levelspan": 6,
+    "sessionScore": 140,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "resolution": "1699x935"
+    },
+    "play": [
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      }
+    ],
+    "coordinates": [],
+    "mode": "laptop",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": -1,
+      "middle": -1,
+      "ring": -1,
+      "pinky": -1,
+      "leftPinky": 6,
+      "leftRing": 5,
+      "leftMiddle": 5,
+      "leftIndex": 5,
+      "rightIndex": 4,
+      "rightMiddle": 5,
+      "rightRing": 5,
+      "rightPinky": 5
+    },
+    "laptopMovements": [
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef943e"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "D",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef943f"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "L",
+        "dx": 1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9440"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "H",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9441"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "A",
+        "dx": -829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9442"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "K",
+        "dx": 1244.5,
+        "dy": 0,
+        "distance": 1244.5,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9443"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "S",
+        "dx": -1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9444"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "H",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9445"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "L",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9446"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "H",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9447"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "S",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9448"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "D",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef9449"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "A",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c840a1561aaf74ef944a"
+      }
+    ],
+    "mobileMovements": [
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef944b"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef944c"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef944d"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef944e"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef944f"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9450"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9451"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9452"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 0.7,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9453"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9454"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9455"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9456"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9457"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c840a1561aaf74ef9458"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "rightIndex",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af1c840a1561aaf74ef9459"
+      }
+    ],
+    "createdAt": "2026-11-09T13:18:56.683Z",
+    "updatedAt": "2026-11-09T13:18:56.683Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1c8719f79ef6b8f090d20",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-09T13:19:45.684Z",
+    "levelspan": 6,
+    "sessionScore": 140,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "resolution": "1699x935"
+    },
+    "play": [
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": -1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "laptop",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": -1,
+      "middle": -1,
+      "ring": -1,
+      "pinky": -1,
+      "leftPinky": 6,
+      "leftRing": 5,
+      "leftMiddle": 5,
+      "leftIndex": 5,
+      "rightIndex": 4,
+      "rightMiddle": 5,
+      "rightRing": 5,
+      "rightPinky": 5
+    },
+    "laptopMovements": [
+      {
+        "fromKey": "D",
+        "toKey": "H",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d21"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "D",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d22"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "K",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d23"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d24"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "S",
+        "dx": -1244.5,
+        "dy": 0,
+        "distance": 1244.5,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d25"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "L",
+        "dx": 1244.5,
+        "dy": 0,
+        "distance": 1244.5,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d26"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "H",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d27"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d28"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "A",
+        "dx": -829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d29"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "L",
+        "dx": 1451.92,
+        "dy": 0,
+        "distance": 1451.92,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d2a"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "A",
+        "dx": -1451.92,
+        "dy": 0,
+        "distance": 1451.92,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d2b"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "S",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d2c"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d2d"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "K",
+        "dx": 1244.5,
+        "dy": 0,
+        "distance": 1244.5,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d2e"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "S",
+        "dx": -1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d2f"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "L",
+        "dx": 1244.5,
+        "dy": 0,
+        "distance": 1244.5,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c8719f79ef6b8f090d30"
+      }
+    ],
+    "mobileMovements": [
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d31"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d32"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d33"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d34"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d35"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d36"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d37"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d38"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1,
+        "correct": -1,
+        "_id": "6af1c8719f79ef6b8f090d39"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d3a"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightRing",
+        "responsetime": 0.8,
+        "correct": -1,
+        "_id": "6af1c8719f79ef6b8f090d3b"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d3c"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d3d"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d3e"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d3f"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d40"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af1c8719f79ef6b8f090d41"
+      }
+    ],
+    "createdAt": "2026-11-09T13:19:45.694Z",
+    "updatedAt": "2026-11-09T13:19:45.694Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1c89ba1561aaf74ef9464",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-09T13:20:27.122Z",
+    "levelspan": 6,
+    "sessionScore": 10,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "resolution": "1699x935"
+    },
+    "play": [
+      {
+        "responsetime": 3,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.6,
+        "correct": -1
+      }
+    ],
+    "coordinates": [],
+    "mode": "laptop",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": -1,
+      "middle": -1,
+      "ring": -1,
+      "pinky": -1,
+      "leftPinky": 6,
+      "leftRing": 5,
+      "leftMiddle": 5,
+      "leftIndex": 5,
+      "rightIndex": 4,
+      "rightMiddle": 5,
+      "rightRing": 5,
+      "rightPinky": 5
+    },
+    "laptopMovements": [
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c89ba1561aaf74ef9465"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c89ba1561aaf74ef9466"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "D",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c89ba1561aaf74ef9467"
+      }
+    ],
+    "mobileMovements": [
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 3,
+        "correct": 1,
+        "_id": "6af1c89ba1561aaf74ef9468"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af1c89ba1561aaf74ef9469"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 0.3,
+        "correct": -1,
+        "_id": "6af1c89ba1561aaf74ef946a"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftIndex",
+        "responsetime": 0.6,
+        "correct": -1,
+        "_id": "6af1c89ba1561aaf74ef946b"
+      }
+    ],
+    "createdAt": "2026-11-09T13:20:27.126Z",
+    "updatedAt": "2026-11-09T13:20:27.126Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1c89ba1561aaf74ef946d",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-09T13:20:27.314Z",
+    "levelspan": 6,
+    "sessionScore": 10,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "resolution": "1699x935"
+    },
+    "play": [
+      {
+        "responsetime": 3,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.6,
+        "correct": -1
+      }
+    ],
+    "coordinates": [],
+    "mode": "laptop",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": -1,
+      "middle": -1,
+      "ring": -1,
+      "pinky": -1,
+      "leftPinky": 6,
+      "leftRing": 5,
+      "leftMiddle": 5,
+      "leftIndex": 5,
+      "rightIndex": 4,
+      "rightMiddle": 5,
+      "rightRing": 5,
+      "rightPinky": 5
+    },
+    "laptopMovements": [
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c89ba1561aaf74ef946e"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c89ba1561aaf74ef946f"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "D",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c89ba1561aaf74ef9470"
+      }
+    ],
+    "mobileMovements": [
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 3,
+        "correct": 1,
+        "_id": "6af1c89ba1561aaf74ef9471"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af1c89ba1561aaf74ef9472"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 0.3,
+        "correct": -1,
+        "_id": "6af1c89ba1561aaf74ef9473"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftIndex",
+        "responsetime": 0.6,
+        "correct": -1,
+        "_id": "6af1c89ba1561aaf74ef9474"
+      }
+    ],
+    "createdAt": "2026-11-09T13:20:27.318Z",
+    "updatedAt": "2026-11-09T13:20:27.318Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1c90f9f79ef6b8f090d85",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-09T13:22:23.868Z",
+    "levelspan": 6,
+    "sessionScore": 355,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "resolution": "1699x935"
+    },
+    "play": [
+      {
+        "responsetime": 3.7,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.2,
+        "correct": -1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 2.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.6,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.7,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.5,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "laptop",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": -1,
+      "middle": -1,
+      "ring": -1,
+      "pinky": -1,
+      "leftPinky": 6,
+      "leftRing": 5,
+      "leftMiddle": 5,
+      "leftIndex": 5,
+      "rightIndex": 4,
+      "rightMiddle": 5,
+      "rightRing": 5,
+      "rightPinky": 5
+    },
+    "laptopMovements": [
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d86"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "K",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d87"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d88"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "K",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d89"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d8a"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "D",
+        "dx": -1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d8b"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "K",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d8c"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "H",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d8d"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "S",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d8e"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "F",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 745.96,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d8f"
+      },
+      {
+        "fromKey": "F",
+        "toKey": "D",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 745.96,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d90"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "J",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d91"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "K",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d92"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d93"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "J",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d94"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "L",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d95"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "J",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d96"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "F",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 745.96,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d97"
+      },
+      {
+        "fromKey": "F",
+        "toKey": "H",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 745.96,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d98"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "J",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d99"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "H",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d9a"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d9b"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "A",
+        "dx": -829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d9c"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "D",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d9d"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "S",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d9e"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090d9f"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "J",
+        "dx": 1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da0"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "H",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da1"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da2"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "K",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da3"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "K",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da4"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "J",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da5"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "S",
+        "dx": -829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da6"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "F",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 745.96,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da7"
+      },
+      {
+        "fromKey": "F",
+        "toKey": "A",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 745.96,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da8"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090da9"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "S",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090daa"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090dab"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "L",
+        "dx": 1451.92,
+        "dy": 0,
+        "distance": 1451.92,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090dac"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "A",
+        "dx": -1451.92,
+        "dy": 0,
+        "distance": 1451.92,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090dad"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090dae"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "L",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090daf"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "J",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090db0"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "H",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090db1"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "L",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c90f9f79ef6b8f090db2"
+      }
+    ],
+    "mobileMovements": [
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftPinky",
+        "responsetime": 3.7,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090db3"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 0.2,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090db4"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "rightIndex",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af1c90f9f79ef6b8f090db5"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 2.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090db6"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090db7"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090db8"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090db9"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dba"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dbb"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 2,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dbc"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dbd"
+      },
+      {
+        "key": "F",
+        "finger": "leftIndex",
+        "expectedFinger": "leftIndex",
+        "responsetime": 2.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dbe"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dbf"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 2.1,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc0"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc1"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc2"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc3"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc4"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc5"
+      },
+      {
+        "key": "F",
+        "finger": "leftIndex",
+        "expectedFinger": "leftIndex",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc6"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc7"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc8"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dc9"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftPinky",
+        "responsetime": 0.6,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090dca"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090dcb"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.3,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090dcc"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dcd"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dce"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dcf"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd0"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightRing",
+        "responsetime": 0.7,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090dd1"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 0.5,
+        "correct": -1,
+        "_id": "6af1c90f9f79ef6b8f090dd2"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd3"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd4"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd5"
+      },
+      {
+        "key": "F",
+        "finger": "leftIndex",
+        "expectedFinger": "leftIndex",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd6"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd7"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd8"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dd9"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dda"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 2.1,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090ddb"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090ddc"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090ddd"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090dde"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090ddf"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090de0"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c90f9f79ef6b8f090de1"
+      }
+    ],
+    "createdAt": "2026-11-09T13:22:23.919Z",
+    "updatedAt": "2026-11-09T13:22:23.919Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af1c9129f79ef6b8f090de8",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-09T13:22:26.888Z",
+    "levelspan": 6,
+    "sessionScore": 355,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "resolution": "1699x935"
+    },
+    "play": [
+      {
+        "responsetime": 3.7,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.2,
+        "correct": -1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 2.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.6,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.7,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.5,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "laptop",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": -1,
+      "middle": -1,
+      "ring": -1,
+      "pinky": -1,
+      "leftPinky": 6,
+      "leftRing": 5,
+      "leftMiddle": 5,
+      "leftIndex": 5,
+      "rightIndex": 4,
+      "rightMiddle": 5,
+      "rightRing": 5,
+      "rightPinky": 5
+    },
+    "laptopMovements": [
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090de9"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "K",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dea"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090deb"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "K",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dec"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090ded"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "D",
+        "dx": -1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dee"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "K",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090def"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "H",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df0"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "S",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df1"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "F",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 745.96,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df2"
+      },
+      {
+        "fromKey": "F",
+        "toKey": "D",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 745.96,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df3"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "J",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df4"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "K",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df5"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "L",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df6"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "J",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df7"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "L",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df8"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "J",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090df9"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "F",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 745.96,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dfa"
+      },
+      {
+        "fromKey": "F",
+        "toKey": "H",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 745.96,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dfb"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "J",
+        "dx": 207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dfc"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "H",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dfd"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dfe"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "A",
+        "dx": -829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090dff"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "D",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 538.54,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e00"
+      },
+      {
+        "fromKey": "D",
+        "toKey": "S",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 538.54,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e01"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e02"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "J",
+        "dx": 1037.08,
+        "dy": 0,
+        "distance": 1037.08,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e03"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "H",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e04"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "H",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e05"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "K",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e06"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "K",
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1368.21,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e07"
+      },
+      {
+        "fromKey": "K",
+        "toKey": "J",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1368.21,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e08"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "S",
+        "dx": -829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e09"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "F",
+        "dx": 414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 745.96,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e0a"
+      },
+      {
+        "fromKey": "F",
+        "toKey": "A",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 745.96,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e0b"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e0c"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "S",
+        "dx": -622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 331.13,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e0d"
+      },
+      {
+        "fromKey": "S",
+        "toKey": "A",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 331.13,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e0e"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "L",
+        "dx": 1451.92,
+        "dy": 0,
+        "distance": 1451.92,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e0f"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "A",
+        "dx": -1451.92,
+        "dy": 0,
+        "distance": 1451.92,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 123.71,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e10"
+      },
+      {
+        "fromKey": "A",
+        "toKey": "H",
+        "dx": 829.67,
+        "dy": 0,
+        "distance": 829.67,
+        "fromX": 123.71,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e11"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "L",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e12"
+      },
+      {
+        "fromKey": "L",
+        "toKey": "J",
+        "dx": -414.83,
+        "dy": 0,
+        "distance": 414.83,
+        "fromX": 1575.63,
+        "fromY": 457.5,
+        "toX": 1160.79,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e13"
+      },
+      {
+        "fromKey": "J",
+        "toKey": "H",
+        "dx": -207.42,
+        "dy": 0,
+        "distance": 207.42,
+        "fromX": 1160.79,
+        "fromY": 457.5,
+        "toX": 953.38,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e14"
+      },
+      {
+        "fromKey": "H",
+        "toKey": "L",
+        "dx": 622.25,
+        "dy": 0,
+        "distance": 622.25,
+        "fromX": 953.38,
+        "fromY": 457.5,
+        "toX": 1575.63,
+        "toY": 457.5,
+        "_id": "6af1c9129f79ef6b8f090e15"
+      }
+    ],
+    "mobileMovements": [
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftPinky",
+        "responsetime": 3.7,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e16"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 0.2,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e17"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "rightIndex",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af1c9129f79ef6b8f090e18"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 2.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e19"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e1a"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e1b"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e1c"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e1d"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e1e"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 2,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e1f"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e20"
+      },
+      {
+        "key": "F",
+        "finger": "leftIndex",
+        "expectedFinger": "leftIndex",
+        "responsetime": 2.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e21"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e22"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 2.1,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e23"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.9,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e24"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e25"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e26"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e27"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e28"
+      },
+      {
+        "key": "F",
+        "finger": "leftIndex",
+        "expectedFinger": "leftIndex",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e29"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e2a"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e2b"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e2c"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "leftPinky",
+        "responsetime": 0.6,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e2d"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftMiddle",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e2e"
+      },
+      {
+        "key": "D",
+        "finger": "leftMiddle",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.3,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e2f"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e30"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e31"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e32"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e33"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightRing",
+        "responsetime": 0.7,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e34"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 0.5,
+        "correct": -1,
+        "_id": "6af1c9129f79ef6b8f090e35"
+      },
+      {
+        "key": "K",
+        "finger": "rightRing",
+        "expectedFinger": "rightRing",
+        "responsetime": 1.3,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e36"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e37"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e38"
+      },
+      {
+        "key": "F",
+        "finger": "leftIndex",
+        "expectedFinger": "leftIndex",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e39"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e3a"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e3b"
+      },
+      {
+        "key": "S",
+        "finger": "leftRing",
+        "expectedFinger": "leftRing",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e3c"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e3d"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 2.1,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e3e"
+      },
+      {
+        "key": "A",
+        "finger": "leftPinky",
+        "expectedFinger": "leftPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e3f"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e40"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e41"
+      },
+      {
+        "key": "J",
+        "finger": "rightMiddle",
+        "expectedFinger": "rightMiddle",
+        "responsetime": 1.7,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e42"
+      },
+      {
+        "key": "H",
+        "finger": "rightIndex",
+        "expectedFinger": "rightIndex",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e43"
+      },
+      {
+        "key": "L",
+        "finger": "rightPinky",
+        "expectedFinger": "rightPinky",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af1c9129f79ef6b8f090e44"
+      }
+    ],
+    "createdAt": "2026-11-09T13:22:26.923Z",
+    "updatedAt": "2026-11-09T13:22:26.923Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af33c9f0258de9572d76b29",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-10T15:47:43.197Z",
+    "levelspan": 5,
+    "sessionScore": 155,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x1796"
+    },
+    "play": [
+      {
+        "responsetime": 1.5,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 1.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 2.7,
+        "correct": -1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0.7,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0.7,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.1,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.4,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 2.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.7,
+        "correct": -1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.9,
+        "correct": -1
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.5,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b2a"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b2b"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b2c"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b2d"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b2e"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b2f"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b30"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b31"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.8,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b32"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b33"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33c9f0258de9572d76b34"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 1.3,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b35"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "ring",
+        "responsetime": 2.7,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b36"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33c9f0258de9572d76b37"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "pinky",
+        "responsetime": 0.7,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b38"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "middle",
+        "responsetime": 1.4,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b39"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b3a"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "middle",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33c9f0258de9572d76b3b"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "ring",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33c9f0258de9572d76b3c"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 0.7,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b3d"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b3e"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b3f"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b40"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "pinky",
+        "responsetime": 1.3,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b41"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b42"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.1,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b43"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 2.4,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b44"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "ring",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33c9f0258de9572d76b45"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 2.4,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b46"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b47"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 1.7,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b48"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "ring",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33c9f0258de9572d76b49"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "index",
+        "responsetime": 0,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b4a"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1.4,
+        "correct": 1,
+        "_id": "6af33c9f0258de9572d76b4b"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 1.9,
+        "correct": -1,
+        "_id": "6af33c9f0258de9572d76b4c"
+      }
+    ],
+    "createdAt": "2026-11-10T15:47:43.213Z",
+    "updatedAt": "2026-11-10T15:47:43.213Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af33f3e87008e742485de3b",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-10T15:58:54.995Z",
+    "levelspan": 5,
+    "sessionScore": 130,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x442"
+    },
+    "play": [
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": -1,
+        "correct": 0
+      },
+      {
+        "responsetime": 0.9,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.3,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.2,
+        "correct": -1
+      },
+      {
+        "responsetime": 1.4,
+        "correct": -1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de3c"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de3d"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de3e"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de3f"
+      },
+      {
+        "key": "none",
+        "finger": "none",
+        "expectedFinger": "pinky",
+        "responsetime": -1,
+        "correct": 0,
+        "_id": "6af33f3e87008e742485de40"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": -1,
+        "_id": "6af33f3e87008e742485de41"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 1.4,
+        "correct": -1,
+        "_id": "6af33f3e87008e742485de42"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1.6,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de43"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "index",
+        "responsetime": 1.3,
+        "correct": -1,
+        "_id": "6af33f3e87008e742485de44"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "pinky",
+        "responsetime": 1.3,
+        "correct": -1,
+        "_id": "6af33f3e87008e742485de45"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": -1,
+        "_id": "6af33f3e87008e742485de46"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "middle",
+        "responsetime": 1.4,
+        "correct": -1,
+        "_id": "6af33f3e87008e742485de47"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de48"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de49"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de4a"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de4b"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de4c"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de4d"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de4e"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de4f"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de50"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de51"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33f3e87008e742485de52"
+      }
+    ],
+    "createdAt": "2026-11-10T15:58:55.005Z",
+    "updatedAt": "2026-11-10T15:58:55.005Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af33fc80258de9572d76cac",
+    "user": "6aead3afddbab47f9d68ae0b",
+    "gameType": "piano_finger",
+    "gameName": "Piano - Finger Dexterity",
+    "time": "2026-11-10T16:01:12.075Z",
+    "levelspan": 5,
+    "sessionScore": 130,
+    "systemMetrics": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "resolution": "980x442"
+    },
+    "play": [
+      {
+        "responsetime": 1.2,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.7,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.9,
+        "correct": 1
+      },
+      {
+        "responsetime": 2.6,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 1,
+        "correct": 1
+      },
+      {
+        "responsetime": 0.8,
+        "correct": 1
+      }
+    ],
+    "coordinates": [],
+    "mode": "mobile",
+    "fingerTimeouts": {
+      "thumb": -1,
+      "index": 5,
+      "middle": 5,
+      "ring": 5,
+      "pinky": 5,
+      "leftPinky": -1,
+      "leftRing": -1,
+      "leftMiddle": -1,
+      "leftIndex": -1,
+      "rightIndex": -1,
+      "rightMiddle": -1,
+      "rightRing": -1,
+      "rightPinky": -1
+    },
+    "laptopMovements": [],
+    "mobileMovements": [
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 1.2,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cad"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cae"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76caf"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb0"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.7,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb1"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb2"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb3"
+      },
+      {
+        "key": "F",
+        "finger": "index",
+        "expectedFinger": "index",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb4"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.9,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb5"
+      },
+      {
+        "key": "S",
+        "finger": "ring",
+        "expectedFinger": "ring",
+        "responsetime": 2.6,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb6"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb7"
+      },
+      {
+        "key": "A",
+        "finger": "pinky",
+        "expectedFinger": "pinky",
+        "responsetime": 1,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb8"
+      },
+      {
+        "key": "D",
+        "finger": "middle",
+        "expectedFinger": "middle",
+        "responsetime": 0.8,
+        "correct": 1,
+        "_id": "6af33fc80258de9572d76cb9"
+      }
+    ],
+    "createdAt": "2026-11-10T16:01:12.080Z",
+    "updatedAt": "2026-11-10T16:01:12.080Z",
+    "__v": 0
+  }
+]

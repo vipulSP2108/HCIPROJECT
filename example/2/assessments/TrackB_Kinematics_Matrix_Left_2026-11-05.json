@@ -1,13 +1,13 @@
 {
   "reportTitle": "LimbPlay Track B Clinical Kinematics Matrix Report",
-  "generatedAt": "2026-11-05T15:39:25.863Z",
+  "generatedAt": "2026-11-12T13:23:16.599Z",
   "formattedDate": "11/5/2026, 8:36:06 PM",
   "patientMetadata": {
     "userId": "6aead3afddbab47f9d68ae05",
     "patientName": "Study Patient 2",
     "patientEmail": "patient2@demo.com",
     "assessedArm": "Left",
-    "assessmentId": "6aec9a69fc2577bc0ab9e0f6",
+    "assessmentId": "6aec9b5efc2577bc0ab9e0fa",
     "phase": "pre",
     "overallScore": 0
   },
