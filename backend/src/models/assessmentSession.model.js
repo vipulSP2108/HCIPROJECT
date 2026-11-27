@@ -115,9 +115,25 @@ const clinicalMetricsSchema = new mongoose.Schema({
   rom_sweepDuration_ms:       { type: Number },
   rom_totalScore:             { type: Number },  // 0–9
 
+  // Fields computed by clinicalMetrics.js that were previously dropped on save
+  transfer_score:             { type: Number },  // blocks minus collision penalty
+  transfer_collisionPenalty:  { type: Number },
+  pinch_openScore:            { type: Number },  // 0 or 3 (open-hand spread)
+  reaction_trialsCompleted:   { type: Number },
+  reaction_hitsCount:         { type: Number },
+  rom_circleCoveragePct:      { type: Number },
+  rom_cumulativeDeg:          { type: Number },
+  rom_lapsCompleted:          { type: Number },
+  rom_pathSimilarityPct:      { type: Number },
+  rom_avgAngularSpeed:        { type: Number },
+
+  // Data coverage (added Track B cleanup)
+  clinical_testsCompleted:    { type: Number },  // 0–5 tests with measured data
+  clinical_coverage:          { type: Number },  // testsCompleted / 5
+
   // Clinical composite score (0–100)
   clinical_overallScore:      { type: Number },
-  clinical_uncappedScore:     { type: Number },
+  clinical_uncappedScore:     { type: Number },  // DEPRECATED, not displayed
 }, { _id: false });
 
 // ─── Prescribed game entry for Track A ──────────────────────────────────────
@@ -133,7 +149,9 @@ const prescribedGameSchema = new mongoose.Schema({
 const assessmentSessionSchema = new mongoose.Schema({
   user:        { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   phase:       { type: String, enum: ['pre', 'ongoing', 'post'], required: true },
-  track:       { type: String, enum: ['game', 'clinical', 'both'], default: 'both' },
+  // Track B (clinical battery) is the only active track. 'game' and 'both' are legacy values
+  // from before Track A (game sessions) was retired; old documents keep them for reference.
+  track:       { type: String, enum: ['game', 'clinical', 'both'], default: 'clinical' },
   label:       { type: String, default: '' },   // e.g. "Week 3 Check-in"
   status:      { type: String, enum: ['in_progress', 'completed', 'abandoned'], default: 'in_progress' },
   createdAt:   { type: Date, default: Date.now },

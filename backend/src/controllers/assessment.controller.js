@@ -1,20 +1,24 @@
+// Track B only (clinical battery). Track A (game-session metrics) was retired from the
+// assessment module; game session models are still used by the games themselves.
 const AssessmentSession   = require('../models/assessmentSession.model');
 const ClinicalTestSession = require('../models/clinicalTestSession.model');
-const GameSession         = require('../models/gameSession.model');
-const FruitBasketSession  = require('../models/fruitBasketSession.model');
-const BoardDrawingSession = require('../models/boardDrawingSession.model');
-const PianoSession        = require('../models/pianoSession.model');
 
-const { computeGameMetrics }                     = require('../utils/assessmentMetrics');
-const { computeClinicalMetrics, classifyImprovement, MCID } = require('../utils/clinicalMetrics');
+const { computeClinicalMetrics, classifyImprovement } = require('../utils/clinicalMetrics');
 const { saveUserMatrixFiles, listUserFiles, USER_FILES_BASE_DIR } = require('../utils/matrixFileStorage');
 const path = require('path');
 const fs   = require('fs');
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-const COMBINED_GAME_WEIGHT     = 0.50;
-const COMBINED_CLINICAL_WEIGHT = 0.50;
+// Clinical fields compared between two assessments and their MCID thresholds (clinicalMetrics.MCID).
+const MCID_COMPARED_FIELDS = [
+  'gross_totalScore',
+  'transfer_blocksTransferred',
+  'pinch_totalScore',
+  'reaction_reactionScore',
+  'rom_totalScore',
+  'clinical_overallScore',
+];
 
 const safeNum = (v, fallback = null) => {
   const n = Number(v);
@@ -24,27 +28,25 @@ const safeNum = (v, fallback = null) => {
 // ─── CREATE ASSESSMENT ────────────────────────────────────────────────────────
 /**
  * POST /api/assessment/
- * Body: { phase, track, label, prescribedGames[] }
+ * Body: { phase, label }   (track is always 'clinical'; game fields are ignored)
  */
 exports.createAssessment = async (req, res) => {
   try {
-    const { phase, track = 'both', label = '', prescribedGames = [] } = req.body;
+    // Only the clinical battery (Track B) is offered. `track` and `prescribedGames` in the
+    // body are ignored so old clients cannot create game-track assessments.
+    const { phase, label = '' } = req.body;
 
     if (!phase || !['pre', 'ongoing', 'post'].includes(phase)) {
       return res.status(400).json({ success: false, message: 'Invalid phase. Must be pre, ongoing, or post.' });
     }
 
-    const games = Array.isArray(prescribedGames)
-      ? prescribedGames.map(g => ({ gameType: g, completed: false, gameSessionId: null }))
-      : [];
-
     const assessment = await AssessmentSession.create({
-      user:           req.user._id,
+      user:            req.user._id,
       phase,
-      track,
-      label,
-      status:         'in_progress',
-      prescribedGames: games,
+      track:           'clinical',
+      label:           String(label || '').slice(0, 80),
+      status:          'in_progress',
+      prescribedGames: [],
     });
 
     res.status(201).json({ success: true, assessment });
@@ -58,7 +60,8 @@ exports.createAssessment = async (req, res) => {
 /**
  * PATCH /api/assessment/:id/link-session
  * Body: { gameType, gameSessionId }
- * Called after a game session is saved to mark it as completed for Track A.
+ * DEPRECATED: Track A (game sessions) was retired. Kept only so game pages that still call
+ * it do not error. The assessment flow no longer launches games, so it is not called from there.
  */
 exports.linkGameSession = async (req, res) => {
   try {
@@ -150,7 +153,8 @@ exports.saveClinicalSession = async (req, res) => {
 // ─── FINALISE ASSESSMENT ──────────────────────────────────────────────────────
 /**
  * POST /api/assessment/:id/finalise
- * Pulls all linked session data, computes metrics, marks assessment completed.
+ * Computes Track B metrics from the saved clinical battery and closes the assessment.
+ * Requires the clinical battery to have been saved first (POST .../clinical-session).
  */
 exports.finaliseAssessment = async (req, res) => {
   try {
@@ -159,82 +163,24 @@ exports.finaliseAssessment = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Assessment not found.' });
     }
 
-    // --- Fallback Auto-Linking ---
-    for (const g of assessment.prescribedGames) {
-      if (!g.gameSessionId) {
-        const ModelMap = {
-          'piano': PianoSession,
-          'fruit_basket': FruitBasketSession,
-          'board_drawing': BoardDrawingSession,
-          'shape_tracing': GameSession
-        };
-        const Model = ModelMap[g.gameType];
-        if (Model) {
-          const query = { user: req.user._id };
-          if (g.gameType === 'shape_tracing') query.gameType = 'shape_tracing';
-          const recentSession = await Model.findOne(query).sort({ _id: -1 });
-          const sessionTime = recentSession?.time || recentSession?.createdAt || recentSession?._id?.getTimestamp?.();
-          
-          if (recentSession && sessionTime && sessionTime >= assessment.createdAt) {
-            g.gameSessionId = recentSession._id;
-            g.completed = true;
-          }
-        }
-      }
-    }
-    
-    // ── Track A: fetch linked game sessions ──────────────────────────────────
-    const completedGames = assessment.prescribedGames.filter(g => g.completed && g.gameSessionId);
-    const sessionIdsByType = {};
-    completedGames.forEach(g => {
-      (sessionIdsByType[g.gameType] = sessionIdsByType[g.gameType] || []).push(g.gameSessionId);
-    });
-
-    const [pianoSessions, fruitBasketSessions, boardDrawingSessions, shapeTracingSessions] = await Promise.all([
-      sessionIdsByType['piano']         ? PianoSession.find({ _id: { $in: sessionIdsByType['piano'] } })         : [],
-      sessionIdsByType['fruit_basket']  ? FruitBasketSession.find({ _id: { $in: sessionIdsByType['fruit_basket'] } })  : [],
-      sessionIdsByType['board_drawing'] ? BoardDrawingSession.find({ _id: { $in: sessionIdsByType['board_drawing'] } }) : [],
-      sessionIdsByType['shape_tracing'] ? GameSession.find({ _id: { $in: sessionIdsByType['shape_tracing'] } })  : [],
-    ]);
-
-    let gameMetrics     = null;
-    let clinicalMetrics = null;
-
-    if (['game', 'both'].includes(assessment.track) && completedGames.length) {
-      gameMetrics = computeGameMetrics({ pianoSessions, fruitBasketSessions, boardDrawingSessions, shapeTracingSessions });
-      assessment.gameMetrics = gameMetrics;
+    if (!assessment.clinicalTestSessionId) {
+      return res.status(400).json({
+        success: false,
+        message: 'No clinical battery results saved yet. Complete the clinical tests before finalising.',
+      });
     }
 
-    // ── Track B: compute clinical metrics from linked clinical session ────────
-    if (['clinical', 'both'].includes(assessment.track) && assessment.clinicalTestSessionId) {
-      const clinicalSession = await ClinicalTestSession.findById(assessment.clinicalTestSessionId);
-      if (clinicalSession) {
-        clinicalMetrics = computeClinicalMetrics(clinicalSession);
-        assessment.clinicalMetrics = clinicalMetrics;
-      }
+    const clinicalSession = await ClinicalTestSession.findById(assessment.clinicalTestSessionId);
+    if (!clinicalSession) {
+      return res.status(400).json({ success: false, message: 'Linked clinical session is missing.' });
     }
 
-    // ── Combined overall score ────────────────────────────────────────────────
-    const gameOverall     = safeNum(gameMetrics?.summary_overall);
-    const clinicalOverall = safeNum(clinicalMetrics?.clinical_overallScore);
-
-    const gameUncapped     = safeNum(gameMetrics?.summary_uncappedScore, 0);
-    const clinicalUncapped = safeNum(clinicalMetrics?.clinical_uncappedScore, 0);
-
-    if (gameOverall !== null && clinicalOverall !== null) {
-      assessment.overallScore = Math.round(
-        gameOverall * COMBINED_GAME_WEIGHT + clinicalOverall * COMBINED_CLINICAL_WEIGHT
-      );
-    } else {
-      assessment.overallScore = gameOverall ?? clinicalOverall;
-    }
-
-    if (gameUncapped > 0 || clinicalUncapped > 0) {
-      assessment.overallUncappedScore = gameUncapped + clinicalUncapped;
-    }
-
-    assessment.status      = 'completed';
-    assessment.completedAt = new Date();
+    const clinicalMetrics = computeClinicalMetrics(clinicalSession);
+    assessment.track          = 'clinical';
+    assessment.clinicalMetrics = clinicalMetrics;
+    assessment.overallScore   = safeNum(clinicalMetrics.clinical_overallScore);
+    assessment.status         = 'completed';
+    assessment.completedAt    = new Date();
     await assessment.save();
 
     res.json({ success: true, assessment });
@@ -301,7 +247,9 @@ exports.listAssessments = async (req, res) => {
 // ─── COMPARE TWO ASSESSMENTS ──────────────────────────────────────────────────
 /**
  * GET /api/assessment/compare?a=:id1&b=:id2
- * Returns delta between two assessments (b minus a for all numeric fields).
+ * Delta (b minus a) for every numeric clinical metric, MCID classification for the key
+ * outcomes, and warnings when the two assessments are not directly comparable
+ * (different arm assessed, or incomplete battery coverage).
  */
 exports.compareAssessments = async (req, res) => {
   try {
@@ -319,46 +267,56 @@ exports.compareAssessments = async (req, res) => {
       return res.status(404).json({ success: false, message: 'One or both assessments not found.' });
     }
 
-    // Compute deltas for all flat numeric fields in gameMetrics and clinicalMetrics
-    const delta = {};
-    const computeDelta = (objA, objB, prefix) => {
-      if (!objA || !objB) return;
-      Object.keys({ ...objA.toObject?.() || objA, ...objB.toObject?.() || objB }).forEach(key => {
-        const vA = safeNum((objA.toObject ? objA.toObject() : objA)[key]);
-        const vB = safeNum((objB.toObject ? objB.toObject() : objB)[key]);
-        if (vA !== null && vB !== null) {
-          delta[`${prefix}_${key}_delta`] = Math.round((vB - vA) * 100) / 100;
-        }
-      });
-    };
+    // Arm assessed is stored on the clinical session, not the assessment.
+    const [clinA, clinB] = await Promise.all([
+      assessA.clinicalTestSessionId ? ClinicalTestSession.findById(assessA.clinicalTestSessionId).select('activeArm') : null,
+      assessB.clinicalTestSessionId ? ClinicalTestSession.findById(assessB.clinicalTestSessionId).select('activeArm') : null,
+    ]);
+    const armA = clinA?.activeArm || null;
+    const armB = clinB?.activeArm || null;
 
-    computeDelta(assessA.gameMetrics, assessB.gameMetrics, 'game');
-    computeDelta(assessA.clinicalMetrics, assessB.clinicalMetrics, 'clinical');
+    const warnings = [];
+    const armMismatch = Boolean(armA && armB && armA !== armB);
+    if (armMismatch) {
+      warnings.push(`Different arms assessed (${armA} vs ${armB}). Deltas compare different limbs; MCID status is not valid.`);
+    }
+    const coverageA = safeNum(assessA.clinicalMetrics?.clinical_coverage);
+    const coverageB = safeNum(assessB.clinicalMetrics?.clinical_coverage);
+    if ((coverageA !== null && coverageA < 1) || (coverageB !== null && coverageB < 1)) {
+      warnings.push('One or both batteries are incomplete. Composite deltas may not be comparable.');
+    }
+
+    // Delta for every flat numeric clinical metric present in both assessments.
+    const delta = {};
+    const objA = assessA.clinicalMetrics?.toObject ? assessA.clinicalMetrics.toObject() : (assessA.clinicalMetrics || {});
+    const objB = assessB.clinicalMetrics?.toObject ? assessB.clinicalMetrics.toObject() : (assessB.clinicalMetrics || {});
+    Object.keys({ ...objA, ...objB }).forEach((key) => {
+      const vA = safeNum(objA[key]);
+      const vB = safeNum(objB[key]);
+      if (vA !== null && vB !== null) {
+        delta[`clinical_${key}_delta`] = Math.round((vB - vA) * 100) / 100;
+      }
+    });
 
     delta.overallScore_delta = safeNum(assessB.overallScore) !== null && safeNum(assessA.overallScore) !== null
       ? (safeNum(assessB.overallScore) - safeNum(assessA.overallScore))
       : null;
 
-    // ── MCID-based clinical improvement classifications ────────────────────────
+    // MCID classification for the key outcomes. Not meaningful across different arms.
     const mcidClassifications = {};
-    const clinicalMetricKeys = [
-      { key: 'gross_totalScore',           field: 'clinical_gross_totalScore_delta',           invert: false },
-      { key: 'transfer_blocksTransferred', field: 'clinical_transfer_blocksTransferred_delta',  invert: false },
-      { key: 'pinch_totalScore',           field: 'clinical_pinch_totalScore_delta',            invert: false },
-      { key: 'reaction_reactionScore',     field: 'clinical_reaction_reactionScore_delta',      invert: false },
-      { key: 'rom_totalScore',             field: 'clinical_rom_totalScore_delta',              invert: false },
-      { key: 'clinical_overallScore',      field: 'clinical_clinical_overallScore_delta',       invert: false },
-    ];
-    clinicalMetricKeys.forEach(({ key, field, invert }) => {
-      if (delta[field] != null) {
-        mcidClassifications[key] = classifyImprovement(key, delta[field], invert);
-      }
-    });
+    if (!armMismatch) {
+      MCID_COMPARED_FIELDS.forEach((field) => {
+        const d = delta[`clinical_${field}_delta`];
+        if (d != null) mcidClassifications[field] = classifyImprovement(field, d);
+      });
+    }
 
     res.json({
       success: true,
-      assessmentA: { _id: assessA._id, phase: assessA.phase, label: assessA.label, completedAt: assessA.completedAt, overallScore: assessA.overallScore },
-      assessmentB: { _id: assessB._id, phase: assessB.phase, label: assessB.label, completedAt: assessB.completedAt, overallScore: assessB.overallScore },
+      assessmentA: { _id: assessA._id, phase: assessA.phase, label: assessA.label, completedAt: assessA.completedAt, overallScore: assessA.overallScore, activeArm: armA, coverage: coverageA },
+      assessmentB: { _id: assessB._id, phase: assessB.phase, label: assessB.label, completedAt: assessB.completedAt, overallScore: assessB.overallScore, activeArm: armB, coverage: coverageB },
+      armMismatch,
+      warnings,
       delta,
       mcidClassifications,
     });

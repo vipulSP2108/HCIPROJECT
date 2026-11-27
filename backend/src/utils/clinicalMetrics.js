@@ -95,9 +95,10 @@ const scoreReachZone = (zone) => {
   if (!zone.success) {
     return zone.partialReach ? 1 : 0;
   }
+  // ARAT rubric: 3 = reached within the fast threshold with normal posture.
+  // 2 = reached but abnormally long (> REACH_FAST_THRESHOLD_MS, up to any time) or with trunk compensation.
   const lat = safeNum(zone.latency_ms, Infinity);
   if (lat <= REACH_FAST_THRESHOLD_MS && !zone.compensationDetected) return 3;
-  if (lat <= REACH_SLOW_THRESHOLD_MS || zone.compensationDetected)  return 2;
   return 2;
 };
 
@@ -201,10 +202,13 @@ const scorePinchAttempt = (attempt) => {
   const acc   = safeNum(attempt.accuracy, 1);
   const dwell = safeNum(attempt.dwellActual_ms, 0);
 
-  if (acc <= PINCH_CLEAN_THRESHOLD && dwell >= PINCH_FULL_DWELL_MS)    return 3;
+  // A dwell with no pinch (tips too far apart) is not a pinch: no credit at all.
+  // Previously a 400 ms hold alone earned 2 points regardless of accuracy.
+  if (acc > PINCH_ATTEMPT_THRESHOLD) return 0;
+
+  if (acc <= PINCH_CLEAN_THRESHOLD && dwell >= PINCH_FULL_DWELL_MS)      return 3;
   if (acc <= PINCH_PARTIAL_THRESHOLD || dwell >= PINCH_PARTIAL_DWELL_MS) return 2;
-  if (acc <= PINCH_ATTEMPT_THRESHOLD)                                    return 1;
-  return 0;
+  return 1;
 };
 
 /**
@@ -409,7 +413,15 @@ const computeClinicalMetrics = (clinicalSession) => {
   const raw = { ...gross, ...transfer, ...pinch, ...reaction, ...rom };
   const composite = computeClinicalComposite(raw);
 
+  // Coverage: how many of the five tests have measured data. A composite built from
+  // fewer than five tests is not directly comparable with a full battery.
+  const hasData = (group) => Object.values(group).some((v) => v !== null && v !== undefined);
+  const testsCompleted = [gross, transfer, pinch, reaction, rom].filter(hasData).length;
+  const coverage = Math.round((testsCompleted / 5) * 100) / 100;
+
   // ─── Uncapped Kinematic Performance Score ───────────────────────────
+  // DEPRECATED: sums quantities with different units and no reference range.
+  // Kept so old assessments still compute; not shown in the report.
   let uncapped = 0;
   
   if (raw.gross_avgLatency_ms) {
@@ -429,7 +441,13 @@ const computeClinicalMetrics = (clinicalSession) => {
     uncapped += raw.pinch_totalScore * 50;
   }
 
-  return { ...raw, clinical_overallScore: composite, clinical_uncappedScore: uncapped };
+  return {
+    ...raw,
+    clinical_overallScore: composite,
+    clinical_uncappedScore: uncapped,
+    clinical_testsCompleted: testsCompleted,
+    clinical_coverage: coverage,
+  };
 };
 
 // ─── MCID-based Improvement Classifier ───────────────────────────────────────
@@ -444,26 +462,27 @@ const computeClinicalMetrics = (clinicalSession) => {
  * @returns {object} { classification, label, isSignificant }
  */
 const classifyImprovement = (metricKey, delta, invertDelta = false) => {
+  const threshold = MCID[metricKey] || 1.0;
+  // `status` is the field the report UI reads; `classification` is kept for older clients.
+  const out = (status, label, isSignificant) => ({
+    status,
+    classification: status,
+    label,
+    isSignificant,
+    mcidThreshold: threshold,
+  });
+
   if (delta == null || !Number.isFinite(delta)) {
-    return { classification: 'no_data', label: 'No Data', isSignificant: false };
+    return out('no_data', 'No Data', false);
   }
 
-  const threshold = MCID[metricKey] || 1.0;
   const effectiveDelta = invertDelta ? -delta : delta;
 
-  if (effectiveDelta >= threshold * 2) {
-    return { classification: 'meaningful_improvement', label: 'Meaningful Improvement ↑↑', isSignificant: true };
-  }
-  if (effectiveDelta >= threshold) {
-    return { classification: 'slight_improvement',     label: 'Slight Improvement ↑',      isSignificant: true };
-  }
-  if (effectiveDelta > -threshold) {
-    return { classification: 'maintained',             label: 'Maintained →',               isSignificant: false };
-  }
-  if (effectiveDelta > -threshold * 2) {
-    return { classification: 'slight_decline',         label: 'Slight Decline ↓',           isSignificant: false };
-  }
-  return   { classification: 'meaningful_decline',     label: 'Meaningful Decline ↓↓',      isSignificant: true };
+  if (effectiveDelta >= threshold * 2) return out('meaningful_improvement', 'Meaningful Improvement ↑↑', true);
+  if (effectiveDelta >= threshold)     return out('slight_improvement',     'Slight Improvement ↑',      true);
+  if (effectiveDelta > -threshold)     return out('maintained',             'Maintained →',               false);
+  if (effectiveDelta > -threshold * 2) return out('slight_decline',         'Slight Decline ↓',           false);
+  return out('meaningful_decline', 'Meaningful Decline ↓↓', true);
 };
 
 module.exports = { computeClinicalMetrics, classifyImprovement, MCID };
