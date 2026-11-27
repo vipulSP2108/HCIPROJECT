@@ -94,3 +94,17 @@ test('every computed metric key is stored by the AssessmentSession schema (no si
   const dropped = computed.filter((k) => !stored.has(k));
   assert.deepEqual(dropped, []);
 });
+
+test('a skipped test (payload with only nulls) produces no score, not a zero', () => {
+  const skipped = {
+    test2_objectTransfer: { durationSec: 60, blocksTransferred: null, missCount: null, trials: [] },
+    test3_pinch: { handOpenSuccess: null, handOpenSpread: null, pinchAttempts: [] },
+    test5_romSweep: { maxShoulderAbduction_deg: null, maxElbowExtension_deg: null, maxVerticalAngle_deg: null },
+  };
+  const m = computeClinicalMetrics(skipped);
+  assert.equal(m.transfer_aratProxyScore, undefined);
+  assert.equal(m.pinch_totalScore, undefined);
+  assert.equal(m.rom_totalScore, undefined);
+  assert.equal(m.clinical_testsCompleted, 0);
+  assert.equal(m.clinical_overallScore, null);
+});

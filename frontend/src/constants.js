@@ -170,20 +170,7 @@ export const TESTING_FRUIT_BASKET_SEQUENCE = [
 // ─── Assessment Module Constants ──────────────────────────────────────────────
 // Phase labels for assessments
 export const ASSESSMENT_PHASES = ['pre', 'ongoing', 'post'];
-export const ASSESSMENT_TRACKS = ['game', 'clinical', 'both'];
-
-// Default game battery prescribed for a Track A assessment (3 canonical games)
-export const ASSESSMENT_DEFAULT_GAMES = ['piano', 'fruit_basket', 'board_drawing'];
-
-// Track A — composite score weights (must sum to 1.0)
-export const ASSESSMENT_WEIGHT_MOTOR        = 0.35;
-export const ASSESSMENT_WEIGHT_REACTION     = 0.35;
-export const ASSESSMENT_WEIGHT_COORDINATION = 0.30;
-
-// Track A — normalisation ceilings for composite score computation
-export const ASSESSMENT_MAX_ARAT_SCORE = 57;   // ARAT full scale max
-export const ASSESSMENT_MAX_RT_MS      = 1500; // RT above this → score 0
-export const ASSESSMENT_MIN_RT_MS      = 150;  // RT below this → score 100
+// Track A (game-session metrics) was retired from assessments. Only the clinical battery is used.
 
 // Track B — Test 1 (Gross Arm Reach) thresholds
 export const CLINICAL_REACH_TARGET_RADIUS   = 0.065; // normalised canvas radius for anatomical target (tightened from 0.10)
@@ -234,9 +221,6 @@ export const CLINICAL_WEIGHT_PINCH           = 0.25;
 export const CLINICAL_WEIGHT_REACTION        = 0.15;
 export const CLINICAL_WEIGHT_ROM             = 0.15;
 
-// Combined Track A + Track B overall score weights
-export const ASSESSMENT_COMBINED_GAME_WEIGHT     = 0.50;
-export const ASSESSMENT_COMBINED_CLINICAL_WEIGHT = 0.50;
 
 // ─── MCID (Minimal Clinically Important Difference) for frontend badges ───────
 // Source: Beebe & Lang (2009), van der Lee et al., Chen et al. for FMA

@@ -1,6 +1,10 @@
 # LimbPlay — Assessment & Progress Module
 ## Clinical Test Documentation & Design Record
 
+> **Status (revision: clinical-only cleanup):** Track A (game-session metrics) has been **retired from the
+> assessment module**. The assessment now runs only the Track B clinical battery. See section 10 for the
+> changes and the metric corrections. Game sessions are still recorded by the games themselves.
+>
 > **Purpose of this document**: A permanent record of *what* each assessment test is, *why* it was chosen, how it maps to established clinical standards, and what we measure. This is the reference document for any future research audit, paper writing, or engineering handoff.
 
 ---
@@ -51,7 +55,12 @@ The module is split into two complementary tracks that can be run independently 
 
 ---
 
-## 3. Track A — Game-Derived Assessment
+## 3. Track A — Game-Derived Assessment (RETIRED)
+
+> Retired from the assessment module. Assessments no longer prescribe or link game sessions, and the
+> Track A metric groups below are not computed or displayed. Old assessment documents keep
+> `track: 'game' | 'both'` and any stored `gameMetrics` for reference only. The game pages still save their
+> own sessions. Kept below as a record of the original design.
 
 ### Why Track A?
 
@@ -346,7 +355,7 @@ MediaPipe Pose landmarks: shoulder (11/12), elbow (13/14), wrist (15/16). Angles
 
 ```
 clinicalScore_gross     = test1Total / 9
-clinicalScore_grasp     = test2ARATproxy / 3
+clinicalScore_grasp     = min(1, transfer_score / 15)   # blocks - collision penalty; see section 10
 clinicalScore_pinch     = test3Total / 12
 clinicalScore_reaction  = test4SmoothnesScore  (0–1)
 clinicalScore_ROM       = test5Total / 9
@@ -360,14 +369,14 @@ clinicalScoreTotal = round((
 ) × 100)
 ```
 
-### Combined Overall Score (Track A + B)
+### Overall Score (Track B only)
 
-When both tracks are run:
+Since the Track A retirement, the assessment overall score is the clinical composite alone:
 ```
-overallScore = round(0.50 × trackA_summary_overall + 0.50 × clinicalScoreTotal)
+overallScore = clinical_overallScore
 ```
-
-Weights can be adjusted in `constants.js` without DB changes.
+Composite components with no measured data are left out and the weights are renormalised. The
+`clinical_coverage` field (tests measured / 5) shows when the composite is based on fewer than five tests.
 
 ---
 
@@ -399,8 +408,8 @@ Weights can be adjusted in `constants.js` without DB changes.
 | **Metrics stored flat (numbers only) at finalise time** | No re-aggregation on read. "Snapshot" = scalar values only. Storage per assessment < 2 KB. No images, no coordinate arrays, no video. |
 | **Clinical rubric maps to ARAT/BBT ordinal scales** | Allows future correlation with therapist-rated gold standards. Comparable data structure for potential publication. |
 | **Normalisation constants in `constants.js`** | Clinicians/researchers can tune thresholds without touching DB or business logic. |
-| **Track A and Track B contribute to the same overall score** | Unified patient view. Either track can be omitted based on available session data. |
-| **Testing Mode forced for Track A game sessions** | Deterministic sequences = fair pre/post comparison. Prevents gaming-the-assessment effect. |
+| ~~Track A and Track B contribute to the same overall score~~ | Superseded: Track A retired (section 10). |
+| ~~Testing Mode forced for Track A game sessions~~ | Superseded: Track A retired (section 10). |
 | **Phase labels: pre / ongoing / post** | Matches standard clinical trial terminology for rehabilitation. Enables rigorous pre-post comparison. |
 | **Global Spacebar Pause/Play** | Allows hands-free / rapid motor control pause without requiring precise mouse clicking. Directly toggles step briefing countdowns, animation player playback, active test timers, and auto-advance screens with prominent frosted canvas overlay and visual shortcut badges. |
 
@@ -428,3 +437,45 @@ Weights can be adjusted in `constants.js` without DB changes.
 - [ ] **Compensatory movement detection**: Add trunk lean + shoulder elevation compensation flags across all tests (currently only Test 1)
 - [ ] **Bilateral testing**: Extend all Track B tests to explicitly test and compare both arms separately
 - [ ] **Export to PDF**: Allow assessments to be exported as a clinical PDF report for therapist records
+
+---
+
+## 10. Revision: clinical-only cleanup
+
+### Scope
+- Track A (game-session metrics) removed from the assessment flow: start page, run page, finalise, compare,
+  report, patient dashboard, and the `assessmentMetrics.js` module.
+- Track B metrics, data handling, and UI reviewed. The changes below.
+
+### Metric and data corrections
+| Area | Before | After |
+|---|---|---|
+| Pinch scoring | A 400 ms dwell with no pinch (accuracy > 0.15) scored 2 points | No pinch (accuracy > 0.15) scores 0 whatever the dwell time |
+| Missing measurements | Saved as 0, or as typical values (for example `handOpenSpread 0.28`, `pathSimilarityPct 90`, `trajectoryJerk 0.15`) | Saved as `null`. A skipped test produces no score, not a zero |
+| Schema | 10 computed fields (for example `transfer_score`, `rom_lapsCompleted`, `reaction_hitsCount`) were silently dropped on save | Added to the schema. Unit test checks every computed key is stored |
+| Coverage | Composite silently renormalised over the tests present | `clinical_testsCompleted` and `clinical_coverage` stored; warnings in report and compare |
+| MCID status | Compare returned `classification`, the UI read `status`, so MCID badges never showed "met" | Classifier returns `status` and `mcidThreshold`. Compare only classifies when both assessments used the same arm |
+| Arm mismatch | Assessments of different arms could be compared with no warning | Compare sets `armMismatch` and a warning, and suppresses MCID |
+| Uncapped score | Summed mixed units with no reference range | Deprecated. Stored for old records, not displayed |
+
+### Export and display
+- The clinical export (CSV and JSON) contains only stored values. It no longer fills in defaults, and it no
+  longer reads fields that no test produces. Missing values are empty cells or `null`.
+- The report exports the stored clinical record (`clinicalTestSessionId`), not values rebuilt from the metrics.
+- Result screens show "—" instead of a made-up smoothness percentage when a value is missing.
+- The overall score is the server value. The client no longer recomputes it.
+
+### Notes for clinicians and researchers
+- Grasp component: the code uses `min(1, (blocks − collision penalty) / 15)`. The earlier text used the
+  ARAT proxy (`floor(blocks / 5)`, capped at 3). Both saturate at 15 blocks, so any patient at or above that
+  count scores the same. Whether 15 is the right ceiling needs a normative decision. Age-matched Box-and-Block
+  norms are not in the project data.
+- Existing sample records: all 24 example clinical records were re-scored. Composite scores and pinch totals
+  are unchanged, and all have full coverage.
+
+### Tests
+Backend unit tests for the Track B metrics:
+```bash
+cd backend && node --test tests/
+```
+

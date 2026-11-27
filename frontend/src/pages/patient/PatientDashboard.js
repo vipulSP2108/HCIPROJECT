@@ -3166,32 +3166,17 @@ const AssessmentSectionContent = ({ userData, user, navigate, isDarkMode }) => {
           </div>
         </div>
 
-        {/* 2 Track Feature Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div className="p-5 rounded-2xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-2xl">🎮</span>
-              <div>
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white">Track A — Game Kinematics</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Response latency, accuracy, reach smoothness & tracing error</p>
-              </div>
-            </div>
-            <div className="text-[11px] text-primary-600 dark:text-primary-400 font-semibold mt-2">
-              Includes: Piano Reaction, Fruit Basket, Board Drawing, Shape Tracing
+        {/* Clinical battery overview (Track B only; game sessions are no longer part of assessments) */}
+        <div className="p-5 rounded-2xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 mb-8">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-2xl">🏥</span>
+            <div>
+              <h3 className="text-sm font-bold text-gray-900 dark:text-white">Clinical Battery</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Five standardised tests with real-time pose estimation: reach, transfer, pinch, reaction and range of motion</p>
             </div>
           </div>
-
-          <div className="p-5 rounded-2xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-2xl">🏥</span>
-              <div>
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white">Track B — Clinical Protocols</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Validated physical therapy assessments with real-time pose estimation</p>
-              </div>
-            </div>
-            <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-2">
-              Includes: ARAT Gross (9 pts), BBT 60s, ARAT Pinch (15 pts), WMFT, FMA Proximal ROM
-            </div>
+          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-2">
+            Includes: Gross Reach (9 pts), Object Transfer (60 s), Finger Pinch (15 pts), Reaction Strike, ROM Sweep (9 pts)
           </div>
         </div>
 
@@ -3240,8 +3225,7 @@ const AssessmentSectionContent = ({ userData, user, navigate, isDarkMode }) => {
                 const dateStr = a.completedAt
                   ? new Date(a.completedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
                   : new Date(a.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-                const overallScore = a.overallScore != null ? a.overallScore : (a.clinicalMetrics?.totalScore || null);
-                const uncappedScore = a.overallUncappedScore != null ? a.overallUncappedScore : null;
+                const overallScore = a.overallScore ?? a.clinicalMetrics?.clinical_overallScore ?? null;
 
                 return (
                   <div
@@ -3250,7 +3234,7 @@ const AssessmentSectionContent = ({ userData, user, navigate, isDarkMode }) => {
                   >
                     <div className="flex items-center gap-3.5">
                       <div className="w-10 h-10 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-primary-500 font-bold flex-shrink-0 shadow-xs">
-                        {a.track === "clinical" ? "🏥" : a.track === "game" ? "🎮" : "⭐"}
+                        {a.track === "clinical" || !a.track ? "🏥" : "📋"}
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-0.5">
@@ -3269,12 +3253,6 @@ const AssessmentSectionContent = ({ userData, user, navigate, isDarkMode }) => {
 
                     <div className="flex items-center gap-3 self-end sm:self-center">
                       <div className="flex gap-4 sm:mr-4">
-                        {uncappedScore != null && (
-                          <div className="text-right">
-                            <span className="text-lg font-black text-amber-500">{uncappedScore.toLocaleString()}</span>
-                            <span className="text-[10px] text-gray-400 font-bold block -mt-1 uppercase">Kinematic Pts</span>
-                          </div>
-                        )}
                         {overallScore != null && (
                           <div className="text-right">
                             <span className="text-lg font-black text-primary-500">{overallScore}</span>

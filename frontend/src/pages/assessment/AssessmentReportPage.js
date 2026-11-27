@@ -243,6 +243,7 @@ export default function AssessmentReportPage() {
   const [compareId, setCompareId]     = useState('');
   const [delta, setDelta]             = useState(null);
   const [mcid, setMcid]               = useState(null);
+  const [warnings, setWarnings]       = useState([]);
   const [loading, setLoading]         = useState(true);
   const [error, setError]             = useState('');
 
@@ -270,6 +271,7 @@ export default function AssessmentReportPage() {
       const result = await compareAssessments(compareId, assessmentId);
       setDelta(result.delta || {});
       setMcid(result.mcidClassifications || {});
+      setWarnings(result.warnings || []);
     } catch (err) {
       console.error(err);
     }
@@ -302,10 +304,14 @@ export default function AssessmentReportPage() {
     );
   }
 
-  const gm = assessment.gameMetrics     || {};
   const cm = assessment.clinicalMetrics || {};
-  const hasGame     = assessment.track !== 'clinical';
-  const hasClinical = assessment.track !== 'game';
+  // Raw stored battery (populated from clinicalTestSessionId): the export uses this, not reconstructed values.
+  const rawSession = assessment.clinicalTestSessionId && typeof assessment.clinicalTestSessionId === 'object'
+    ? assessment.clinicalTestSessionId
+    : null;
+  const coverage = cm.clinical_coverage ?? null;
+  const exportMeta = { assessmentId, phase: assessment.phase, overallScore: assessment.overallScore, coverage };
+  const exportArm = assessment.activeArm || cm.activeArm || 'Left';
 
   return (
     <div className="min-h-screen bg-[#F4F7FE] dark:bg-black text-gray-900 dark:text-gray-100 flex flex-col items-center">
@@ -329,7 +335,7 @@ export default function AssessmentReportPage() {
                   {PHASE_LABELS[assessment.phase] || assessment.phase}
                 </span>
                 <span className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                  Track {assessment.track?.toUpperCase()}
+                  Clinical battery
                 </span>
                 {(assessment.activeArm || cm.activeArm) && (
                   <span className="text-[11px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/80 px-2 py-0.5 rounded-full uppercase tracking-wider">
@@ -350,19 +356,7 @@ export default function AssessmentReportPage() {
           {/* Overview Score Badges */}
           <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-start mb-8 p-4 bg-gray-50/50 dark:bg-gray-800/30 rounded-2xl border border-gray-100 dark:border-gray-800">
             <ScoreBadge score={assessment.overallScore} size="lg" label="Overall" color="#0e88eb" />
-            {assessment.overallUncappedScore != null && (
-              <ScoreBadge score={assessment.overallUncappedScore} size="lg" label="Kinematic pts" color="#f59e0b" />
-            )}
-            {hasGame && (
-              <>
-                <ScoreBadge score={gm.summary_motorFunction} label="Motor" color="#10b981" />
-                <ScoreBadge score={gm.summary_reaction}      label="Reaction" color="#f59e0b" />
-                <ScoreBadge score={gm.summary_coordination}  label="Coord." color="#d946ef" />
-              </>
-            )}
-            {hasClinical && (
-              <ScoreBadge score={cm.clinical_overallScore} label="Clinical" color="#2B91D4" />
-            )}
+            <ScoreBadge score={coverage != null ? `${cm.clinical_testsCompleted ?? 0}/5` : null} label="Tests measured" color="#2B91D4" />
           </div>
 
           {/* Longitudinal Score Trajectory Graph */}
@@ -397,6 +391,15 @@ export default function AssessmentReportPage() {
                   Compare Delta →
                 </button>
               </div>
+              {warnings.length > 0 && (
+                <div className="mt-3 space-y-1">
+                  {warnings.map((w) => (
+                    <p key={w} className="text-xs font-semibold text-amber-700 dark:text-amber-300 flex items-start gap-1.5">
+                      <AlertCircle size={13} className="flex-shrink-0 mt-0.5" /> <span>{w}</span>
+                    </p>
+                  ))}
+                </div>
+              )}
               {delta && delta.overallScore_delta != null && (
                 <div className="mt-3 pt-3 border-t border-primary-200/60 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
                   <div className={`text-xs sm:text-sm font-bold flex items-center gap-1.5 ${delta.overallScore_delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
@@ -420,8 +423,14 @@ export default function AssessmentReportPage() {
           )}
 
           {/* Track B: Clinical Battery Results */}
-          {hasClinical && (
-            <Section title="Standardised Clinical Battery (Track B)" icon="🏥" accentColor="#0e88eb">
+          {coverage != null && coverage < 1 && (
+            <div className="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-sm font-semibold flex gap-2">
+              <AlertCircle size={18} className="flex-shrink-0" />
+              <span>Only {cm.clinical_testsCompleted} of 5 tests were measured. The composite score is based on those tests only.</span>
+            </div>
+          )}
+
+          <Section title="Standardised Clinical Battery" icon="🏥" accentColor="#0e88eb">
               <MetricBar
                 label="Gross Arm Reach"
                 value={cm.gross_totalScore}
@@ -485,7 +494,7 @@ export default function AssessmentReportPage() {
                 <RawMetric label="Move Time (MT)" value={cm.reaction_avgCompletionTime_ms || cm.gross_avgCompletionTime_ms || cm.transfer_avgCompletionTime_ms} unit=" ms" invertDelta />
                 <RawMetric label="Hand Velocity" value={cm.reaction_avgVelocity || cm.gross_avgVelocity || cm.transfer_avgVelocity} unit=" u/s" />
                 <RawMetric label="Trajectory Smoothness" value={cm.reaction_smoothnessScore != null ? Math.round(cm.reaction_smoothnessScore * 100) : cm.gross_trajectorySmoothness != null ? Math.round(cm.gross_trajectorySmoothness * 100) : null} unit="%" />
-                <RawMetric label="Corrective Movements" value={(cm.reaction_correctiveMovements || 0) + (cm.gross_correctiveMovements || 0) + (cm.transfer_correctiveMovements || 0)} invertDelta />
+                <RawMetric label="Corrective Movements" value={(() => { const v = [cm.reaction_correctiveMovements, cm.gross_correctiveMovements, cm.transfer_correctiveMovements].filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; })()} invertDelta />
               </div>
 
               {/* Action Buttons: Export Track B Matrix for Team Sharing */}
@@ -497,26 +506,14 @@ export default function AssessmentReportPage() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => downloadTrackBMatrixCSV(assessment.clinicalSessionData || {
-                      test1_grossReach: { score: cm.gross_totalScore, avgCompletionTime_ms: cm.gross_avgCompletionTime_ms, avgVelocity: cm.gross_avgVelocity, peakVelocity: cm.gross_peakVelocity, trajectorySmoothness: cm.gross_trajectorySmoothness, totalCorrectiveMovements: cm.gross_correctiveMovements },
-                      test2_objectTransfer: { score: cm.transfer_score, blocksTransferred: cm.transfer_blocksTransferred, missCount: cm.transfer_missCount, avgCompletionTime_ms: cm.transfer_avgCompletionTime_ms, avgVelocity: cm.transfer_avgVelocity, peakVelocity: cm.transfer_peakVelocity, trajectorySmoothness: cm.transfer_trajectorySmoothness, totalCorrectiveMovements: cm.transfer_correctiveMovements },
-                      test3_pinch: { score: cm.pinch_totalScore, handOpenSuccess: cm.pinch_handOpenSuccess, avgCompletionTime_ms: cm.pinch_avgCompletionTime_ms, avgVelocity: cm.pinch_avgVelocity, trajectorySmoothness: cm.pinch_trajectorySmoothness, totalCorrectiveMovements: cm.pinch_correctiveMovements },
-                      test4_reactionStrike: { score: cm.reaction_reactionScore, avgReactionTime_ms: cm.reaction_avgRT_ms, avgCompletionTime_ms: cm.reaction_avgCompletionTime_ms, avgVelocity: cm.reaction_avgVelocity, peakVelocity: cm.reaction_peakVelocity, smoothnessScore: cm.reaction_smoothnessScore, totalCorrectiveMovements: cm.reaction_correctiveMovements },
-                      test5_romSweep: { score: cm.rom_totalScore, circleCoveragePct: cm.rom_circleCoveragePct, cumulativeDegreesSwept: cm.rom_cumulativeDeg, lapsCompleted: cm.rom_lapsCompleted, pathSimilarityPct: cm.rom_pathSimilarityPct, avgAngularSpeed_deg_s: cm.rom_avgAngularSpeed, avgVelocity: cm.rom_avgVelocity, peakVelocity: cm.rom_peakVelocity, trajectoryJerk: cm.rom_trajectoryJerk, trajectorySmoothness: cm.rom_trajectorySmoothness, correctiveMovements: cm.rom_correctiveMovements, maxShoulderAbduction_deg: cm.rom_maxShoulderAbduction, maxElbowExtension_deg: cm.rom_maxElbowExtension, maxVerticalAngle_deg: cm.rom_maxVerticalAngle },
-                    }, assessment.activeArm || cm.activeArm || "Left", { assessmentId, phase: assessment.phase, overallScore: cm.clinical_overallScore })}
+                    onClick={() => rawSession && downloadTrackBMatrixCSV(rawSession, exportArm, exportMeta)}
                     className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     📥 Download Matrix (Excel CSV)
                   </button>
                   <button
                     type="button"
-                    onClick={() => downloadTrackBMatrixJSON(assessment.clinicalSessionData || {
-                      test1_grossReach: { score: cm.gross_totalScore, avgCompletionTime_ms: cm.gross_avgCompletionTime_ms, avgVelocity: cm.gross_avgVelocity, peakVelocity: cm.gross_peakVelocity, trajectorySmoothness: cm.gross_trajectorySmoothness, totalCorrectiveMovements: cm.gross_correctiveMovements },
-                      test2_objectTransfer: { score: cm.transfer_score, blocksTransferred: cm.transfer_blocksTransferred, missCount: cm.transfer_missCount, avgCompletionTime_ms: cm.transfer_avgCompletionTime_ms, avgVelocity: cm.transfer_avgVelocity, peakVelocity: cm.transfer_peakVelocity, trajectorySmoothness: cm.transfer_trajectorySmoothness, totalCorrectiveMovements: cm.transfer_correctiveMovements },
-                      test3_pinch: { score: cm.pinch_totalScore, handOpenSuccess: cm.pinch_handOpenSuccess, avgCompletionTime_ms: cm.pinch_avgCompletionTime_ms, avgVelocity: cm.pinch_avgVelocity, trajectorySmoothness: cm.pinch_trajectorySmoothness, totalCorrectiveMovements: cm.pinch_correctiveMovements },
-                      test4_reactionStrike: { score: cm.reaction_reactionScore, avgReactionTime_ms: cm.reaction_avgRT_ms, avgCompletionTime_ms: cm.reaction_avgCompletionTime_ms, avgVelocity: cm.reaction_avgVelocity, peakVelocity: cm.reaction_peakVelocity, smoothnessScore: cm.reaction_smoothnessScore, totalCorrectiveMovements: cm.reaction_correctiveMovements },
-                      test5_romSweep: { score: cm.rom_totalScore, circleCoveragePct: cm.rom_circleCoveragePct, cumulativeDegreesSwept: cm.rom_cumulativeDeg, lapsCompleted: cm.rom_lapsCompleted, pathSimilarityPct: cm.rom_pathSimilarityPct, avgAngularSpeed_deg_s: cm.rom_avgAngularSpeed, avgVelocity: cm.rom_avgVelocity, peakVelocity: cm.rom_peakVelocity, trajectoryJerk: cm.rom_trajectoryJerk, trajectorySmoothness: cm.rom_trajectorySmoothness, correctiveMovements: cm.rom_correctiveMovements, maxShoulderAbduction_deg: cm.rom_maxShoulderAbduction, maxElbowExtension_deg: cm.rom_maxElbowExtension, maxVerticalAngle_deg: cm.rom_maxVerticalAngle },
-                    }, assessment.activeArm || cm.activeArm || "Left", { assessmentId, phase: assessment.phase, overallScore: cm.clinical_overallScore })}
+                    onClick={() => rawSession && downloadTrackBMatrixJSON(rawSession, exportArm, exportMeta)}
                     className="px-3 py-1.5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-sky-600 dark:text-sky-300 font-bold text-xs rounded-xl border border-sky-300 dark:border-sky-700 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     📄 Raw Dataset (JSON)
@@ -524,49 +521,6 @@ export default function AssessmentReportPage() {
                 </div>
               </div>
             </Section>
-          )}
-
-          {/* Track A: Reaction & Timing */}
-          {hasGame && (
-            <Section title="Reaction & Timing (Piano Therapy)" icon="🎹" accentColor="#f59e0b">
-              <MetricBar label="Avg Response Time" value={gm.piano_avgRT != null ? gm.piano_avgRT.toFixed(0) : null} max={1200} unit=" ms" color="#f59e0b" tooltip="Lower is better" deltaValue={delta?.game_piano_avgRT_delta} invertDelta />
-              <MetricBar label="Accuracy"           value={gm.piano_accurcy != null ? +(gm.piano_accurcy * 100).toFixed(1) : null} max={100} unit="%" color="#fbbf24" deltaValue={delta?.game_piano_accurcy_delta != null ? +(delta.game_piano_accurcy_delta * 100).toFixed(1) : null} />
-              <MetricBar label="Bilateral Score"    value={gm.piano_bilateralScore != null ? +(gm.piano_bilateralScore * 100).toFixed(1) : null} max={100} unit="%" color="#fcd34d" deltaValue={delta?.game_piano_bilateralScore_delta != null ? +(delta.game_piano_bilateralScore_delta * 100).toFixed(1) : null} />
-            </Section>
-          )}
-
-          {/* Track A: Reach & Range of Motion */}
-          {hasGame && (
-            <Section title="Reach & Workspace Area (Fruit Basket)" icon="💪" accentColor="#10b981">
-              <MetricBar label="Success Rate"       value={gm.reach_successRate != null ? +(gm.reach_successRate * 100).toFixed(1) : null} max={100} unit="%" color="#10b981" deltaValue={delta?.game_reach_successRate_delta != null ? +(delta.game_reach_successRate_delta * 100).toFixed(1) : null} />
-              <MetricBar label="ARAT Proxy Score"   value={gm.reach_aratScore} max={57} color="#059669" tooltip="0–57 ARAT scale" deltaValue={delta?.game_reach_aratScore_delta} />
-              <MetricBar label="Workspace Area"     value={gm.reach_workspaceArea != null ? +(gm.reach_workspaceArea * 100).toFixed(1) : null} max={100} unit="%" color="#34d399" deltaValue={delta?.game_reach_workspaceArea_delta != null ? +(delta.game_reach_workspaceArea_delta * 100).toFixed(1) : null} />
-              <MetricBar label="Mean Elbow Angle"   value={gm.reach_avgElbowAngle != null ? gm.reach_avgElbowAngle.toFixed(1) : null} max={180} unit="°" color="#6ee7b7" deltaValue={delta?.game_reach_avgElbowAngle_delta} />
-              <MetricBar label="Mean Shoulder Angle"value={gm.reach_avgShoulderAngle != null ? gm.reach_avgShoulderAngle.toFixed(1) : null} max={180} unit="°" color="#a7f3d0" deltaValue={delta?.game_reach_avgShoulderAngle_delta} />
-            </Section>
-          )}
-
-          {/* Track A: Precision & Tracing */}
-          {hasGame && (
-            <Section title="Precision & Smoothness (Board & Shape Tracing)" icon="✏️" accentColor="#d946ef">
-              <MetricBar label="Board Completion"   value={gm.trace_boardCompletion != null ? +(gm.trace_boardCompletion * 100).toFixed(1) : null} max={100} unit="%" color="#d946ef" deltaValue={delta?.game_trace_boardCompletion_delta != null ? +(delta.game_trace_boardCompletion_delta * 100).toFixed(1) : null} />
-              <MetricBar label="Trace Quality"      value={gm.trace_boardTraceQuality != null ? +(gm.trace_boardTraceQuality * 100).toFixed(1) : null} max={100} unit="%" color="#c026d3" deltaValue={delta?.game_trace_boardTraceQuality_delta != null ? +(delta.game_trace_boardTraceQuality_delta * 100).toFixed(1) : null} />
-              <MetricBar label="Shape Accuracy"     value={gm.trace_shapeAccuracy != null ? +(gm.trace_shapeAccuracy * 100).toFixed(1) : null} max={100} unit="%" color="#e879f9" deltaValue={delta?.game_trace_shapeAccuracy_delta != null ? +(delta.game_trace_shapeAccuracy_delta * 100).toFixed(1) : null} />
-              <MetricBar label="Combined Precision" value={gm.trace_combinedPrecision != null ? +(gm.trace_combinedPrecision * 100).toFixed(1) : null} max={100} unit="%" color="#f0abfc" deltaValue={delta?.game_trace_combinedPrecision_delta != null ? +(delta.game_trace_combinedPrecision_delta * 100).toFixed(1) : null} />
-            </Section>
-          )}
-
-          {/* Session Engagement */}
-          {hasGame && (
-            <Section title="Session Engagement" icon="📊" accentColor="#64748b">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <EngageCard label="Duration"  value={gm.engage_totalDuration_min != null ? `${gm.engage_totalDuration_min.toFixed(1)} min` : '—'} />
-                <EngageCard label="Games Done" value={gm.engage_gamesCompleted   != null ? `${gm.engage_gamesCompleted}` : '—'} />
-                <EngageCard label="Total Score" value={gm.engage_totalScore       != null ? gm.engage_totalScore          : '—'} />
-                <EngageCard label="Avg FPS"    value={gm.engage_avgFps            != null ? `${gm.engage_avgFps.toFixed(0)} fps` : '—'} />
-              </div>
-            </Section>
-          )}
 
           {/* Action to return */}
           <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 flex justify-end">

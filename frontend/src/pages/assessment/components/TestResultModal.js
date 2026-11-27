@@ -135,7 +135,7 @@ export default function TestResultModal({
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>TRAJECTORY SMOOTHNESS</span>
                     <div style={{ color: "#c084fc", fontWeight: 800 }}>
-                      {Math.round((currentResult.trajectorySmoothness || 0.8) * 100)}%
+                      {currentResult.trajectorySmoothness != null ? `${Math.round(currentResult.trajectorySmoothness * 100)}%` : "—"}
                     </div>
                   </div>
                   <div>
@@ -205,7 +205,7 @@ export default function TestResultModal({
               TRAJECTORY SMOOTHNESS
             </span>
             <span style={{ color: "#c084fc", fontWeight: 900, fontSize: "0.95rem" }}>
-              {Math.round((currentResult.trajectorySmoothness || 0.85) * 100)}%
+              {currentResult.trajectorySmoothness != null ? `${Math.round(currentResult.trajectorySmoothness * 100)}%` : "—"}
             </span>
           </div>
           <div>
@@ -289,7 +289,7 @@ export default function TestResultModal({
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>PINCH SMOOTHNESS</span>
                     <div style={{ color: "#c084fc", fontWeight: 800 }}>
-                      {Math.round((currentResult.trajectorySmoothness || 0.88) * 100)}%
+                      {currentResult.trajectorySmoothness != null ? `${Math.round(currentResult.trajectorySmoothness * 100)}%` : "—"}
                     </div>
                   </div>
                   <div>
@@ -457,7 +457,7 @@ export default function TestResultModal({
               SWEEP SMOOTHNESS
             </span>
             <span style={{ color: "#34d399", fontWeight: 900, fontSize: "1.05rem" }}>
-              {Math.round((currentResult.trajectorySmoothness || 0.85) * 100)}%
+              {currentResult.trajectorySmoothness != null ? `${Math.round(currentResult.trajectorySmoothness * 100)}%` : "—"}
             </span>
           </div>
           <div>

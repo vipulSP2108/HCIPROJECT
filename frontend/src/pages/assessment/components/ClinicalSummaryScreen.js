@@ -189,7 +189,7 @@ export default function ClinicalSummaryScreen({
                       ))}
                       <span>Time: <b className="text-sky-500 font-bold">{res.avgCompletionTime_ms ?? 0}ms</b></span>
                       <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? 0} u/s</b></span>
-                      <span>Smooth: <b className="text-purple-400 font-bold">{Math.round((res.trajectorySmoothness || 0.8) * 100)}%</b></span>
+                      <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
                       <span>Corrections: <b className="text-emerald-500 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
                     </div>
                   )}
@@ -204,7 +204,7 @@ export default function ClinicalSummaryScreen({
                       <span>Fatigue: <b className="text-purple-400 font-bold">{res.fatigueIndex ?? 1.0}</b></span>
                       <span>Transport Time: <b className="text-sky-500 font-bold">{res.avgCompletionTime_ms ?? 0}ms</b></span>
                       <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? 0} u/s</b></span>
-                      <span>Smooth: <b className="text-purple-400 font-bold">{Math.round((res.trajectorySmoothness || 0.85) * 100)}%</b></span>
+                      <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
                       <span>Corrections: <b className="text-emerald-500 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
                     </div>
                   )}
@@ -222,7 +222,7 @@ export default function ClinicalSummaryScreen({
                       {res.totalSpeedBonus ? (
                         <span>Speed Bonus: <b className="text-emerald-500 font-bold">+{res.totalSpeedBonus} pts</b></span>
                       ) : null}
-                      <span>Smooth: <b className="text-purple-400 font-bold">{Math.round((res.trajectorySmoothness || 0.88) * 100)}%</b></span>
+                      <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
                       <span>Corrections: <b className="text-sky-400 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
                     </div>
                   )}
@@ -246,7 +246,7 @@ export default function ClinicalSummaryScreen({
                       <span>Coverage: <b className="text-emerald-500 font-bold">{res.circleCoveragePct ?? 100}%</b></span>
                       <span>Total: <b className="text-sky-500 font-bold">{res.cumulativeDegreesSwept ?? 360}°</b> ({res.lapsCompleted ?? 1.0} Laps)</span>
                       <span>Speed: <b className="text-amber-500 font-bold">{res.avgAngularSpeed_deg_s ?? 45}°/s</b></span>
-                      <span>Smooth: <b className="text-purple-400 font-bold">{Math.round((res.trajectorySmoothness || 0.85) * 100)}%</b></span>
+                      <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
                       <span>Hesitations: <b className="text-sky-400 font-bold">{res.correctiveMovements ?? 0}</b></span>
                     </div>
                   )}

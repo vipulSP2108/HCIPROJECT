@@ -14,17 +14,17 @@ const handleResponse = async (res) => {
   return data;
 };
 
-// ── Create a new assessment ──────────────────────────────────────────────────
-export const createAssessment = async ({ phase, track, label, prescribedGames }) => {
+// ── Create a new clinical assessment (Track B only) ─────────────────────────
+export const createAssessment = async ({ phase, label }) => {
   const res = await fetch(`${API_BASE_URL}/assessment/`, {
     method: 'POST',
     headers: getAuthHeaders(),
-    body: JSON.stringify({ phase, track, label, prescribedGames }),
+    body: JSON.stringify({ phase, label }),
   });
   return handleResponse(res);
 };
 
-// ── Link a game session to a Track A assessment ─────────────────────────────
+// ── DEPRECATED (Track A retired). Still exported because game pages import it. ──
 export const linkGameSession = async (assessmentId, { gameType, gameSessionId }) => {
   const res = await fetch(`${API_BASE_URL}/assessment/${assessmentId}/link-session`, {
     method: 'PATCH',

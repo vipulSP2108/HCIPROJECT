@@ -151,7 +151,8 @@ const computeGrossReachMetrics = (test1) => {
  * @returns {Object} transfer flat metrics
  */
 const computeTransferMetrics = (test2) => {
-  if (!test2) return {};
+  // No trials and no count means the test was not performed: produce no scores.
+  if (!test2 || (!(test2.trials && test2.trials.length) && test2.blocksTransferred == null)) return {};
 
   const trials     = test2.trials || [];
   const successes  = trials.filter(t => t.success);
@@ -216,7 +217,8 @@ const scorePinchAttempt = (attempt) => {
  * @returns {Object} pinch flat metrics
  */
 const computePinchMetrics = (test3) => {
-  if (!test3) return {};
+  // No attempts and no open-hand result means the test was not performed.
+  if (!test3 || (!(test3.pinchAttempts && test3.pinchAttempts.length) && test3.handOpenSuccess == null)) return {};
 
   const attempts    = test3.pinchAttempts || [];
   const findFinger  = (name) => attempts.find(a => a.finger === name);
@@ -318,7 +320,9 @@ const computeReactionMetrics = (test4) => {
  * @returns {Object} ROM flat metrics
  */
 const computeROMMetrics = (test5) => {
-  if (!test5) return {};
+  // No angle measured at all means the sweep was not performed.
+  if (!test5 || [test5.maxShoulderAbduction_deg, test5.maxElbowExtension_deg, test5.maxVerticalAngle_deg]
+      .every((v) => v == null)) return {};
 
   const shoulderScore  = scoreByThresholds(safeNum(test5.maxShoulderAbduction_deg), ROM_SHOULDER_THRESHOLDS);
   const elbowScore     = scoreByThresholds(safeNum(test5.maxElbowExtension_deg),    ROM_ELBOW_THRESHOLDS);
