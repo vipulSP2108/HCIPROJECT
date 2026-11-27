@@ -44,12 +44,18 @@ else
 fi
 
 echo ""
+echo "▶ STEP 4: Updating focused study metrics folder (study_metrics/)..."
+if [ -f "$ROOT_DIR/study_metrics/run_metrics.sh" ]; then
+    bash "$ROOT_DIR/study_metrics/run_metrics.sh"
+fi
+
+echo ""
 echo "================================================================================"
 echo " ✅ Pipeline Execution Successfully Completed!"
 echo " Outputs available at:"
-echo "   - Interactive Notebook : example/clinical_study_analysis.ipynb"
-echo "   - Clinical Report      : example/analysis_outputs/CLINICAL_STUDY_REPORT.md"
-echo "   - Figures Gallery      : example/analysis_outputs/figures/"
-echo "   - Tabular CSV Metrics  : example/analysis_outputs/*.csv"
+echo "   - Focused Study Metrics: study_metrics/ (and example/study_metrics)"
+echo "   - Interactive Notebook : study_metrics/study_metrics_analysis.ipynb"
+echo "   - Focused Report       : study_metrics/STUDY_METRICS_REPORT.md"
+echo "   - General Analysis     : example/analysis_outputs/ & clinical_study_analysis.ipynb"
 echo "================================================================================"
 

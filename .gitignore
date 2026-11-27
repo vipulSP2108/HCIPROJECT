@@ -11,3 +11,7 @@ build/
 Project analysis HCI/
 Report/
 dump
+*.zip
+study_metrics 2/
+__pycache__/
+*.py[cod]

@@ -60,6 +60,13 @@ const playEntrySchema = new mongoose.Schema({
   trialDurationSec: { type: Number },
   success: { type: Boolean },
   aratScore: { type: Number },
+  // Trial scoring (analytics/games/SCORING_PARADIGM.md)
+  trialScore: { type: Number },
+  placementTier: { type: String },      // placed | picked_close | picked_far | not_picked
+  accuracyFactor: { type: Number },
+  timeFactor: { type: Number },
+  closestApproach: { type: Number },    // normalized distance, closest carried hand to basket
+  trialTotalSec: { type: Number },
 }, { _id: false });
 
 // Session-level static metadata (stored once, not repeated per play entry)

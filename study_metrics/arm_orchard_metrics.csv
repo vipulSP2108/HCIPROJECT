@@ -1,0 +1,35 @@
+session_id,patient_id,patient_label,date,day,hits,misses,total_fruits,accuracy_pct,reaction_time_ms,reaction_time_sec,score
+6aec7efb3f24fcf394c81baf,1,Patient 1 (High Responder),2026-11-05,Day 1,10,1,11,90.91,4755.0,4.755,100
+6aec85b963b8557ac6c5bfea,1,Patient 1 (High Responder),2026-11-05,Day 1,8,4,12,66.67,5370.0,5.37,80
+6aec9d838dba51e9843dc765,1,Patient 1 (High Responder),2026-11-05,Day 1,4,0,4,100.0,5590.0,5.59,40
+6aee009f5769a46788c613cc,1,Patient 1 (High Responder),2026-11-06,Day 2,5,1,6,83.33,5924.0,5.924,50
+6aee0368daee1481321a45ec,1,Patient 1 (High Responder),2026-11-06,Day 2,12,4,16,75.0,5520.8,5.521,120
+6aef47f5c21dcf50ba6d50c1,1,Patient 1 (High Responder),2026-11-07,Day 3,7,1,8,87.5,6890.0,6.89,70
+6aef4b6be745bd2d87275be7,1,Patient 1 (High Responder),2026-11-07,Day 3,9,4,13,69.23,6748.9,6.749,90
+6af1d6a89f79ef6b8f090fc7,1,Patient 1 (High Responder),2026-11-09,Day 4,8,0,8,100.0,5761.2,5.761,80
+6af1d8de516cbc1bed770cd3,1,Patient 1 (High Responder),2026-11-09,Day 4,8,2,10,80.0,6326.2,6.326,80
+6af35704fd4e6f631ea53361,1,Patient 1 (High Responder),2026-11-10,Day 5,6,0,6,100.0,5871.7,5.872,60
+6af35942fd4e6f631ea5343d,1,Patient 1 (High Responder),2026-11-10,Day 5,13,0,13,100.0,4906.9,4.907,130
+6aec8b381cbad7c0cf227201,2,Patient 2 (High Responder),2026-11-05,Day 1,8,1,9,88.89,7983.8,7.984,80
+6aec945bb73d21c7d17bb8e5,2,Patient 2 (High Responder),2026-11-05,Day 1,14,3,17,82.35,6589.3,6.589,140
+6aec9bfb8dba51e9843dc6bd,2,Patient 2 (High Responder),2026-11-05,Day 1,6,0,6,100.0,4905.0,4.905,60
+6aee0625e14f553b94003a41,2,Patient 2 (High Responder),2026-11-06,Day 2,9,3,12,75.0,7057.8,7.058,90
+6aee09c8e14f553b94003b45,2,Patient 2 (High Responder),2026-11-06,Day 2,19,4,23,82.61,7483.7,7.484,190
+6aef4e95c21dcf50ba6d53dd,2,Patient 2 (High Responder),2026-11-07,Day 3,3,4,7,42.86,8783.3,8.783,30
+6aef51294b5a5913aa86096c,2,Patient 2 (High Responder),2026-11-07,Day 3,10,1,11,90.91,7290.0,7.29,100
+6af1dc5df7aee48aa37130cb,2,Patient 2 (High Responder),2026-11-09,Day 4,2,3,5,40.0,6890.0,6.89,20
+6af1df1a2f896a6af2285eff,2,Patient 2 (High Responder),2026-11-09,Day 4,15,1,16,93.75,6774.7,6.775,150
+6af35bb8e99133716729397b,2,Patient 2 (High Responder),2026-11-10,Day 5,5,1,6,83.33,6538.0,6.538,50
+6af35deb028a714d7ec9a622,2,Patient 2 (High Responder),2026-11-10,Day 5,15,0,15,100.0,5648.0,5.648,150
+6aecb04c1b5a1c62f0faf0e1,3,Patient 3 (Moderate),2026-11-05,Day 1,0,5,5,0.0,0.0,0.0,0
+6aee0f38c9544979e0275559,3,Patient 3 (Moderate),2026-11-06,Day 2,0,6,6,0.0,0.0,0.0,0
+6aef42d6ca6d11b297c7f1c9,3,Patient 3 (Moderate),2026-11-07,Day 3,0,3,3,0.0,0.0,0.0,0
+6af1c814a1561aaf74ef9430,3,Patient 3 (Moderate),2026-11-09,Day 4,6,4,10,60.0,7536.7,7.537,60
+6af1ca11f822aabbd0a2aabc,3,Patient 3 (Moderate),2026-11-09,Day 4,11,0,11,100.0,6570.0,6.57,110
+6af33cff87008e742485ddd3,3,Patient 3 (Moderate),2026-11-10,Day 5,0,3,3,0.0,0.0,0.0,0
+6aecb5f2d612c8ad02e0a981,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,0,6,6,0.0,0.0,0.0,0
+6aee11240b64af7beda63de9,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,0,4,4,0.0,0.0,0.0,0
+6aef41b1ca6d11b297c7f1b5,4,Patient 4 (Severe/Spastic),2026-11-07,Day 3,0,3,3,0.0,0.0,0.0,0
+6af1d22b730521c033424a8c,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,5,2,7,71.43,6868.0,6.868,50
+6af1d3ea9f79ef6b8f090f71,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,8,2,10,80.0,6902.5,6.902,80
+6af340f90258de9572d76cd9,4,Patient 4 (Severe/Spastic),2026-11-10,Day 5,0,1,1,0.0,0.0,0.0,0

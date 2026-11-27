@@ -7,6 +7,7 @@ import { linkGameSession } from "../../../services/assessmentService";
 import { useAuth } from "../../../context/AuthContext";
 import gameSessionBuffer from "../../../services/gameSessionBuffer";
 import offlineBuffer from "../../../services/offlineBuffer";
+import { scoreShapeTracerAttempt, zoneQuality, zoneFractions, shapePerimeter } from "../../../utils/gameScoring";
 import SaveExitButton from "../SaveExitButton";
 import ExitConfirmModal from "../ExitConfirmModal";
 import FullScreenLoader from "../../../components/common/FullScreenLoader";
@@ -232,6 +233,31 @@ const generateShapePoints = (type, numPoints = CONFIG.NUM_SHAPE_POINTS) => {
 const distNorm = (a, b) => {
   if (!a || !b) return 999;
   return Math.hypot(a.x - b.x, a.y - b.y);
+};
+
+// Score one attempt (0-100). See analytics/games/SCORING_PARADIGM.md. Pure: no refs or state.
+const computeShapeAttemptScore = (shape, completion, path, durationSec) => {
+  const duration = Math.max(0, durationSec || 0);
+  const quality = zoneQuality(path);
+  const result = scoreShapeTracerAttempt({
+    completion,
+    quality,
+    durationSec: duration,
+    perimeter: shapePerimeter(shape.points),
+  });
+  return {
+    points: Math.round(result.points),
+    traceQuality: Math.round(quality * 100),
+    scoring: {
+      scoreBand: result.band,
+      accuracyFactor: result.accuracyFactor ?? null,
+      timeFactor: result.timeFactor ?? null,
+      refDurationSec: result.refDurationSec ?? null,
+      durationSec: Number(duration.toFixed(2)),
+      zoneFractions: zoneFractions(path),
+      complexityMultiplier: SHAPE_COMPLEXITY_MULTIPLIERS[shape.type] || 1,
+    },
+  };
 };
 
 const getMinDistanceToShapeOutline = (pos, points) => {
@@ -681,6 +707,7 @@ const BoardDrawingGame = () => {
     scoreAfter,
     traceQuality,
     pointsEarned,
+    scoring,
     safeZoneRadius,
     warningZoneRadius,
   }) => {
@@ -720,6 +747,7 @@ const BoardDrawingGame = () => {
       scoreAfter,
       traceQuality,
       pointsEarned,
+      ...(scoring || {}),
       safeZoneRadius,
       warningZoneRadius,
     };
@@ -789,6 +817,12 @@ const BoardDrawingGame = () => {
     const hits = currentTargetIdxRef.current;
     const total = shape.points.length;
     const completion = total > 0 ? hits / total : 0;
+    // Interrupted / timed-out attempts still earn partial credit (no time bonus: they did not finish)
+    const durationSec = activeAttemptStartedAtRef.current != null ? nowSec() - activeAttemptStartedAtRef.current : 0;
+    const { points: pointsEarned, traceQuality, scoring } = computeShapeAttemptScore(shape, completion, drawnPathRef.current, durationSec);
+    const newScore = scoreRef.current + pointsEarned;
+    setScore(newScore);
+    scoreRef.current = newScore;
     boardDrawingAttemptsRef.current.push(
       buildBoardDrawingAttempt({
         shape,
@@ -797,7 +831,10 @@ const BoardDrawingGame = () => {
         total,
         completion,
         success: completion >= 1.0,
-        scoreAfter: scoreRef.current,
+        traceQuality,
+        pointsEarned,
+        scoring,
+        scoreAfter: newScore,
       }),
     );
     logsRef.current.push({
@@ -1339,16 +1376,9 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
           const total = shape.points.length + 1;
           const completion = hits / total;
 
-          const path = drawnPathRef.current;
-          const safeCount = path.filter(p => p.zone === 'safe').length;
-          const warningCount = path.filter(p => p.zone === 'warning').length;
-          const dangerCount = path.filter(p => p.zone === 'danger').length;
-          const totalPoints = path.length;
-          const traceQuality = totalPoints > 0 ? Math.round(((safeCount * 1.0 + warningCount * 0.5 + dangerCount * 0.1) / totalPoints) * 100) : 100;
-
-          // Partial Scoring Algorithm with Complexity Multiplier and Quality Degrader
-          const multiplier = SHAPE_COMPLEXITY_MULTIPLIERS[shape.type] || 1;
-          const pointsEarned = Math.round(hits * (1 + (hits / total)) * multiplier * (traceQuality / 100));
+          // Score: partial = 40 x completion x zone quality; complete = 40 + 60 x accuracy x time (SCORING_PARADIGM.md)
+          const attemptDurationSec = activeAttemptStartedAtRef.current != null ? nowSec() - activeAttemptStartedAtRef.current : 0;
+          const { points: pointsEarned, traceQuality, scoring } = computeShapeAttemptScore(shape, completion, drawnPathRef.current, attemptDurationSec);
           const newScore = scoreRef.current + pointsEarned;
           setScore(newScore);
           scoreRef.current = newScore;
@@ -1385,6 +1415,7 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
                 scoreAfter: newScore,
                 traceQuality,
                 pointsEarned,
+                scoring,
                 safeZoneRadius: safeZoneRadiusRef.current,
                 warningZoneRadius: warningZoneRadiusRef.current,
               }),
@@ -1406,9 +1437,8 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
               100
             ).toFixed(0);
             setSuccessRate(newRate);
-            const multText = multiplier > 1 ? ` (${multiplier}x complexity)` : "";
             showStatus(
-              `✅ Shape completed! ${Math.round(completion * 100)}% accuracy (Quality: ${traceQuality}%) +${pointsEarned} points${multText}`,
+              `✅ Shape completed! ${Math.round(completion * 100)}% accuracy (Quality: ${traceQuality}%) +${pointsEarned} points`,
               2000,
             );
             gestureResetRequiredRef.current = true;
@@ -1426,6 +1456,7 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
                 scoreAfter: newScore,
                 traceQuality,
                 pointsEarned,
+                scoring,
                 safeZoneRadius: safeZoneRadiusRef.current,
                 warningZoneRadius: warningZoneRadiusRef.current,
               }),

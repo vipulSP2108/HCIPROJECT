@@ -42,7 +42,15 @@ const boardDrawingAttemptSchema = new mongoose.Schema({
   traceQuality: { type: Number },
   pointsEarned: { type: Number },
   safeZoneRadius: { type: Number },
-  warningZoneRadius: { type: Number }
+  warningZoneRadius: { type: Number },
+  // Scoring breakdown (analytics/games/SCORING_PARADIGM.md)
+  scoreBand: { type: String },
+  accuracyFactor: { type: Number },
+  timeFactor: { type: Number },
+  refDurationSec: { type: Number },
+  durationSec: { type: Number },
+  complexityMultiplier: { type: Number },
+  zoneFractions: { safe: { type: Number }, warning: { type: Number }, danger: { type: Number } }
 }, { _id: false });
 
 const playEntrySchema = new mongoose.Schema({

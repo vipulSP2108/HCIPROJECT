@@ -1,0 +1,11 @@
+patient_id,patient_label,mode_name,d1_completion_time_ms,d5_completion_time_ms,completion_time_pct_change,d1_accuracy,d5_accuracy,accuracy_delta,accuracy_unit,d1_velocity_avg,d5_velocity_avg,velocity_pct_change,d1_corrective_movements,d5_corrective_movements,corrective_movements_delta,d1_smoothness,d5_smoothness,smoothness_delta
+1,Patient 1 (High Responder),Test 1: Gross Arm Reach (ARAT),1002.0,1137.0,13.5,9.0,9.0,0.0,pts (/9),0.12,0.46,283.3,16,25,9,0.62,0.49,-0.13
+2,Patient 2 (High Responder),Test 1: Gross Arm Reach (ARAT),488.0,1957.0,301.0,9.0,8.0,-1.0,pts (/9),0.8,1.19,48.7,6,9,3,0.46,0.11,-0.35
+1,Patient 1 (High Responder),Test 2: Box & Block Transfer (BBT),4488.0,5629.0,25.4,8.0,10.0,2.0,blocks,0.58,0.45,-22.4,170,338,168,0.25,0.26,0.01
+2,Patient 2 (High Responder),Test 2: Box & Block Transfer (BBT),3154.0,4698.0,49.0,11.0,12.0,1.0,blocks,0.85,0.66,-22.4,144,294,150,0.31,0.2,-0.11
+1,Patient 1 (High Responder),Test 3: Precision Finger Pinch (ARAT Pinch),2666.0,4786.0,79.5,17.0,15.5,-1.5,pts (/18),0.13,0.19,46.2,68,170,102,0.16,0.16,0.0
+2,Patient 2 (High Responder),Test 3: Precision Finger Pinch (ARAT Pinch),1767.0,1462.0,-17.3,18.0,17.0,-1.0,pts (/18),0.48,0.33,-31.2,35,16,-19,0.1,0.16,0.06
+1,Patient 1 (High Responder),Test 4: Timed Reaction Strike (WMFT),2125.0,965.0,-54.6,100.0,100.0,0.0,% hits,0.21,0.4,90.5,147,103,-44,0.44,0.55,0.11
+2,Patient 2 (High Responder),Test 4: Timed Reaction Strike (WMFT),1446.0,952.0,-34.2,100.0,100.0,0.0,% hits,0.32,0.23,-28.1,149,102,-47,0.44,0.56,0.12
+1,Patient 1 (High Responder),Test 5: Active Coronal ROM Sweep (FMA),24000.0,89000.0,270.8,98.0,47.0,-51.0,% circle,137.0,48.0,-65.0,76,52,-24,0.21,0.21,0.0
+2,Patient 2 (High Responder),Test 5: Active Coronal ROM Sweep (FMA),83000.0,89000.0,7.2,95.0,43.0,-52.0,% circle,324.0,234.0,-27.8,77,67,-10,0.21,0.21,0.0

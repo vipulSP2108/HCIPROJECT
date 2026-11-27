@@ -1,0 +1,118 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color[RGB]{245,245,245},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=*}
+
+\title{LimbPlay Main Games: Essentials\\[2pt]\normalsize Scoring, Piano Game, and Data Format (short)}
+\author{Analytics documentation}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{The three main games}
+
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Game & Route & What it measures \\
+\midrule
+Piano Therapy & \texttt{/piano-reaction} & Reaction time per key, finger dexterity, wrist movement \\
+Shape Tracer & \texttt{/board-drawing} & Tracing accuracy and time along a shape from A to B \\
+Arm Orchard & \texttt{/fruit-basket} & Pick, carry, and place a fruit into a basket \\
+\bottomrule
+\end{tabularx}
+
+\section*{Arm Orchard: score per trial (0--100)}
+
+\begin{tabularx}{\textwidth}{l X r}
+\toprule
+Tier & Rule & Range \\
+\midrule
+Placed & $40 + 60\,A\,T$ & 58--100 \\
+Picked, not placed & $(10 + 20p)\,T$, $p$ = closeness inside the buffer & 5--30 \\
+Not picked & $0$ & 0 \\
+\bottomrule
+\end{tabularx}
+
+\noindent $A = 0.6 + 0.4\,a$ (placement accuracy, floor 0.6). $T = 0.5 + 0.5z$ where $z = 1$ at 0\,s and $z = 0$ at the 10\,s budget (floor 0.5).
+
+\noindent \textbf{Rule:} placed always beats picked, and picked always beats not picked.
+
+\section*{Shape Tracer: score per attempt (0--100)}
+
+\begin{tabularx}{\textwidth}{l X r}
+\toprule
+Band & Rule & Range \\
+\midrule
+Incomplete & $40\,c\,Q$ ($c$ = completion, $Q$ = zone quality) & 0--40 \\
+Complete & $40 + 60\,A\,T$ & about 48--100 \\
+\bottomrule
+\end{tabularx}
+
+\noindent $Q = 1.0 f_{\text{safe}} + 0.5 f_{\text{warn}} + 0.1 f_{\text{danger}}$. $A = 0.2 + 0.8Q$. Time $T = 0.5 + 0.5z$, where $z = 1$ at the reference time $t_{\text{ref}} = \text{perimeter}/0.12$ and $z = 0$ at $3\,t_{\text{ref}}$.
+
+\noindent \textbf{Trade-off (circle):} entire path in green but slow scores 90; fast but half yellow scores 76; fast but mostly outside scores 62. Accuracy carries more weight than speed.
+
+\noindent \textbf{Rule:} complete always beats partial, and partial always beats nothing.
+
+\section*{Piano Therapy: scoring (unchanged)}
+
+Per session: correct press $+10$, wrong key $-5$, not done $0$. The total is floored at 0.
+
+\section*{Data format (what is saved)}
+
+Each game saves one JSON record per session, to a \texttt{PianoSession}, \texttt{FruitBasketSession}, or \texttt{BoardDrawingSession} document.
+
+\begin{lstlisting}
+Piano:   { "gameType": "piano_ankle", "sessionScore": 310,
+           "play": [ { "responsetime": 2.4, "correct": 1 } ],
+           "coordinates": [ { "x": 0.497, "y": 0.441, "timestamp": 1793883683949 } ],
+           "laptopMovements": [...], "mobileMovements": [...] }
+
+Arm:     { "gameType": "fruit_basket", "sessionScore": ...,
+           "trials": [ { "trialId": 1, "outcome": "success", "trajectory": [...] } ],
+           "play": [ { "eventName": "drop_success", "trialScore": 83.1,
+                       "placementTier": "placed", "timeFactor": 0.83 } ] }
+
+Shape:   { "gameType": "board_drawing", "sessionScore": 448,
+           "boardDrawingAttempts": [ { "shapeType": "circle", "completion": 1,
+                       "pointsEarned": 92, "scoreBand": "complete",
+                       "accuracyFactor": 0.87, "timeFactor": 1,
+                       "durationSec": 15.2, "refDurationSec": 18.25 } ] }
+\end{lstlisting}
+
+\noindent \textbf{Gaps to fix first:}
+\begin{enumerate}
+  \item Piano \texttt{play} does not store the expected key or a timestamp.
+  \item Arm \texttt{trial\_end} uses the event time as \texttt{responsetime}. Use \texttt{trialTotalSec} instead.
+  \item Piano coordinates use epoch milliseconds; the other games use session seconds.
+  \item Records from before the scoring change lack the new fields. Compare old and new sessions on completion and quality, not total score.
+\end{enumerate}
+
+\section*{Sources}
+
+\begin{itemize}
+  \item ARAT overview (Lyle 1981 lineage): \url{https://strokengine.ca/en/assessments/action-research-arm-test-arat/}. The 10\,s budget is a project choice.
+  \item Plamondon \& Alimi (1997), speed/accuracy trade-offs: \url{https://publications.polymtl.ca/30145/}.
+  \item Lacquaniti et al. (1983), two-thirds power law: \url{https://www.ece.uvic.ca/~bctill/papers/mocap/Lacquaniti_etal_1983.pdf}.
+\end{itemize}
+
+\end{document}

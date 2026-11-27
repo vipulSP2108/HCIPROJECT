@@ -60,7 +60,15 @@ const boardDrawingAttemptSchema = new mongoose.Schema({
   traceQuality: { type: Number },
   pointsEarned: { type: Number },
   safeZoneRadius: { type: Number },
-  warningZoneRadius: { type: Number }
+  warningZoneRadius: { type: Number },
+  // Scoring breakdown (analytics/games/SCORING_PARADIGM.md)
+  scoreBand: { type: String },          // complete | partial | none
+  accuracyFactor: { type: Number },     // zone quality factor, 0..1
+  timeFactor: { type: Number },         // speed factor, 0..1 (complete attempts only)
+  refDurationSec: { type: Number },     // reference time = perimeter / REF_SPEED
+  durationSec: { type: Number },        // actual attempt duration
+  complexityMultiplier: { type: Number },
+  zoneFractions: { safe: { type: Number }, warning: { type: Number }, danger: { type: Number } }
 }, { _id: false });
 
 const playEntrySchema = new mongoose.Schema({
@@ -83,6 +91,13 @@ const playEntrySchema = new mongoose.Schema({
   trialDurationSec: { type: Number },
   success: { type: Boolean },
   aratScore: { type: Number },
+  // Trial scoring (Arm Orchard, analytics/games/SCORING_PARADIGM.md)
+  trialScore: { type: Number },
+  placementTier: { type: String },
+  accuracyFactor: { type: Number },
+  timeFactor: { type: Number },
+  closestApproach: { type: Number },
+  trialTotalSec: { type: Number },
   meta: { type: mongoose.Schema.Types.Mixed }
 }, { _id: false });
 

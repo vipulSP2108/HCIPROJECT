@@ -76,7 +76,20 @@ const normalizeAttempt = (attempt, index) => {
     traceQuality: toNumber(attempt?.traceQuality),
     pointsEarned: toNumber(attempt?.pointsEarned),
     safeZoneRadius: toNumber(attempt?.safeZoneRadius),
-    warningZoneRadius: toNumber(attempt?.warningZoneRadius)
+    warningZoneRadius: toNumber(attempt?.warningZoneRadius),
+    scoreBand: attempt?.scoreBand,
+    accuracyFactor: toNumber(attempt?.accuracyFactor),
+    timeFactor: toNumber(attempt?.timeFactor),
+    refDurationSec: toNumber(attempt?.refDurationSec),
+    durationSec: toNumber(attempt?.durationSec),
+    complexityMultiplier: toNumber(attempt?.complexityMultiplier),
+    zoneFractions: attempt?.zoneFractions
+      ? {
+          safe: toNumber(attempt.zoneFractions.safe),
+          warning: toNumber(attempt.zoneFractions.warning),
+          danger: toNumber(attempt.zoneFractions.danger)
+        }
+      : undefined
   };
 };
 

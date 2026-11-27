@@ -1,0 +1,6 @@
+day,active_patients_count,piano_accuracy_pct,piano_mean_rt_ms,piano_total_hits,piano_total_misses,shape_overall_accuracy_pct,shape_full_completion_rate_pct,shape_mean_time_sec,arm_orchard_accuracy_pct,arm_orchard_rt_ms,arm_total_hits,arm_total_misses,assessment_strike_completion_ms,assessment_strike_smoothness,assessment_bbt_blocks,assessment_bbt_collisions
+Day 1,4,86.1,1272.4,506,63,32.4,13.0,7.9,66.1,4399.1,50,20,1785.5,0.44,9.5,2.0
+Day 2,4,71.4,1001.6,398,65,38.4,27.3,11.2,52.7,4331.0,45,22,1372.5,0.505,11.5,0.0
+Day 3,4,80.7,1313.6,703,78,46.3,25.6,18.3,48.4,4952.0,29,16,1679.0,0.545,10.5,2.5
+Day 4,4,82.6,1407.7,587,56,41.5,26.2,11.3,78.1,6703.7,63,14,1891.0,0.503,7.2,3.5
+Day 5,4,81.9,1096.4,491,58,53.0,43.3,16.8,63.9,3827.4,39,5,958.5,0.555,11.0,1.0

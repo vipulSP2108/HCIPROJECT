@@ -1,0 +1,270 @@
+try_id,patient_id,patient_label,date,day,shape_type,hits,total_points,accuracy_pct,completed,percent_complete,time_taken_sec,score_after
+8944da14-326c-4f4a-acea-6a974ab054cb,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,12,21,57.14,False,57,12.0,55
+8702472e-1f5a-4f62-8a54-741ca2ff8b1a,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,5,21,23.81,False,24,1.0,73
+2012e11d-edde-4cf3-9cc2-ed9412180550,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,18,21,85.71,False,86,13.0,164
+0db5111c-bb11-4c37-b948-4c842620e37b,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,10,21,47.62,False,48,5.0,203
+e1a3f5f8-c468-494b-bc65-7b3bfcada059,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,10,21,47.62,False,48,4.0,246
+7047ce9a-606c-4175-98a1-5e657e8b5de9,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,11,21,52.38,False,52,6.0,295
+5afd4585-7b3e-404d-9d79-3d258879fc89,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,11,21,52.38,False,52,4.0,345
+5c8fdb3c-631d-47ab-9dc0-0b665e312b43,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,10,21,47.62,False,48,5.0,389
+5ccda8db-fdc0-42b5-bc63-4ee29db04c22,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,11,21,52.38,False,52,4.0,437
+510a72f7-fa36-45ad-b9b3-21d86ec48689,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,4,21,19.05,False,19,0.0,448
+71cc97a5-7a0f-4799-9fb9-6d740986aceb,1,Patient 1 (High Responder),2026-11-05,Day 1,spiral,4,21,19.05,False,19,0.0,448
+bd9fa453-723a-4111-8db0-ecc0f9fee16d,1,Patient 1 (High Responder),2026-11-05,Day 1,square,10,21,47.62,False,48,8.0,13
+5e23e090-70ff-4037-bb31-ea2c6292c78a,1,Patient 1 (High Responder),2026-11-05,Day 1,square,10,21,47.62,False,48,8.0,13
+61ebadd5-5680-4e5c-853d-65283863c421,1,Patient 1 (High Responder),2026-11-05,Day 1,square,14,21,66.67,False,67,16.0,21
+9793b2df-efcb-4f51-95c0-b6c29e5cd12c,1,Patient 1 (High Responder),2026-11-05,Day 1,square,21,20,105.0,True,105,21.0,21
+920b5ca9-8503-4bc5-919f-e44ab96df25c,1,Patient 1 (High Responder),2026-11-05,Day 1,square,21,20,105.0,True,105,21.0,21
+d3f757a2-0cf6-40ac-ad50-fe1debaf3c8f,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+147569fe-70fc-40d9-9f12-54bcebbcb9dc,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+9b5d5eda-f957-43f9-bce2-eac6da8b3239,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+691950a4-6c98-422b-a4da-abb3a0fe05e3,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+31e0b0bb-863d-4d57-837f-e3ae2c174944,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+e6fe2218-bb96-4106-b73f-9871ba348469,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+27115b95-dcd0-4150-a29b-1d737d5f7a27,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,16.0,39
+fd5927fe-276e-437a-9141-235a7442d0f6,1,Patient 1 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,62.0,27
+4d25330f-320c-44f4-bdb6-25ebf91e21f8,1,Patient 1 (High Responder),2026-11-06,Day 2,square,21,21,100.0,True,100,16.0,75
+ffa29097-2264-416c-bc23-5b0d99dbbd7b,1,Patient 1 (High Responder),2026-11-06,Day 2,spiral,21,20,105.0,True,105,44.0,75
+5b359f60-34d6-4667-977e-f0c2bf559b8f,1,Patient 1 (High Responder),2026-11-06,Day 2,spiral,21,20,105.0,True,105,44.0,75
+95512045-5e24-4421-9ef1-45a7c25d80e3,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,10,21,47.62,False,48,8.0,12
+970250c4-ff46-4806-8f8e-aa9f546d95c7,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,10,21,47.62,False,48,7.0,22
+c8261142-c7c9-4a9f-9bfb-92da86439f9e,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,6,21,28.57,False,29,6.0,27
+1c089694-db78-4c21-82b1-adc0848e157c,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,13,21,61.9,False,62,6.0,46
+7b1a035b-b3f3-4b52-8f32-f7a8b19520bf,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,14,21,66.67,False,67,11.0,67
+2ec9a338-869b-4add-9381-d42b2dc0370f,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,13,21,61.9,False,62,8.0,86
+ce99685d-271b-4c00-854a-f8bd4cf24113,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,14,21,66.67,False,67,9.0,109
+2b5efd74-ec53-4b72-911c-33a371257c13,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,4,20,20.0,False,20,5.0,109
+36ab26e2-8fa2-4466-9f94-5d9e6c86490f,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,4,20,20.0,False,20,5.0,109
+a63020f3-436e-498b-a47e-6f12757c36a6,1,Patient 1 (High Responder),2026-11-07,Day 3,circle,21,21,100.0,True,100,21.0,40
+4bbd9a76-a10c-4de1-b1b6-2c124e762ae9,1,Patient 1 (High Responder),2026-11-07,Day 3,square,21,21,100.0,True,100,16.0,87
+4c01b952-3206-46c3-bb39-234253414081,1,Patient 1 (High Responder),2026-11-07,Day 3,spiral,21,21,100.0,True,100,22.0,198
+e0573621-7f47-4b7f-8078-e85a39f637cc,1,Patient 1 (High Responder),2026-11-07,Day 3,star,8,21,38.1,False,38,11.0,223
+6e1c6226-c63d-4b16-baa4-f5281e5eb0ec,1,Patient 1 (High Responder),2026-11-07,Day 3,star,2,21,9.52,False,10,3.0,228
+d8454522-81e8-4dff-ab91-7d38b103067c,1,Patient 1 (High Responder),2026-11-07,Day 3,star,5,21,23.81,False,24,5.0,243
+a95954ca-8430-4aac-959c-6ae23433122f,1,Patient 1 (High Responder),2026-11-07,Day 3,star,21,21,100.0,True,100,31.0,334
+178dc29c-060a-4181-bde3-dc45bd2c36a3,1,Patient 1 (High Responder),2026-11-07,Day 3,star,21,21,100.0,True,100,31.0,334
+d1a2a51f-bfc1-48ad-a2c2-1db083444cbc,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,1.0,1
+d7d632b0-2776-4bbb-8915-f5385eefd50a,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,2
+0723e7cc-7c37-42a8-a80e-e2ee58c35c21,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,2,21,9.52,False,10,0.0,4
+70ce6fe7-a1a0-457e-9dbf-02f8c6fc8ddf,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,10,21,47.62,False,48,12.0,17
+c09460d2-2206-4a0d-b5f6-a79e6473d4e8,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,21,21,100.0,True,100,16.0,59
+d93db7aa-fc0e-4f49-b497-94d8ed122f17,1,Patient 1 (High Responder),2026-11-09,Day 4,square,1,21,4.76,False,5,1.0,60
+30bcb939-4ac0-4924-b45c-8f2111ebcdec,1,Patient 1 (High Responder),2026-11-09,Day 4,square,1,21,4.76,False,5,1.0,60
+d62f8426-8a8b-469f-a9bf-563e05293f5c,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,2
+d6425369-ac26-4fb9-a2e0-307ecdc9c79a,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,1.0,1
+08547c0b-d3fe-494c-935f-acc13d8af5d7,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,3
+99dffb1b-92e8-4709-8809-ab25a2e4ce27,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,4
+ae6d125c-7073-48a8-b155-4e4c5e6fec74,1,Patient 1 (High Responder),2026-11-09,Day 4,circle,21,21,100.0,True,100,17.0,46
+3ef38b62-a236-470b-b37b-bab418f9416d,1,Patient 1 (High Responder),2026-11-09,Day 4,square,14,21,66.67,False,67,7.0,72
+bb362ae6-efb7-45aa-b247-eed5728b59c0,1,Patient 1 (High Responder),2026-11-09,Day 4,square,21,21,100.0,True,100,13.0,119
+75a5aca9-167b-4ee2-857e-64011dc5fda1,1,Patient 1 (High Responder),2026-11-09,Day 4,spiral,6,21,28.57,False,29,2.0,250
+7772bdd7-b014-4933-bdbc-3cb74465b66d,1,Patient 1 (High Responder),2026-11-09,Day 4,spiral,20,21,95.24,False,95,15.0,229
+6d3fa4cc-e948-42d7-a29b-bbc3f4405f78,1,Patient 1 (High Responder),2026-11-09,Day 4,spiral,21,21,100.0,True,100,22.0,370
+477d7daf-bf4f-41b6-926e-7637456bd38d,1,Patient 1 (High Responder),2026-11-09,Day 4,star,1,21,4.76,False,5,1.0,372
+e72d2ccd-a9a9-4019-afa0-09fa0171aad9,1,Patient 1 (High Responder),2026-11-09,Day 4,star,1,21,4.76,False,5,1.0,372
+8c4fa2de-d8c0-4397-9453-20c0a96f7ba7,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,6,21,28.57,False,29,6.0,7
+b3265680-1a16-4ebd-abae-341fdc700c31,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,24.0,48
+0b1e3747-320c-4613-83d6-02d672a6557d,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,24.0,48
+a41827e9-c558-4d42-93a5-3ea08f162be1,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,24.0,48
+e93b2bba-ff97-42eb-a01a-14ce48f6abcd,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,24.0,48
+3070a47a-9cbf-4436-8625-e2a20d6367c1,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,24.0,48
+4c2028c9-f264-4066-947f-492e3865eb6c,1,Patient 1 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,24.0,48
+94e70af2-f821-4147-b4af-cc48afbfc529,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,1,21,4.76,False,5,0.0,3
+a0f1145b-080d-4329-b67e-2ff5fc0c9f93,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,4,21,19.05,False,19,4.0,15
+fb37cb4d-91d2-4d0c-a4ab-741ccab185d5,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,1,21,4.76,False,5,0.0,17
+42b971b6-f3c2-453e-bbe0-f65bff765617,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,1,21,4.76,False,5,0.0,19
+742ddbf2-5140-4055-8732-2fdd50d7dd8b,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,21,21,100.0,True,100,47.0,118
+5c429943-a56a-4396-be14-01f3ad2a1104,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,21,20,105.0,True,105,31.0,118
+671fd80a-277e-4413-a3ae-7a1f086888e2,1,Patient 1 (High Responder),2026-11-10,Day 5,infinity,21,20,105.0,True,105,31.0,118
+a4d2ec6d-7a14-4cb7-9ee1-5df22b97d56e,2,Patient 2 (High Responder),2026-11-05,Day 1,square,2,21,9.52,False,10,1.0,2
+b3728613-7c37-4214-a2fb-f848aaf14c3f,2,Patient 2 (High Responder),2026-11-05,Day 1,square,21,21,100.0,True,100,45.0,52
+7e55cb5a-ab5b-45e5-879a-b73e9650d66b,2,Patient 2 (High Responder),2026-11-05,Day 1,square,21,21,100.0,True,100,45.0,52
+107f899a-793c-4dfd-b09e-8e653c486557,2,Patient 2 (High Responder),2026-11-05,Day 1,circle,8,21,38.1,False,38,25.0,11
+d9f4ca2d-da45-41da-be05-8c0c6c5fd198,2,Patient 2 (High Responder),2026-11-05,Day 1,circle,7,21,33.33,False,33,15.0,20
+ad6b742b-ef0c-4afc-a633-3ceb62a0cb3f,2,Patient 2 (High Responder),2026-11-05,Day 1,circle,4,21,19.05,False,19,10.0,24
+344286f5-89c2-4cd9-a5f0-27f54ad0348b,2,Patient 2 (High Responder),2026-11-05,Day 1,circle,1,21,4.76,False,5,1.0,25
+75d39bcf-f7e3-4559-954c-754f7843fa35,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,1
+2c4838a8-6584-4d90-b6c1-2bd76b31cade,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,2
+19bb2761-77be-4f6c-be87-cd4f942734e5,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,3
+e0dc91db-55ae-4c45-929a-348ed7f7412d,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,4
+cd228b84-c3cd-4dc2-b709-25f9e75977ce,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,5.0,5
+32df6629-45bc-4cdf-bd22-d4359e260c1c,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,2.0,6
+d5186c86-e1a0-43a0-9070-c9a133b19385,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,7
+ad260bb5-c102-42b8-a6a9-0921fb34bd38,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,8
+e44bd73c-6892-402b-be15-4c91da0d3996,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,2.0,9
+a48ff77a-0898-4f1e-a413-f2e2081b8956,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,10
+18776273-d809-4754-bf43-70daa300c54d,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,2,21,9.52,False,10,1.0,13
+f1fef3f9-cc00-4379-83c7-61ea24b02288,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,20,21,95.24,False,95,28.0,60
+282404c4-d886-495c-9ff1-2e24391b03b6,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,61
+7ea12e35-c454-4107-836e-22dd46ffe027,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,62
+2ee3f739-2455-4f57-9723-b1ced0a1749e,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,1,21,4.76,False,5,0.0,63
+05e22b01-a61a-4002-a67e-f04a4cf769ce,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,2,21,9.52,False,10,4.0,65
+ac684343-fcb9-45d8-bf81-777171db263d,2,Patient 2 (High Responder),2026-11-05,Day 1,triangle,21,21,100.0,True,100,15.0,48
+24251d9e-7531-4518-90b2-0b5358020df8,2,Patient 2 (High Responder),2026-11-05,Day 1,spiral,1,21,4.76,False,5,0.0,3
+3c401fc8-b3c0-4643-af46-a51897166eae,2,Patient 2 (High Responder),2026-11-05,Day 1,spiral,21,21,100.0,True,100,22.0,120
+ebb49e62-6f35-41a8-b5c0-62cbecaf27f8,2,Patient 2 (High Responder),2026-11-05,Day 1,star,21,21,100.0,True,100,30.0,204
+eac1328e-e136-46b4-a1d1-73e4d65d29b4,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,207
+ad960fba-d9f0-4e6b-8479-258fb4b9a0a9,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+6b17d42e-fd91-4777-9668-b2da9ae84a6a,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+eb1bfa2e-5585-428d-a89e-2be187963e8f,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+153549e7-1c9c-4900-acb6-eecf43987db1,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+520d48c9-cd06-4799-b2e1-da4c4ee1f4b8,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+1a3a620c-658a-4262-907e-45ee6a34403a,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+49fa3503-414e-493b-87ce-1dc03c37531a,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+199a01f8-d3ca-4bff-8982-7af212a049ba,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+8a567547-271f-4928-abd9-cf14d29ae16c,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+4831de8d-732f-475a-95ad-00cd9bdb906b,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+3878d4d4-ae6c-45a2-82dc-c0b6ccf90b85,2,Patient 2 (High Responder),2026-11-05,Day 1,star,1,21,4.76,False,5,0.0,210
+16256192-6cc9-4c43-867a-c878d95466d4,2,Patient 2 (High Responder),2026-11-05,Day 1,square,21,21,100.0,True,100,11.0,44
+e93dd328-4ace-40c7-8efd-e925f50fcdf5,2,Patient 2 (High Responder),2026-11-05,Day 1,square,21,21,100.0,True,100,11.0,44
+ac9d2fd5-ca3d-4212-9d50-ba8c8b7ce164,2,Patient 2 (High Responder),2026-11-06,Day 2,circle,3,21,14.29,False,14,6.0,3
+71b03e82-d8ad-4983-9ceb-d322a3962515,2,Patient 2 (High Responder),2026-11-06,Day 2,circle,3,21,14.29,False,14,6.0,6
+6a45c75a-b24e-4a63-8db6-752690df1c84,2,Patient 2 (High Responder),2026-11-06,Day 2,circle,2,21,9.52,False,10,6.0,8
+e19c4d2c-782e-4681-a338-957c8c392bb3,2,Patient 2 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,47.0,47
+920f59b1-beb4-424c-9a6a-a6320a5e5e8c,2,Patient 2 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,47.0,47
+43c616ce-094b-41b4-8329-5742ffb1aa67,2,Patient 2 (High Responder),2026-11-06,Day 2,circle,21,21,100.0,True,100,43.0,42
+2276bf1c-8e2d-4c40-9927-257eed14f1e1,2,Patient 2 (High Responder),2026-11-06,Day 2,square,2,21,9.52,False,10,2.0,45
+4e679b9e-0a41-43af-9066-9b558207ae30,2,Patient 2 (High Responder),2026-11-06,Day 2,square,2,21,9.52,False,10,1.0,47
+8c18e8c5-2104-4833-9d88-d73547b72aab,2,Patient 2 (High Responder),2026-11-06,Day 2,square,2,21,9.52,False,10,2.0,50
+af447059-db6c-414a-966e-292affae0798,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,51
+e767a543-2fd7-467d-9bc3-521e554aba23,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,52
+0d10c035-a4a1-4820-9164-2b6de860d315,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,54
+fdadf39f-76bc-49a7-a30a-b78075a0c6ce,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,55
+9a610396-e6e6-4ef7-bdcf-ec30b389897a,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,1.0,53
+39985e21-cf53-466e-8eeb-bdc628f9285f,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,56
+44d0fd1e-07ed-4501-b92c-2af847b064cd,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,57
+bb731bf8-ef27-4ea4-ab7b-31d656a30bbd,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,58
+94280dd2-7bbf-4c65-90a4-a9ccbd298d30,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,0.0,59
+a51b1a21-5336-4348-ab4d-eecd38be2592,2,Patient 2 (High Responder),2026-11-06,Day 2,square,1,21,4.76,False,5,1.0,60
+cdd3335a-76b9-413a-9d69-35bbd3722513,2,Patient 2 (High Responder),2026-11-06,Day 2,square,21,21,100.0,True,100,27.0,110
+75b5d3f0-3448-48d8-9433-3f35fa7a7a53,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,7,21,33.33,False,33,8.0,132
+6fcc498b-807e-4e9b-9675-2cb899f2b473,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,5,21,23.81,False,24,4.0,151
+befdcd15-ed78-4332-b97f-8b67a64e9109,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,5,21,23.81,False,24,0.0,163
+e25e4889-056f-4fee-85ef-8617d630fd48,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,4,21,19.05,False,19,4.0,177
+3a6f349d-b7d8-4758-9e1b-505ac713a24b,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,5,21,23.81,False,24,4.0,194
+e8d2658f-8ea4-422b-b0aa-a25cc87219c0,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,197
+30e10c45-10c5-414a-ae90-56e36112e5ff,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,200
+2243d496-00e7-432c-b4e0-078e1a2ec184,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,4,21,19.05,False,19,2.0,214
+ff12f72d-ac48-4f4b-9cbc-96177c261d0d,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,11,21,52.38,False,52,15.0,262
+58ddb68c-e6d2-4ea9-a335-9d3459871254,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,14,21,66.67,False,67,26.0,330
+b88fdac1-b6ea-4578-b942-f039f488ac54,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,4,21,19.05,False,19,0.0,361
+583b9dd3-90db-47c1-bf99-0dfd03a3a8c5,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,5,21,23.81,False,24,3.0,347
+9f5bbf61-f6e8-4200-82c6-302d474ae945,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,4,21,19.05,False,19,0.0,375
+e4b8a058-4cd7-4dd4-b5e5-75fe0bb31c0a,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,378
+540ef765-577f-4e76-964e-a486ddcb5b87,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,381
+25469496-9da2-4797-8ada-1d456a60847b,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,384
+11fb162a-728a-4058-b025-eda1f2e5a3eb,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,387
+777c6e61-8bb0-4c9b-b9c8-5eac966c50e4,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,390
+f2434331-29bc-4580-9321-fde134b4eb3b,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,393
+b8a75d7f-f937-4016-99a0-5ab0a1f2f506,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,4,21,19.05,False,19,1.0,407
+d9a7a8ef-68d7-4abb-bd5b-caed26eaeaf5,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,3,21,14.29,False,14,0.0,413
+d8e474bf-76b0-45d5-a20a-8bb05165ff42,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,3,21,14.29,False,14,1.0,423
+df5de406-0d2e-45a7-ae5e-e0a0c529fb15,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,426
+39bfde7a-ba03-4733-9428-ade75e293729,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,429
+cbbd3890-0346-49a2-b934-e488cafcf0de,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,1,21,4.76,False,5,0.0,432
+b70f81e6-83df-4afb-8682-b9d648cad18f,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,21,21,100.0,True,100,40.0,554
+2a860dc2-f36a-4820-803a-68749b0c8c1f,2,Patient 2 (High Responder),2026-11-06,Day 2,spiral,21,21,100.0,True,100,40.0,554
+860d93f3-5d22-4044-bd03-ac5e816fafc3,2,Patient 2 (High Responder),2026-11-07,Day 3,circle,3,21,14.29,False,14,5.0,3
+95a410dd-5a88-435d-a2e6-265c104f17f7,2,Patient 2 (High Responder),2026-11-07,Day 3,circle,21,21,100.0,True,100,44.0,42
+49e81f39-5216-4c0d-92f0-7d7d47a89db5,2,Patient 2 (High Responder),2026-11-07,Day 3,circle,21,21,100.0,True,100,44.0,42
+b3c48bc5-8e30-4f40-879c-1d155747c111,2,Patient 2 (High Responder),2026-11-07,Day 3,circle,21,21,100.0,True,100,43.0,41
+acae54b3-69cc-4685-bee9-86781071f13e,2,Patient 2 (High Responder),2026-11-07,Day 3,square,21,21,100.0,True,100,29.0,90
+762b184e-6f3d-4cbe-a041-3791ec7fb01a,2,Patient 2 (High Responder),2026-11-07,Day 3,spiral,21,21,100.0,True,100,34.0,210
+22b21164-c878-40d3-8906-e73f2706f3bb,2,Patient 2 (High Responder),2026-11-07,Day 3,spiral,21,21,100.0,True,100,34.0,210
+2e4561c3-d720-499d-95cc-bad76219222d,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,8,21,38.1,False,38,15.0,10
+fdbe3e80-ad8a-41ae-a2c7-5ecad7f6c8e7,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,2,21,9.52,False,10,2.0,11
+43373b95-950c-4df3-91c4-ced459976b30,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,12,21,57.14,False,57,19.0,29
+917c8ac5-e66d-4db8-ba13-4287fdbbafdd,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,30
+95b381b0-f579-4f90-ad90-8a4656a47c33,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,3,21,14.29,False,14,3.0,33
+4b39777c-e90e-4abb-97d3-c7aa0bf8dd88,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,34
+6d658563-04ad-4a8f-aef7-64ed772cb64c,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,35
+c69ea189-b91d-472d-b5c2-045ebbdb3048,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,4,21,19.05,False,19,5.0,40
+7de1ef67-80be-48e3-9603-513091a14908,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,41
+763ac5c4-c9ad-4626-a455-4a1cc82b0763,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,21,21,100.0,True,100,23.0,79
+e6380a6b-dcb6-430e-ac08-ecf73f9ab254,2,Patient 2 (High Responder),2026-11-09,Day 4,circle,21,21,100.0,True,100,23.0,79
+84cdbb4b-ef31-496d-9294-676a674ca974,2,Patient 2 (High Responder),2026-11-09,Day 4,heart,10,21,47.62,False,48,17.0,29
+177670de-ad55-4e20-a6c0-e95650a8feab,2,Patient 2 (High Responder),2026-11-09,Day 4,heart,17,21,80.95,False,81,29.0,87
+879867ac-be8b-4675-a44c-0fba23345620,2,Patient 2 (High Responder),2026-11-09,Day 4,heart,16,21,76.19,False,76,19.0,136
+4a6f5f04-7be7-4fa4-9142-0e898c607ceb,2,Patient 2 (High Responder),2026-11-09,Day 4,diamond,1,21,4.76,False,5,2.0,213
+37001e30-0025-4bef-853c-50a64846b66c,2,Patient 2 (High Responder),2026-11-09,Day 4,heart,21,21,100.0,True,100,22.0,212
+01a6639e-8f4c-4bf3-ad8f-249cf6e23338,2,Patient 2 (High Responder),2026-11-09,Day 4,diamond,21,21,100.0,True,100,19.0,263
+04478b68-2995-4fd1-9070-c5e50bcfb98e,2,Patient 2 (High Responder),2026-11-09,Day 4,diamond,21,21,100.0,True,100,19.0,263
+d14d78a7-d4cb-4655-8fd0-9f55b7deb5e4,2,Patient 2 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,41.0,40
+36cad97c-e301-4e41-aefd-180682d2b2d3,2,Patient 2 (High Responder),2026-11-10,Day 5,circle,21,21,100.0,True,100,41.0,40
+67287c9a-99f5-4af4-a328-23b3557a40ab,2,Patient 2 (High Responder),2026-11-10,Day 5,zigzag,6,21,28.57,False,29,4.0,15
+a4395f39-fb60-47e6-8c5a-e9be8e5de06b,2,Patient 2 (High Responder),2026-11-10,Day 5,zigzag,20,21,95.24,False,95,26.0,91
+14205308-431d-48dd-8183-77400b47349e,2,Patient 2 (High Responder),2026-11-10,Day 5,zigzag,21,21,100.0,True,100,40.0,82
+8ee98e0f-5ed9-4f5d-a3cd-e84aa13a0ca8,2,Patient 2 (High Responder),2026-11-10,Day 5,zigzag,21,21,100.0,True,100,40.0,82
+7db93843-c925-43ba-8e6a-6412d98003c7,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,3,21,14.29,False,14,9.0,3
+26ba8680-2033-497f-b523-71d7d2a29277,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,1,21,4.76,False,5,3.0,4
+2545246a-61ad-4a33-b108-245935e64114,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,2,21,9.52,False,10,5.0,6
+9803649e-c0e1-400a-9d67-b12e4e40c38f,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,6,21,28.57,False,29,14.0,13
+c2e6249e-fb74-4c3b-b93e-fe9dc1a676cc,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,7,21,33.33,False,33,14.0,20
+e762dc31-66a4-4acf-8cef-0c5216795966,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,6,21,28.57,False,29,12.0,26
+449240cf-9f2f-4312-b1e7-948149b05299,3,Patient 3 (Moderate),2026-11-05,Day 1,circle,6,21,28.57,False,29,12.0,26
+bf659779-c4a9-4448-8f3b-5df3cff7e2a9,3,Patient 3 (Moderate),2026-11-06,Day 2,circle,9,21,42.86,False,43,23.0,8
+5fc96d1a-7499-43a1-bb1d-965019ba878a,3,Patient 3 (Moderate),2026-11-06,Day 2,circle,21,20,105.0,True,105,47.0,8
+ba2f31e2-8fe5-435a-86b4-b3b95faa3011,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+2e299fde-59d3-43a1-85ba-9c4576113e90,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+0e2c9cae-a3fb-43ee-91f5-1853e2b53b02,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+c17e8bf8-e0c7-414e-84a0-a6c4324ba330,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+4de0cb68-68f8-40ce-b06f-3132779f0cff,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+82310967-521c-4ae2-a348-1f720a6cdd77,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+a7fa65c5-39bb-4f99-8d68-06e7963e24c4,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+f10303f3-a17a-4de8-a875-77cf5b91dc5a,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+ef150093-f1df-4e6e-b3d5-6f8f6b824c7a,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+55b87d03-61bb-4be3-9dc5-398cc9d8cba5,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+077febd1-01b0-4b3e-9cc2-8ecf16909775,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+ad8dea41-abe3-409a-800c-3362f4b37587,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+87def70b-54c5-4094-bb22-872a613f0cc5,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+43a3d8bb-098d-4605-ba41-a73ccc6d65d2,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+602fb03b-f213-4efa-b4c8-2f30f2642ce2,3,Patient 3 (Moderate),2026-11-07,Day 3,circle,3,21,14.29,False,14,17.0,3
+535a5779-4fee-4efe-9cc1-05dbed4c3026,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,1
+c9635db8-5b54-40d6-893f-7b2ce144ac24,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,2
+102a7108-431d-4bbc-805e-2b8edd6b3197,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,3
+660c36da-cb95-4592-8c3c-943351749279,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,0.0,4
+8e8d39cd-9041-4a88-8299-a8689deb5e1b,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,4.0,5
+8500157c-f780-4c34-a000-bd40f8be7a82,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,2,21,9.52,False,10,0.0,7
+0a37dc3b-e105-4cfc-9d49-485d046bf382,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,1.0,8
+9b4a8da0-e8a7-45b6-939f-7702cc9837f2,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,2,21,9.52,False,10,11.0,10
+c7eef45b-012d-4cdb-a4bd-54b9573da912,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,1.0,11
+b8193cd7-4d43-4473-a587-aa41a07a8e6f,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,1.0,12
+e9e67610-ad21-4c4d-a6a0-45f9465bf627,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,1,21,4.76,False,5,3.0,13
+0ecd1d17-c40a-4300-b6f2-0639591fbaab,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,21,21,100.0,True,100,36.0,55
+f8cd56a1-0db9-4c60-8e2b-c6afbff48227,3,Patient 3 (Moderate),2026-11-09,Day 4,circle,21,21,100.0,True,100,36.0,55
+1fc53670-60b0-4de5-8e01-25b68d0fc199,3,Patient 3 (Moderate),2026-11-09,Day 4,square,21,21,100.0,True,100,15.0,92
+1ec381be-35a8-461a-a211-c5713b20222d,3,Patient 3 (Moderate),2026-11-09,Day 4,spiral,21,21,100.0,True,100,27.0,213
+a77e9c39-1dc0-4c3b-8eaa-499257c665fb,3,Patient 3 (Moderate),2026-11-09,Day 4,spiral,21,21,100.0,True,100,27.0,213
+d7389c45-5cfc-420b-9427-c4bc9f99c4b5,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,4,21,19.05,False,19,10.0,3
+cd29c9cf-e1e7-40d9-9a25-887265e0a3dc,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,3,21,14.29,False,14,8.0,6
+94225a9b-222b-4e02-abb4-83a25038e3a1,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,3,21,14.29,False,14,8.0,8
+27770806-d1f8-40a8-ac9f-98305e34c0df,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,1,21,4.76,False,5,0.0,9
+47c0e7a5-e3f0-41a8-8cfd-8614680140ad,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,1,21,4.76,False,5,2.0,10
+f20f55ce-94f3-46d7-9036-54bceea5d361,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,2,21,9.52,False,10,9.0,11
+3e218aae-8f6f-40ac-9a06-3bee1b9babfe,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,1,21,4.76,False,5,2.0,12
+d4928091-53bf-48f9-a862-bd8137c1a265,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,1,21,4.76,False,5,2.0,13
+befbb94a-4f6f-4080-885f-f1792f611899,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,2,21,9.52,False,10,4.0,15
+72e4b756-b9eb-4ad2-9e75-64a7eec3a42f,3,Patient 3 (Moderate),2026-11-10,Day 5,circle,2,21,9.52,False,10,4.0,15
+9d46915c-2642-4d82-9c24-4fb721ae5f2b,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,circle,3,21,14.29,False,14,12.0,2
+523d0ccb-43e9-4ee2-aa7d-e48e41cf5d51,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,circle,3,21,14.29,False,14,7.0,4
+b5419817-3af5-4a36-91e1-d727532dca32,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,circle,3,21,14.29,False,14,8.0,7
+cc0c5506-5662-443a-8570-efee0dc657ab,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,circle,13,21,61.9,False,62,23.0,24
+b44acc51-06f7-45c1-8a7f-c17c2d36ce5c,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,circle,13,21,61.9,False,62,23.0,24
+2d26a400-6006-4c67-a6da-46e936d04beb,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,circle,1,21,4.76,False,5,1.0,3
+3aa223ce-6969-42f8-8a9a-858677d46a9e,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,circle,1,21,4.76,False,5,1.0,1
+c048694d-a923-47e8-82f9-0d1067d739c8,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,circle,2,21,9.52,False,10,10.0,2
+dc9d0f5d-ec48-4daa-872e-442bbe1e2833,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,circle,5,21,23.81,False,24,6.0,5
+d6a15693-2988-4fb1-82b9-787f8493bcc7,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,circle,10,21,47.62,False,48,18.0,18
+8b64b166-7d4e-4728-9022-1abb2219f4a6,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,circle,10,21,47.62,False,48,18.0,18
+610d27b0-e025-40f1-86fb-34f83145e8ef,4,Patient 4 (Severe/Spastic),2026-11-07,Day 3,circle,2,21,9.52,False,10,7.0,2
+7f32e72f-33d5-4246-9ebb-cb27050c047a,4,Patient 4 (Severe/Spastic),2026-11-07,Day 3,circle,2,21,9.52,False,10,6.0,4
+3c87cf07-e3de-4cad-a213-5b3a0271bdfe,4,Patient 4 (Severe/Spastic),2026-11-07,Day 3,circle,16,21,76.19,False,76,41.0,25
+9920c661-1c48-40ec-9a55-32f3af2c6bf4,4,Patient 4 (Severe/Spastic),2026-11-07,Day 3,circle,16,21,76.19,False,76,41.0,25
+3983d781-6a13-404d-a52a-1258bed939e3,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,21,21,100.0,True,100,54.0,40
+98590439-2eee-464e-b717-0c0f222204e8,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,21,21,100.0,True,100,54.0,40
+80d0b909-9276-4c6c-a148-c20ffe446d7b,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,7,21,33.33,False,33,9.0,9
+c8773a01-d02e-41b5-8ab1-e4536b9b1e00,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,2,21,9.52,False,10,3.0,10
+c0622d3f-106a-46a6-9861-51a333df6ce7,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,2,21,9.52,False,10,7.0,11
+f79fb7a2-5ab3-4509-8a64-bf7ad9e9cde1,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,2,21,9.52,False,10,6.0,12
+08dcff70-1d07-442f-a876-855cdf1336b9,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,15,21,71.43,False,71,34.0,33
+535e4a75-78f8-45ed-9d8c-b135bbcb51c1,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,circle,15,21,71.43,False,71,34.0,33

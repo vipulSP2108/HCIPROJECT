@@ -1,0 +1,77 @@
+session_id,patient_id,patient_label,date,day,game_name,game_mode,hits,misses,total_notes,accuracy_pct,mean_reaction_time_ms,mean_reaction_time_sec,score
+6aec7e6d7deb7860035a0518,1,Patient 1 (High Responder),2026-11-05,Day 1,Piano - Wrist Movement,laptop,31,6,37,83.78,1522.6,1.523,310
+6aec84c4313f51f25a4c3ac6,1,Patient 1 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,40,4,44,90.91,1540.0,1.54,395
+6aec9daffc2577bc0ab9e136,1,Patient 1 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,13,2,15,86.67,1915.4,1.915,120
+6aec9df2fc2577bc0ab9e16f,1,Patient 1 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,19,5,24,79.17,1147.4,1.147,175
+6aec9df4fc2577bc0ab9e1a2,1,Patient 1 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,19,5,24,79.17,1147.4,1.147,175
+6aee0039daee1481321a4440,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,41,2,43,95.35,1426.8,1.427,405
+6aee0054daee1481321a44a9,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,7,0,7,100.0,1171.4,1.171,70
+6aee0056daee1481321a44bc,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,7,0,7,100.0,1171.4,1.171,70
+6aee01a2daee1481321a44df,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,78,5,83,93.98,1261.5,1.262,765
+6aee01ed90e83a0a8e940580,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,0,7,7,0.0,0.0,0.0,39
+6aee01eddaee1481321a458a,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,0,10,10,0.0,0.0,0.0,39
+6aee01ee90e83a0a8e9405c8,1,Patient 1 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,0,8,8,0.0,0.0,0.0,39
+6aef4729c21dcf50ba6d4fee,1,Patient 1 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,36,0,36,100.0,1358.3,1.358,360
+6aef478de745bd2d87275ace,1,Patient 1 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,53,0,53,100.0,1252.8,1.253,530
+6aef4790c21dcf50ba6d5044,1,Patient 1 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,53,0,53,100.0,1252.8,1.253,530
+6aef49cbc21dcf50ba6d50ec,1,Patient 1 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,156,1,157,99.36,1278.8,1.279,1555
+6aef49cec21dcf50ba6d522e,1,Patient 1 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,156,1,157,99.36,1278.8,1.279,1555
+6af1d6d59f79ef6b8f090fd6,1,Patient 1 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,10,3,13,76.92,1140.0,1.14,85
+6af1d6d59f79ef6b8f090ff1,1,Patient 1 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,10,3,13,76.92,1140.0,1.14,85
+6af1d7c6516cbc1bed770baa,1,Patient 1 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,124,2,126,98.41,1171.0,1.171,1235
+6af3577ffd4e6f631ea53390,1,Patient 1 (High Responder),2026-11-10,Day 5,Piano - Finger Dexterity,laptop,12,2,14,85.71,900.0,0.9,110
+6af35780fd4e6f631ea533b2,1,Patient 1 (High Responder),2026-11-10,Day 5,Piano - Finger Dexterity,laptop,12,2,14,85.71,900.0,0.9,110
+6af3584c6a1abda9c496055c,1,Patient 1 (High Responder),2026-11-10,Day 5,Piano - Wrist Movement,laptop,114,2,116,98.28,1226.3,1.226,1135
+6af3584d6a1abda9c49605d0,1,Patient 1 (High Responder),2026-11-10,Day 5,Piano - Wrist Movement,laptop,114,2,116,98.28,1226.3,1.226,1135
+6aec8c275aeccfd7de3baa19,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,23,3,26,88.46,1673.9,1.674,230
+6aec8ca55aeccfd7de3baa5f,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Wrist Movement,laptop,29,10,39,74.36,1672.4,1.672,275
+6aec90b0f0b228dc402eef8a,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,mobile,8,3,11,72.73,862.5,0.863,65
+6aec90d1b73d21c7d17bb7a4,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,mobile,11,5,16,68.75,690.9,0.691,85
+6aec90f2b73d21c7d17bb7c8,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,6,3,9,66.67,1066.7,1.067,45
+6aec911eb73d21c7d17bb7ef,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,15,0,15,100.0,1293.3,1.293,150
+6aec9228b73d21c7d17bb81c,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,76,1,77,98.7,1357.9,1.358,760
+6aec9c2c8dba51e9843dc6ca,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,21,0,21,100.0,1242.9,1.243,210
+6aec9c2e8dba51e9843dc6fa,2,Patient 2 (High Responder),2026-11-05,Day 1,Piano - Finger Dexterity,laptop,21,0,21,100.0,1242.9,1.243,210
+6aee056f90e83a0a8e940653,2,Patient 2 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,27,2,29,93.1,1585.2,1.585,270
+6aee0595e14f553b940039f4,2,Patient 2 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,13,2,15,86.67,1038.5,1.038,120
+6aee0597e14f553b94003a17,2,Patient 2 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,13,2,15,86.67,1038.5,1.038,120
+6aee079d90e83a0a8e9406f4,2,Patient 2 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,72,2,74,97.3,1519.4,1.519,720
+6aee079fe14f553b94003a63,2,Patient 2 (High Responder),2026-11-06,Day 2,Piano - Finger Dexterity,laptop,72,2,74,97.3,1519.4,1.519,720
+6aef4eeec21dcf50ba6d53ea,2,Patient 2 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,41,0,41,100.0,1480.5,1.48,410
+6aef4f234b5a5913aa8608aa,2,Patient 2 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,12,2,14,85.71,1616.7,1.617,115
+6aef4f25c21dcf50ba6d5442,2,Patient 2 (High Responder),2026-11-07,Day 3,Piano - Finger Dexterity,laptop,12,2,14,85.71,1616.7,1.617,115
+6aef4ff34b5a5913aa86090c,2,Patient 2 (High Responder),2026-11-07,Day 3,Piano - Wrist Movement,laptop,70,19,89,78.65,1574.3,1.574,670
+6aef4ff4c21dcf50ba6d549b,2,Patient 2 (High Responder),2026-11-07,Day 3,Piano - Wrist Movement,laptop,70,19,89,78.65,1574.3,1.574,670
+6af1dc8bf7aee48aa37130d8,2,Patient 2 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,8,1,9,88.89,1175.0,1.175,80
+6af1dcc0fc1a834e224c1840,2,Patient 2 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,12,5,17,70.59,1108.3,1.108,105
+6af1dcc3fc1a834e224c1865,2,Patient 2 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,12,5,17,70.59,1108.3,1.108,105
+6af1dd92f7aee48aa37130f9,2,Patient 2 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,100,0,100,100.0,1401.0,1.401,1000
+6af1dd982f896a6af2285e09,2,Patient 2 (High Responder),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,100,0,100,100.0,1401.0,1.401,1000
+6af35bd2028a714d7ec9a522,2,Patient 2 (High Responder),2026-11-10,Day 5,Piano - Wrist Movement,laptop,10,3,13,76.92,690.0,0.69,85
+6af35bd3028a714d7ec9a535,2,Patient 2 (High Responder),2026-11-10,Day 5,Piano - Wrist Movement,laptop,10,3,13,76.92,690.0,0.69,85
+6af35c8f028a714d7ec9a565,2,Patient 2 (High Responder),2026-11-10,Day 5,Piano - Finger Dexterity,laptop,71,2,73,97.26,1428.2,1.428,710
+6af35c91fd4e6f631ea53456,2,Patient 2 (High Responder),2026-11-10,Day 5,Piano - Finger Dexterity,laptop,71,2,73,97.26,1428.2,1.428,710
+6aecae1f1b5a1c62f0faf055,3,Patient 3 (Moderate),2026-11-05,Day 1,Piano - Finger Dexterity,mobile,57,2,59,96.61,1040.4,1.04,570
+6aecae201b5a1c62f0faf094,3,Patient 3 (Moderate),2026-11-05,Day 1,Piano - Finger Dexterity,mobile,57,2,59,96.61,1040.4,1.04,570
+6aee0e1cc9544979e0275515,3,Patient 3 (Moderate),2026-11-06,Day 2,Piano - Finger Dexterity,mobile,39,6,45,86.67,1176.9,1.177,370
+6aef4342ca6d11b297c7f1db,3,Patient 3 (Moderate),2026-11-07,Day 3,Piano - Finger Dexterity,mobile,20,13,33,60.61,1535.0,1.535,175
+6aef434ac21dcf50ba6d4f7c,3,Patient 3 (Moderate),2026-11-07,Day 3,Piano - Finger Dexterity,mobile,0,6,6,0.0,0.0,0.0,3
+6af1c840a1561aaf74ef943d,3,Patient 3 (Moderate),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,14,1,15,93.33,1064.3,1.064,140
+6af1c8719f79ef6b8f090d20,3,Patient 3 (Moderate),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,15,2,17,88.24,1080.0,1.08,140
+6af1c89ba1561aaf74ef9464,3,Patient 3 (Moderate),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,2,2,4,50.0,1900.0,1.9,10
+6af1c89ba1561aaf74ef946d,3,Patient 3 (Moderate),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,2,2,4,50.0,1900.0,1.9,10
+6af1c90f9f79ef6b8f090d85,3,Patient 3 (Moderate),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,39,8,47,82.98,1551.3,1.551,355
+6af1c9129f79ef6b8f090de8,3,Patient 3 (Moderate),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,39,8,47,82.98,1551.3,1.551,355
+6af33c9f0258de9572d76b29,3,Patient 3 (Moderate),2026-11-10,Day 5,Piano - Finger Dexterity,mobile,20,15,35,57.14,1270.0,1.27,155
+6af33f3e87008e742485de3b,3,Patient 3 (Moderate),2026-11-10,Day 5,Piano - Finger Dexterity,mobile,16,7,23,69.57,962.5,0.963,130
+6af33fc80258de9572d76cac,3,Patient 3 (Moderate),2026-11-10,Day 5,Piano - Finger Dexterity,mobile,13,0,13,100.0,1046.2,1.046,130
+6aecb4c20663470061889276,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,Piano - Finger Dexterity,mobile,30,6,36,83.33,1223.3,1.223,280
+6aecb4c2d612c8ad02e0a940,4,Patient 4 (Severe/Spastic),2026-11-05,Day 1,Piano - Finger Dexterity,mobile,30,6,36,83.33,1223.3,1.223,280
+6aee123d0b64af7beda63e58,4,Patient 4 (Severe/Spastic),2026-11-06,Day 2,Piano - Finger Dexterity,mobile,29,17,46,63.04,1113.8,1.114,255
+6aef3e2e0ffb2db4394172ce,4,Patient 4 (Severe/Spastic),2026-11-07,Day 3,Piano - Finger Dexterity,mobile,24,15,39,61.54,1258.3,1.258,195
+6af1d251730521c033424a99,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,11,1,12,91.67,1436.4,1.436,105
+6af1d2549f79ef6b8f090efd,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,11,1,12,91.67,1436.4,1.436,105
+6af1d2eb730521c033424ac3,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,39,6,45,86.67,1887.2,1.887,380
+6af1d2eb730521c033424b1a,4,Patient 4 (Severe/Spastic),2026-11-09,Day 4,Piano - Finger Dexterity,laptop,39,6,45,86.67,1887.2,1.887,380
+6af340b587008e742485de68,4,Patient 4 (Severe/Spastic),2026-11-10,Day 5,Piano - Finger Dexterity,mobile,14,9,23,60.87,1242.9,1.243,120
+6af340b787008e742485de84,4,Patient 4 (Severe/Spastic),2026-11-10,Day 5,Piano - Finger Dexterity,mobile,14,9,23,60.87,1242.9,1.243,120

@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\definecolor{codebg}{RGB}{245,245,245}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{codebg},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+\setlength{\parskip}{4pt}
+\setlist{nosep}
+
+\title{LimbPlay Main Games\\[2pt]\large Scoring Paradigm, Piano Game, and Data Format\\[2pt]\normalsize Detailed Reference}
+\author{Analytics documentation}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Overview}
+
+LimbPlay has three main games, listed on the patient dashboard. Each one saves a JSON record per session.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l l l X}
+\toprule
+Display name & Route & Source file & Clinical focus \\
+\midrule
+Piano Therapy Game & \texttt{/piano-reaction} & \texttt{PianoReactionGame.js} & Reaction time, finger dexterity, wrist movement \\
+Shape Tracer & \texttt{/board-drawing} & \texttt{BoardDrawingGame.js} & Fine motor control, tremor, continuous precision \\
+Arm Orchard & \texttt{/fruit-basket} & \texttt{FruitBasketGame.js} & Gross motor coordination, shoulder and elbow reach \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Shape Tracer is internally named ``board drawing'' and the Arm Orchard is internally named ``fruit basket''. Stored \texttt{gameType} values are \texttt{board\_drawing}, \texttt{fruit\_basket}, and \texttt{piano\_finger}, \texttt{piano\_ankle}, \texttt{piano\_wrist} (legacy \texttt{type1}).
+
+\subsection{Design principles used for the two scored games}
+
+\begin{enumerate}
+  \item \textbf{Tiers come first.} A completed or placed attempt always outranks any incomplete or unplaced one.
+  \item \textbf{Quality and speed multiply inside a tier.} Each factor has a floor, so a slow but correct result never falls below a fast failure.
+  \item \textbf{Monotone.} More accuracy or less time never lowers the score.
+  \item \textbf{Partial progress earns credit,} but always less than the lowest completed score. Doing nothing scores 0.
+  \item \textbf{Log the parts, not only the total,} so any score can be recomputed when constants change.
+\end{enumerate}
+
+Every scored trial or attempt is on a 0--100 scale. The session score is the sum of trial scores.
+
+% ---------------------------------------------------------------------------
+\section{Arm Orchard (Fruit Basket): scoring}
+
+\subsection{What is measured per trial}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Quantity & Symbol & Definition \\
+\midrule
+Placed & $\mathit{placed}$ & Hand stayed within the core radius for the 250\,ms dwell. \\
+Picked & $\mathit{picked}$ & Fruit was grasped at least once in the trial. \\
+Placement distance & $d$ & Hand-to-basket-centre distance at placement (normalized). \\
+Closest approach & $d_{\min}$ & Smallest carried-hand distance to the basket centre during the trial. \\
+Total time & $t$ & Time from first spawn to the end of the trial. Not reset on drop-misses. \\
+Budget & $B$ & Trial time budget, 10\,s. \\
+Core radius & $R$ & Placement radius, $0.06$. \\
+Buffer radius & $R_2$ & $2R = 0.12$, drawn as a dashed ring on screen. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tiers and formulas}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Tier & Condition & Points \\
+\midrule
+\texttt{placed} & Fruit placed in the core & $S = 40 + 60\,A\,T$, range 58--100 \\
+\texttt{picked\_close} & Picked, not placed, proximity $p \ge 0.5$ & $S = (10 + 20p)\,T$, range 5--30 \\
+\texttt{picked\_far} & Picked, not placed, proximity $p < 0.5$ & $S = (10 + 20p)\,T$, range 5--30 \\
+\texttt{not\_picked} & Never grasped & $S = 0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent where
+\begin{align*}
+A &= 0.6 + 0.4\,a, & a &= \mathrm{clamp}\!\left(1 - \frac{d}{R},\,0,\,1\right) \quad\text{(accuracy; floor } 0.6\text{)}\\
+p &= \mathrm{clamp}\!\left(\frac{R_2 - d_{\min}}{R_2 - R},\,0,\,1\right) \quad\text{(proximity for picked, not placed)}\\
+T &= 0.5 + 0.5\,z, & z &= \mathrm{clamp}\!\left(1 - \frac{t}{B},\,0,\,1\right) \quad\text{(time; floor } 0.5\text{)}
+\end{align*}
+
+\paragraph{Ordering guarantee.} The lowest placed score (58.0) is above the highest unplaced score (30). Among unplaced trials, close beats far, and far beats not picked (0). Speed changes the score inside a tier only.
+
+\subsection{Worked examples}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l r l}
+\toprule
+Case & Points & Tier \\
+\midrule
+Placed at the centre, 0\,s & 100.0 & placed \\
+Placed at the core edge, 9.99\,s & 58.0 & placed \\
+Picked, closest $0.9R$, timed out & 15.0 & picked\_close \\
+Picked, closest $2.5R$, timed out & 5.0 & picked\_far \\
+Never picked, timed out & 0.0 & not\_picked \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unplaced rows show $T = 0.5$ because they ran to the budget. A failed trial that ran long scores lower than one that ended early, and the tier separation still holds.
+
+\subsection{Parameters and design choices}
+
+\begin{itemize}
+  \item Constants: \texttt{PLACED\_BASE=40}, \texttt{PLACED\_RANGE=60}, \texttt{ACCURACY\_FLOOR=0.6}, \texttt{PICK\_BASE=10}, \texttt{PICK\_RANGE=20}, \texttt{BUFFER\_MULTIPLIER=2}, \texttt{TIME\_FLOOR=0.5}. The budget comes from \texttt{trialTimeoutMs}.
+  \item \textbf{Retries keep the clock running.} A drop-miss still resets the per-attempt timeout (existing behaviour, so the patient gets a fair retry). The score uses the total time since first spawn.
+  \item \textbf{Legacy ARAT field kept.} \texttt{aratScore} (3/2/1 by time to placement) is still logged, because the assessment ARAT proxy is built from it. It is not used for the new score.
+  \item \textbf{Session total} is the sum of trial scores. Compare sessions of different length by the mean trial score.
+  \item A \textbf{dashed buffer ring} at twice the core radius is drawn on the basket, so near misses are visible.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Shape Tracer (Board Drawing): scoring}
+
+\subsection{What is measured per attempt}
+
+An attempt is one shape traced from start point A around the outline to the closing point B. Zones are safe (green), warning (yellow), and danger (outside the warning radius).
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Quantity & Symbol & Definition \\
+\midrule
+Completion & $c$ & Ordered waypoints reached divided by total waypoints (the closing point counts), 0--1. \\
+Zone fractions & $f_s, f_w, f_d$ & Share of drawn points that are safe, warning, or danger. \\
+Zone quality & $Q$ & $Q = 1.0\,f_s + 0.5\,f_w + 0.1\,f_d$, 0--1. Same weights as the existing \texttt{traceQuality}. \\
+Duration & $t$ & From the first touch of A to the end of the attempt. \\
+Perimeter & $L$ & Closed-polygon length of the target shape (normalized units). \\
+Reference time & $t_{\mathrm{ref}}$ & $L / v_{\mathrm{ref}}$, with $v_{\mathrm{ref}} = 0.12$ units/s. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bands and formulas}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Band & Condition & Points \\
+\midrule
+\texttt{none} & $c = 0$ & $S = 0$ \\
+\texttt{partial} & $0 < c < 1$ & $S = 40\,c\,Q$, range 0--40. No time bonus. \\
+\texttt{complete} & $c = 1$ & $S = 40 + 60\,A\,T$, range about 48--100 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent For completed attempts:
+\begin{align*}
+A &= 0.2 + 0.8\,Q & &\text{(accuracy; floor } 0.2\text{)}\\
+T &= 0.5 + 0.5\,z, \qquad z = \mathrm{clamp}\!\left(\frac{t_{\max} - t}{t_{\max} - t_{\mathrm{ref}}},\,0,\,1\right), \quad t_{\max} = 3\,t_{\mathrm{ref}} & &\text{(time; floor } 0.5\text{)}
+\end{align*}
+
+\paragraph{Ordering guarantee.} The lowest completed score (about 48.4) is above the highest partial score (40). A half-way trace with perfect quality (20) beats nothing (0).
+
+\subsection{Reference speed}
+
+$v_{\mathrm{ref}} = 0.12$ is the median completion speed in the example cohort (\texttt{example/1/games/boarddrawingtries.json}), computed as perimeter divided by duration over completed attempts.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l r r r}
+\toprule
+Shape & Completed attempts & Median speed (units/s) & Median duration (s) \\
+\midrule
+Circle & 17 & 0.129 & 17 \\
+Star & 2 & 0.143 & 31 \\
+Square & 5 & 0.087 & 16 \\
+Spiral & 4 & 0.095 & 33 \\
+Infinity & 3 & 0.085 & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is a calibration starting point from a small, mixed cohort, not a healthy norm.
+
+\subsection{Accuracy and speed trade-off (circle, $t_{\mathrm{ref}} = 18.25$\,s)}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{X c c r}
+\toprule
+Attempt & $Q$ & Time & Points \\
+\midrule
+Entire path in green, slow & 1.00 & $1.67\,t_{\mathrm{ref}}$ & 90.0 \\
+Fast, half the path yellow & 0.50 & $1.00\,t_{\mathrm{ref}}$ & 76.0 \\
+Fast, mostly outside & 0.20 & $1.00\,t_{\mathrm{ref}}$ & 61.6 \\
+Entire path in green, very fast & 1.00 & $0.50\,t_{\mathrm{ref}}$ & 100.0 \\
+Entire path in green, at the 3$\times$ cap & 1.00 & $3.00\,t_{\mathrm{ref}}$ & 70.0 \\
+Half-way, perfect quality (partial) & 1.00 & -- & 20.0 \\
+Nothing & -- & -- & 0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Accuracy can cost up to about 43 points, and time can cost at most 30. Accuracy therefore carries more weight, which suits a precision task. The most arguable case is a slow completed trace near the cap (70) against a fast half-yellow trace (76). Raising \texttt{TIME\_FLOOR} or lowering \texttt{ACCURACY\_FLOOR} changes this balance.
+
+\subsection{Interrupted attempts and complexity}
+
+\begin{itemize}
+  \item Attempts ended by the shape timer or by leaving early use the partial band. Earlier code gave them 0 points.
+  \item The old complexity multiplier (circle 1.0 up to spiral 3.0) is \textbf{no longer applied} to points. A multiplier above 1 would let an incomplete star outscore a completed circle. Complexity is handled by the reference time. The factor is still logged.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Piano Therapy Game}
+
+\subsection{How it plays}
+
+A row of piano keys is shown. One key is the target (a \emph{section}). The patient presses it before the level timeout (the \texttt{levelspan}, shown as ``Respond within N seconds''). Each press gives feedback and the next section starts. Laptop and mobile play are supported.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\texttt{exerciseType} & Input & Trains \\
+\midrule
+\texttt{piano\_finger} & Keyboard keys, one per finger (thumb to pinky, both hands); also mobile & Finger isolation and dexterity \\
+\texttt{piano\_ankle} & Pointer (cursor) moved over the keys; coordinates logged & Cursor-based movement (ankle exercise) \\
+\texttt{piano\_wrist} & Pointer or cursor only, keyboard disabled & Wrist movement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Timing}
+
+\begin{itemize}
+  \item Finger mode uses a per-finger timeout (\texttt{fingerTimeouts}, default 5\,s). A disabled key is saved with timeout 0.
+  \item Wrist mode can use the doctor's \texttt{wristKeyTimer} from the patient config.
+  \item A timeout records a ``not done'' response.
+\end{itemize}
+
+\subsection{Scoring (not changed in this iteration)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l r}
+\toprule
+Result & Points \\
+\midrule
+Correct press & $+10$ \\
+Wrong key & $-5$ \\
+Not done (timeout) & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The session score is the sum, floored at 0. The same rule is applied in \texttt{endGame()} and \texttt{handleBeforeSave()} on the client, and again on the backend if the client sends no score.
+
+\subsection{What is measured}
+
+Reaction time per section (\texttt{responsetime}, rounded to 0.1\,s), result (correct, wrong, not done), finger movements (\texttt{mobileMovements}), key-to-key distance (\texttt{laptopMovements}), and pointer path (\texttt{coordinates}, for \texttt{piano\_ankle}).
+
+\subsection{Known gaps in the current piano logging}
+
+\begin{enumerate}
+  \item Each \texttt{play} entry stores only \texttt{responsetime} and \texttt{correct}. The expected (target) key is passed to the logger but not saved, and there is no timestamp per entry. Without the expected key, ``pressed X when Y was asked'' cannot be rebuilt from the saved \texttt{play} array.
+  \item The +10/$-$5 rule is not in the saved JSON, so the score cannot be checked from the data alone.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Data format}
+
+\subsection{Save path}
+
+Game state is buffered in \texttt{localStorage} (\texttt{gameSessionBuffer}). On Save \& Exit, the payload goes to the backend:
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l l l}
+\toprule
+Game & Endpoint & Mongo model (collection) \\
+\midrule
+Piano Therapy & \texttt{saveGameSession} (type \texttt{type1} or \texttt{piano\_*}) & \texttt{PianoSession} (\texttt{pianosessions}) \\
+Shape Tracer & \texttt{saveBoardDrawingSession} & \texttt{BoardDrawingSession} (\texttt{boarddrawingsessions}) \\
+Arm Orchard & \texttt{saveGameSession} (type \texttt{fruit\_basket}) & \texttt{FruitBasketSession} (\texttt{fruitbasketsessions}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every record also has \texttt{\_id}, \texttt{user}, \texttt{gameType}, \texttt{gameName}, \texttt{time}, \texttt{sessionScore}, \texttt{systemMetrics}, \texttt{createdAt}, \texttt{updatedAt}, and \texttt{\_\_v}.
+
+\subsection{Piano record (\texttt{PianoSession})}
+
+\begin{lstlisting}
+{
+  "gameType": "piano_ankle",
+  "gameName": "Piano - Wrist Movement",
+  "levelspan": 6,
+  "sessionScore": 310,
+  "mode": "laptop",
+  "fingerTimeouts": { "thumb": 5, "index": 5, "...": 5 },
+  "play": [ { "responsetime": 2.4, "correct": 1 } ],
+  "coordinates": [ { "x": 0.497, "y": 0.441, "timestamp": 1793883683949 } ],
+  "laptopMovements": [ { "fromKey": "S", "toKey": "G", "dx": 553.11,
+                         "dy": 0, "distance": 553.11 } ],
+  "mobileMovements": []
+}
+\end{lstlisting}
+
+\begin{itemize}
+  \item \texttt{play} entry: \texttt{responsetime} (seconds, $-1$ if not done) and \texttt{correct} ($1$ correct, $-1$ wrong, $0$ not done).
+  \item \texttt{fingerTimeouts}: $-1$ means the finger is not used in this exercise, $0$ means a disabled key.
+  \item \texttt{mobileMovements} entry: \texttt{key}, \texttt{finger}, \texttt{expectedFinger}, \texttt{responsetime}, \texttt{correct}.
+  \item \texttt{coordinates} (\texttt{piano\_ankle} only): normalized \texttt{x}, \texttt{y} in $[0,1]$ and \texttt{timestamp} in epoch milliseconds.
+\end{itemize}
+
+The real example's \texttt{sessionScore} of 310 equals 10 times the 31 correct presses, with no wrong presses.
+
+\subsection{Shape Tracer attempt (\texttt{BoardDrawingSession})}
+
+Each shape attempt is one object in \texttt{boardDrawingAttempts}. The fields marked NEW were added with the scoring change.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+Field & Meaning \\
+\midrule
+\texttt{attemptNumber}, \texttt{requestedShape}, \texttt{shapeType} & Attempt index and shape type \\
+\texttt{hand} & \texttt{Left} or \texttt{Right} \\
+\texttt{startedAt}, \texttt{endedAt} & Session seconds; start is the first touch of A \\
+\texttt{canvasWidth}, \texttt{canvasHeight} & Canvas size in pixels \\
+\texttt{targetPath} & Target waypoints; the first point is repeated at the end \\
+\texttt{drawnPath} & Traced points with \texttt{x}, \texttt{y}, \texttt{screenX}, \texttt{screenY}, \texttt{timestamp}, \texttt{zone} (\texttt{safe}, \texttt{warning}, \texttt{danger}), \texttt{color}, and joints \\
+\texttt{pathMatrix} & Compact path, rows of \texttt{[screenX, screenY, timestamp]} \\
+\texttt{hits}, \texttt{total}, \texttt{completion}, \texttt{success} & Ordered waypoints reached, total, fraction, and success flag \\
+\texttt{traceQuality} & Zone quality in percent \\
+\texttt{pointsEarned}, \texttt{scoreAfter} & Attempt points (0--100) and session score after the attempt \\
+\texttt{safeZoneRadius}, \texttt{warningZoneRadius} & Zone radii used \\
+\texttt{scoreBand} (NEW) & \texttt{complete}, \texttt{partial}, or \texttt{none} \\
+\texttt{accuracyFactor} (NEW) & $A$ for complete, $Q$ for partial \\
+\texttt{timeFactor} (NEW) & $T$ for complete attempts \\
+\texttt{refDurationSec} (NEW) & $t_{\mathrm{ref}}$ for this shape \\
+\texttt{durationSec} (NEW) & Actual duration \\
+\texttt{complexityMultiplier} (NEW) & Logged only, not applied \\
+\texttt{zoneFractions} (NEW) & \texttt{\{safe, warning, danger\}} shares \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}
+{
+  "attemptNumber": 4, "requestedShape": "circle", "shapeType": "circle", "hand": "Right",
+  "startedAt": 41.2, "endedAt": 56.4, "hits": 21, "total": 21, "completion": 1,
+  "success": true, "traceQuality": 84, "pointsEarned": 92, "scoreAfter": 240,
+  "scoreBand": "complete", "accuracyFactor": 0.872, "timeFactor": 1,
+  "refDurationSec": 18.25, "durationSec": 15.2, "complexityMultiplier": 1,
+  "zoneFractions": { "safe": 0.7, "warning": 0.2, "danger": 0.1 }
+}
+\end{lstlisting}
+
+\noindent This example is illustrative. Check: $A = 0.2 + 0.8 \times 0.84 = 0.872$; $t = 15.2 \le t_{\mathrm{ref}}$ so $T = 1$; $S = 40 + 60 \times 0.872 = 92.3$.
+
+The \texttt{play} array holds events: \texttt{session\_start}, \texttt{calibration\_complete}, \texttt{spawn\_shape}, \texttt{start\_drawing}, \texttt{end\_drawing}, \texttt{drawing\_success}, \texttt{drawing\_fail}, \texttt{drawing\_interrupted}, \texttt{shape\_timeout}, and \texttt{session\_end}. Each has \texttt{responsetime} (session seconds), optional \texttt{score}, \texttt{shapeType}, and \texttt{hand}. Other log fields go in \texttt{meta} (for example \texttt{hits}, \texttt{total}, \texttt{completion}).
+
+\subsection{Arm Orchard session (\texttt{FruitBasketSession})}
+
+\begin{itemize}
+  \item \texttt{sessionMeta}: \texttt{mode} (\texttt{ASSISTIVE} or \texttt{NORMAL}), \texttt{handFunctionLeft}, \texttt{handFunctionRight} (\texttt{full} or \texttt{limited}).
+  \item \texttt{coordinates}: about every 150\,ms, with \texttt{x}, \texttt{y}, \texttt{timestamp} (session seconds), \texttt{hand}, \texttt{shoulder}, \texttt{elbow}, and \texttt{elbowAngle}, \texttt{shoulderAngle}, \texttt{verticalAngle} (degrees, $-1$ if not visible).
+  \item \texttt{trials}: one per fruit, with \texttt{trialId}, \texttt{fruitId}, \texttt{sourceIdx}, \texttt{basketIdx} (grid 0--8), \texttt{hand}, \texttt{startTimestamp}, \texttt{endTimestamp}, \texttt{outcome} (\texttt{success}, \texttt{miss}, \texttt{timeout}), and \texttt{trajectory}.
+  \item \texttt{play} events: \texttt{spawn}, \texttt{pick}, \texttt{drop\_success}, \texttt{drop\_miss}, \texttt{timeout}, \texttt{trial\_end}, and session control events.
+\end{itemize}
+
+\begin{lstlisting}
+{
+  "eventName": "drop_success", "trialId": 5, "hand": "Right", "responsetime": 3.42,
+  "correct": 1, "success": true, "trialDurationSec": 3.42, "aratScore": 3,
+  "trialScore": 83.1, "placementTier": "placed", "accuracyFactor": 0.867,
+  "timeFactor": 0.829, "closestApproach": 0.02, "trialTotalSec": 3.42
+}
+\end{lstlisting}
+
+\noindent This example is illustrative. Check: $A = 0.6 + 0.4(1 - 0.02/0.06) = 0.867$; $T = 0.5 + 0.5(1 - 3.42/10) = 0.829$; $S = 40 + 60 \times 0.867 \times 0.829 = 83.1$.
+
+\subsection{Common conventions}
+
+\begin{itemize}
+  \item Times are session seconds in Shape Tracer and Arm Orchard, and epoch milliseconds in Piano \texttt{coordinates}.
+  \item Coordinates are normalized to $[0,1]$. Pixel values appear only where the name says so.
+  \item $-1$ means ``not visible'', ``not done'', or ``not applicable'', depending on the field.
+  \item In Arm Orchard \texttt{play} entries, fields with no value are removed, so a missing key means ``not logged for this event''.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Known gaps and quirks}
+
+\begin{enumerate}
+  \item \textbf{Piano \texttt{play} has no expected key and no timestamp.} Storing both per press is the top fix for the piano data.
+  \item \textbf{Piano \texttt{sessionScore} is not reproducible} from the stored data, because the +10/$-$5 rule is not saved.
+  \item \textbf{Arm \texttt{trial\_end} has the wrong \texttt{responsetime}.} It falls back to the event timestamp, not a duration. Use \texttt{trialTotalSec}.
+  \item \textbf{Arm \texttt{drop\_success.responsetime}} is the duration since the last retry, not since spawn. Use \texttt{trialTotalSec} for total time.
+  \item \textbf{Timestamp units differ.} Piano \texttt{coordinates} use epoch milliseconds, while Arm and Shape use session seconds. Convert before joining games on time.
+  \item \textbf{Old records lack the NEW fields.} Records saved before the scoring change have \texttt{pointsEarned} and \texttt{aratScore} only, under the old formulas. Compare old and new sessions on \texttt{traceQuality}, \texttt{completion}, and \texttt{aratScore}, not on total score.
+  \item \textbf{\texttt{laptopMovements} exist only in laptop mode,} and \texttt{mobileMovements} only in finger mode or on mobile. Check \texttt{mode} first.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Limitations and next steps}
+
+\begin{enumerate}
+  \item Calibrate $v_{\mathrm{ref}}$ and the time budgets on real patients. Consider a per-patient baseline from early sessions.
+  \item The arm buffer multiplier (2) is a first value. Check it against the spread of \texttt{closestApproach} in real sessions.
+  \item Zone weights $1 / 0.5 / 0.1$ are the existing values. They are not clinically validated.
+  \item Corner slowing (two-thirds power law) is not penalised separately. This would need the velocity profile from \texttt{drawnPath}.
+  \item The live camera flow has not been played end to end. The scoring functions are tested directly, and the React wiring passed a syntax parse and an undefined-identifier lint.
+  \item Parameters are constants in \texttt{frontend/src/utils/gameScoring.js}. Exposing them in the patient configuration is a natural next step.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{References}
+
+\begin{enumerate}
+  \item Lyle (1981), original development of the Action Research Arm Test. Overview of the four-level item scoring: \url{https://strokengine.ca/en/assessments/action-research-arm-test-arat/}. The overview does not confirm the 5\,s or 10\,s time cut-offs. The 10\,s budget here is a project choice, not an ARAT rule.
+  \item Yozbatiran, Der-Yeghiaian \& Cramer (2008), proposed standardized ARAT scoring. Named in a secondary source; the original paper was not checked directly.
+  \item Plamondon, R., \& Alimi, A. M. (1997). Speed/accuracy trade-offs in target-directed movements. \emph{Behavioral and Brain Sciences}, 20(2), 279--349. Listing: \url{https://publications.polymtl.ca/30145/}. Abstract read; full text not read.
+  \item Lacquaniti, F., Terzuolo, C., \& Viviani, P. (1983). The law relating the kinematic and figural aspects of drawing movements. \emph{Acta Psychologica}, 54, 115--130. PDF: \url{https://www.ece.uvic.ca/~bctill/papers/mocap/Lacquaniti_etal_1983.pdf}.
+\end{enumerate}
+
+\end{document}

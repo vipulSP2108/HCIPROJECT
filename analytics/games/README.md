@@ -1,5 +1,10 @@
 # Track A Interactive Therapy Games — Analytics Overview
 
+> **Start here:** the three main games on the dashboard are listed in [MAIN_GAMES.md](MAIN_GAMES.md).
+> The scoring rules for Arm Orchard (Fruit Basket) and Shape Tracer (Board Drawing), with the
+> data collected for each trial, are in [SCORING_PARADIGM.md](SCORING_PARADIGM.md).
+> The JSON format each game saves, with examples and known gaps, is in [DATA_FORMAT.md](DATA_FORMAT.md).
+
 ## 1. Gamified Neurorehabilitation Framework
 
 Track A transforms repetitive motor rehabilitation into interactive, biofeedback-driven "serious games." While the clinical battery (Track B) establishes formal standardized baseline capacities, the gaming suite (Track A) measures **dynamic motor learning, adaptation rates, visual-motor coupling, and fine distal motor coordination**.

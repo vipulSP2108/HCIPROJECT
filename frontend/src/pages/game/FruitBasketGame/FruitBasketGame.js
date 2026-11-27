@@ -7,6 +7,7 @@ import { linkGameSession } from "../../../services/assessmentService";
 import { useAuth } from "../../../context/AuthContext";
 import gameSessionBuffer from "../../../services/gameSessionBuffer";
 import offlineBuffer from "../../../services/offlineBuffer";
+import { scoreArmOrchardTrial, ARM_ORCHARD_SCORING } from "../../../utils/gameScoring";
 import SaveExitButton from "../SaveExitButton";
 import ExitConfirmModal from "../ExitConfirmModal";
 import FullScreenLoader from "../../../components/common/FullScreenLoader";
@@ -187,6 +188,10 @@ const FruitBasketGame = () => {
   const isCooldownRef = useRef(false);
   const dropMissCountRef = useRef(0);         // how many times fruit was dropped in current trial
   const dropMissCooldownRef = useRef(false);  // short cooldown after a drop so open-hand doesn't re-trigger instantly
+  // Trial scoring state (see analytics/games/SCORING_PARADIGM.md). Reset per NEW trial (spawnFruit else-branch).
+  const trialSpawnTimeRef = useRef(null);     // first spawn of this trial; total time is measured from here (not reset on drop-miss)
+  const trialPickedRef = useRef(false);       // fruit was grasped at least once in this trial
+  const trialClosestRef = useRef(Infinity);   // closest carried-hand distance to basket centre during this trial (normalized)
   const mainLoopRef = useRef(null);
   const isProcessingRef = useRef(false);
   const isPausedRef = useRef(false);
@@ -442,6 +447,10 @@ const FruitBasketGame = () => {
       };
       // Reset drop-miss count only for a brand new trial
       dropMissCountRef.current = 0;
+      // Reset trial scoring state only for a brand new trial
+      trialSpawnTimeRef.current = Date.now();
+      trialPickedRef.current = false;
+      trialClosestRef.current = Infinity;
     }
 
     setIsCooldown(false);
@@ -476,6 +485,22 @@ const FruitBasketGame = () => {
 
   // Keep ref in sync so cooldown effect always has the latest function
   useEffect(() => { spawnFruitRef.current = spawnFruit; }, [spawnFruit]);
+
+  // ==================== TRIAL SCORING (Arm Orchard) ====================
+  // Scores the current trial on 0-100 (analytics/games/SCORING_PARADIGM.md).
+  // placed: fruit dwelled in the basket core. dropDist: hand-to-basket distance at placement.
+  const computeArmTrialResult = (placed, dropDist = 0) => {
+    const spawnMs = trialSpawnTimeRef.current ?? trialStartTimeRef.current ?? Date.now();
+    return scoreArmOrchardTrial({
+      placed,
+      picked: trialPickedRef.current,
+      dropDist,
+      closestDist: trialClosestRef.current,
+      elapsedSec: (Date.now() - spawnMs) / 1000,
+      budgetSec: gameConfigRef.current.trialTimeoutMs / 1000,
+      coreRadius: CONFIG.DROP_DISTANCE,
+    });
+  };
 
   // ==================== TRIAL TIMEOUT HANDLER ====================
   const handleTrialTimeout = useCallback(() => {
@@ -514,7 +539,27 @@ const FruitBasketGame = () => {
     const reachedMax = dropMissCountRef.current >= gameConfigRef.current.maxAttempts;
 
     if (reachedMax) {
-      // The trial fails completely
+      // The trial fails completely. Score it: picked-but-not-placed gets partial credit, not-picked gets 0.
+      const trialResult = computeArmTrialResult(false);
+      const newScore = scoreRef.current + trialResult.points;
+      setScore(newScore);
+      scoreRef.current = newScore;
+      logsRef.current.push({
+        timestamp: nowSec(),
+        event: "trial_end",
+        trial_id: trialIdRef.current,
+        hand: handLabel || "",
+        fruit_id: fruitRef.current ? fruitRef.current.id : "",
+        basket_idx: basketIdxRef.current,
+        success: false,
+        arat_score: 0,
+        trial_score: trialResult.points,
+        placement_tier: trialResult.tier,
+        accuracy_factor: trialResult.accuracyFactor,
+        time_factor: trialResult.timeFactor,
+        closest_approach: Number.isFinite(trialClosestRef.current) ? Number(trialClosestRef.current.toFixed(4)) : null,
+        trial_total_sec: ((Date.now() - (trialSpawnTimeRef.current ?? Date.now())) / 1000).toFixed(2),
+      });
       attemptsRef.current++;
       fruitRef.current = null; // Clear the fruit so the next spawnFruit will create a new one
       showStatus(`❌ Trial failed! Max attempts reached.`, 1500);
@@ -994,6 +1039,12 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
         }
       }
 
+      // Trial scoring: track that the fruit was carried, and the closest approach to the basket
+      if (fruitRef.current.attachedTo === label) {
+        trialPickedRef.current = true;
+        trialClosestRef.current = Math.min(trialClosestRef.current, handDistToBasket);
+      }
+
       // DROP logic
       if (fruitRef.current.attachedTo === label) {
         if (isAssistive) {
@@ -1007,7 +1058,8 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
               setAratTotalScore(newAratTotal);
               aratTotalScoreRef.current = newAratTotal;
 
-              const newScore = scoreRef.current + CONFIG.SCORE_PER_DROP;
+              const trialResult = computeArmTrialResult(true, handDistToBasket);
+              const newScore = scoreRef.current + trialResult.points;
               setScore(newScore);
               scoreRef.current = newScore;
 
@@ -1034,6 +1086,12 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
                 trial_duration_sec: (trialDuration / 1000).toFixed(2),
                 success: true,
                 arat_score: aratScore,
+                trial_score: trialResult.points,
+                placement_tier: trialResult.tier,
+                accuracy_factor: trialResult.accuracyFactor,
+                time_factor: trialResult.timeFactor,
+                closest_approach: Number.isFinite(trialClosestRef.current) ? Number(trialClosestRef.current.toFixed(4)) : null,
+                trial_total_sec: ((Date.now() - (trialSpawnTimeRef.current ?? Date.now())) / 1000).toFixed(2),
               });
 
               hand.assistiveDropTimer = 0;
@@ -1116,7 +1174,8 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
               setAratTotalScore(newAratTotal);
               aratTotalScoreRef.current = newAratTotal;
 
-              const newScore = scoreRef.current + CONFIG.SCORE_PER_DROP;
+              const trialResult = computeArmTrialResult(true, handDistToBasket);
+              const newScore = scoreRef.current + trialResult.points;
               setScore(newScore);
               scoreRef.current = newScore;
 
@@ -1143,6 +1202,12 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
                 trial_duration_sec: (trialDuration / 1000).toFixed(2),
                 success: true,
                 arat_score: aratScore,
+                trial_score: trialResult.points,
+                placement_tier: trialResult.tier,
+                accuracy_factor: trialResult.accuracyFactor,
+                time_factor: trialResult.timeFactor,
+                closest_approach: Number.isFinite(trialClosestRef.current) ? Number(trialClosestRef.current.toFixed(4)) : null,
+                trial_total_sec: ((Date.now() - (trialSpawnTimeRef.current ?? Date.now())) / 1000).toFixed(2),
               });
 
               const rate = ((successesRef.current / attemptsRef.current) * 100).toFixed(0);
@@ -1343,6 +1408,16 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
       ctx.strokeStyle = isBasket ? "#2f7a2f" : "#999";
       ctx.lineWidth = isBasket ? 4 * scale : 3 * scale;
       ctx.stroke();
+      if (isBasket) {
+        // Buffer ring: a hand that gets inside this ring (but not the core) still earns partial credit
+        ctx.beginPath();
+        ctx.setLineDash([6 * scale, 6 * scale]);
+        ctx.strokeStyle = "rgba(47, 122, 47, 0.55)";
+        ctx.lineWidth = 2 * scale;
+        ctx.arc(px, py, CONFIG.DROP_DISTANCE * ARM_ORCHARD_SCORING.BUFFER_MULTIPLIER * Math.min(w, h), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
       ctx.fillStyle = "#000";
       ctx.font = isBasket ? `${36 * scale}px Arial` : `${13 * scale}px Arial`;
       ctx.textAlign = "center";
@@ -2471,6 +2546,12 @@ State: ${isClosed ? "🔴 CLOSED" : "🟢 OPEN"}`);
                 trialDurationSec: log.trial_duration_sec ? parseFloat(log.trial_duration_sec) : undefined,
                 success: log.success !== undefined ? log.success : undefined,
                 aratScore: log.arat_score !== undefined ? log.arat_score : undefined,
+                trialScore: log.trial_score !== undefined ? log.trial_score : undefined,
+                placementTier: log.placement_tier !== undefined ? log.placement_tier : undefined,
+                accuracyFactor: log.accuracy_factor !== undefined ? log.accuracy_factor : undefined,
+                timeFactor: log.time_factor !== undefined ? log.time_factor : undefined,
+                closestApproach: log.closest_approach !== undefined ? log.closest_approach : undefined,
+                trialTotalSec: log.trial_total_sec !== undefined ? parseFloat(log.trial_total_sec) : undefined,
               };
               Object.keys(entry).forEach(k => entry[k] === undefined && delete entry[k]);
               return entry;
