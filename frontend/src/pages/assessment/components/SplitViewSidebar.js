@@ -7,7 +7,6 @@ export default function SplitViewSidebar({
   activeArm = "Left",
   t1ZoneIdx = 0,
   t3PoseIdx = 0,
-  t5Phase = "straight",
   telemetry = { shoulder: 0, elbow: 0, lean: 0, fps: 30, comp: false },
   timeLeft = 30,
   isLowTime = false,
@@ -82,12 +81,7 @@ export default function SplitViewSidebar({
             <>
               <Zap size={14} className="text-purple-400" />
               <span>
-                {(t5Phase === "straight" || t5Phase === "cw_straight") && "Trajectory 1/6: CW ↻ Full Reach"}
-                {t5Phase === "cw_slight_bend" && "Trajectory 2/6: CW ↻ Slight Bend"}
-                {t5Phase === "cw_folded" && "Trajectory 3/6: CW ↻ Folded Elbow"}
-                {t5Phase === "ccw_straight" && "Trajectory 4/6: CCW ↺ Full Reach"}
-                {t5Phase === "ccw_slight_bend" && "Trajectory 5/6: CCW ↺ Slight Bend"}
-                {t5Phase === "ccw_folded" && "Trajectory 6/6: CCW ↺ Folded Elbow"}
+                Sweep the arm in one large circle (overhead, side, back down)
               </span>
             </>
           )}

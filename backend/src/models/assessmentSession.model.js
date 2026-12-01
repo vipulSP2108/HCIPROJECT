@@ -126,6 +126,12 @@ const clinicalMetricsSchema = new mongoose.Schema({
   rom_lapsCompleted:          { type: Number },
   rom_pathSimilarityPct:      { type: Number },
   rom_avgAngularSpeed:        { type: Number },
+  rom_sectorCoveragePct:      { type: Number },  // % of 36 directions covered around the real shoulder
+  rom_maxReachRatio:          { type: Number },  // max wrist distance / arm length
+  rom_validFrameFraction:     { type: Number },  // share of frames with usable tracking, 0–1
+  rom_lowQuality:             { type: Number },  // 1 = tracking too poor to trust the ROM values
+  rom_peakAngularSpeed:       { type: Number },
+  rom_speedDips:              { type: Number },
 
   // Data coverage (added Track B cleanup)
   clinical_testsCompleted:    { type: Number },  // 0–5 tests with measured data

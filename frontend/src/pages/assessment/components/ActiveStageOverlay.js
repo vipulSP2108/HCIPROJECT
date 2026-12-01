@@ -40,7 +40,6 @@ export default function ActiveStageOverlay({
   t2Misses = 0,
   t4LiveStats = { trialIdx: 0, lastRT: null, hits: 0, lastScore: null },
   t3PoseIdx = 0,
-  t5Phase = "straight",
   isDrawerOpen = false,
   setIsDrawerOpen,
   onFinalize,
@@ -534,12 +533,7 @@ export default function ActiveStageOverlay({
         >
           <Zap size={16} style={{ color: test.color }} />
           <span>
-            {(t5Phase === "straight" || t5Phase === "cw_straight") && "Trajectory 1/6: Clockwise ↻ · Full Reach (Wide Coronal Sweep)"}
-            {t5Phase === "cw_slight_bend" && "Trajectory 2/6: Clockwise ↻ · Slight Elbow Bend (Mid ~120° Sweep)"}
-            {t5Phase === "cw_folded" && "Trajectory 3/6: Clockwise ↻ · Folded Elbow (Compact ~65° Circle)"}
-            {t5Phase === "ccw_straight" && "Trajectory 4/6: Anti-Clockwise ↺ · Full Reach (Wide Coronal Sweep)"}
-            {t5Phase === "ccw_slight_bend" && "Trajectory 5/6: Anti-Clockwise ↺ · Slight Elbow Bend (Mid ~120° Sweep)"}
-            {t5Phase === "ccw_folded" && "Trajectory 6/6: Anti-Clockwise ↺ · Folded Elbow (Compact ~65° Circle)"}
+            Sweep the arm in one large circle: overhead, out to the side, and back
           </span>
         </div>
       )}

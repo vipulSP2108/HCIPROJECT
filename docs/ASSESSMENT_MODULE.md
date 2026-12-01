@@ -300,6 +300,11 @@ MediaPipe Pose: wrist landmarks (15/16). Per-frame trajectory recorded during ea
 
 ### Test 5: ROM Sweep
 
+
+> **Superseded (Revision 2, see section 10.2):** the Test 5 description below (corridors, 6 trajectories,
+> arc/path scores, radius bands) is no longer used. Test 5 is now one continuous sweep, measured from the
+> live shoulder.
+
 #### What is it?
 Patient performs a **continuous, slow arm sweep** from resting position to maximum reach — upward, then to the side. The system tracks the full trajectory and measures the maximum angular ROM achieved.
 
@@ -478,4 +483,55 @@ Backend unit tests for the Track B metrics:
 ```bash
 cd backend && node --test tests/
 ```
+
+### 10.2 Revision 2: Test 5 (ROM) rebuilt, reaction scored per trial
+
+**Why the ROM test was rebuilt.** The earlier version had these faults (all found in code, not theory):
+- **Forced pivot.** Calibration fixed the sweep centre's x to the screen centre (`w × 0.5`) instead of the
+  user's shoulder, and then clamped it to a band. Everything was drawn around a point the user had not chosen. This is the constant shift.
+- **Mirror and crop mismatch.** The video is mirrored with CSS and cropped (`object-fit: cover`); the overlay
+  was drawn in raw landmark pixels. The dot could land on the opposite side of the arm, offset by the crop.
+- **Wrong shoulder angle.** "Shoulder angle" was the angle to the across-body shoulder line. That peaks at
+  horizontal abduction and falls for an overhead arm.
+- **Defaults and synthetic values.** With no pose, angles defaulted to 60/100/45 and peaks recorded them. The
+  mouse fallback computed angles from a made-up formula. These could be saved as clinical values.
+- **Coverage reset every phase.** Direction coverage was cleared on each of six timed phases, so it reported only the last phase.
+- **Arbitrary radii.** "Accuracy" and "path similarity" came from guessed radii (1/3, 2/3 and full reach), not the user's arm.
+- **Nonsense total.** The score's parts summed to 11 but were capped at 9.
+- **Fabricated fallbacks.** Speed 45, peak 65, jerk 0.14, path similarity 85/60 when no samples existed.
+
+**What it does now** (`tests/test5RomSweep.js`, `utils/displayMapping.js`):
+- **Pivot is the real shoulder**, every frame, in the displayed (mirrored, cropped) frame.
+- **Arm lock.** The selected arm uses its own anatomical landmarks (MediaPipe 11/13/15 left, 12/14/16 right).
+  Nothing swaps by screen position. A wrist that jumps more than 35% of the arm length in one frame is rejected.
+- **Angles, from the landmarks:**
+  - abduction = upper arm vs trunk-down (0 hanging, 90 horizontal, 180 overhead);
+  - elevation = upper arm vs image vertical;
+  - elbow = interior angle (180 straight).
+- **Direction coverage**: 36 sectors of 10° around the real shoulder, counted over the whole test. Counted only while the arm reaches at least 60% of its length.
+- **Measured values only.** Anything not measured is `null`. Low tracking (under 50% of frames) is flagged `lowQuality`.
+- **Score**: the three ARAT/Fugl-Meyer-style bands on the measured maxima (0–9), computed on the server.
+  A partial sweep (one maximum missing) is reported and not scored.
+- **Protocol**: pre-check (both shoulders visible, centred, arm in frame, steady for 1 s) then one continuous
+  sweep for 90 s. The start button stays locked until the pre-check passes.
+
+**Angles now shared by all tests.** The runner computes shoulder angle as abduction and uses display-space
+landmarks, so Transfer and Reaction also get the corrected definition. Their stored angles from before this revision are a different quantity and should not be compared.
+
+**Reaction is scored per trial, with the same paradigm as the games.** A miss scores 0. A hit scores 10 × time factor,
+where the time factor is 1 at or below 200 ms and falls linearly to a floor of 0.5 at 1200 ms. The test score is the
+mean over recorded trials (0–10). The client-side score is ignored; the server computes it from the trials.
+**Decision to confirm:** the 50% floor is the clinical choice here. Under the old formula, reaction averaged 1.3 on the
+example records. Under this one it averages 5.8, which lifts the composite from 74.7 to 83.1 on average.
+
+**Why only reaction follows the game paradigm.** Test 1 (gross reach) and Test 3 (pinch) are ARAT-style ordinal scores, and Test 2 is a Box-and-Block count. Changing those to continuous scores would break comparison with the ARAT and BBT literature. Test 5 is a set of continuous angles, not tiers, so it uses coverage and bands instead.
+
+**Module-wide bug fixed.** `safeNum(null)` returned 0 (`Number(null) === 0`), so any null stored for a measurement became a real zero in the composite and sub-scores. Fixed for every metric.
+
+**Still open:**
+- The arm-swap and overlay issues apply to the other tests as well. Test 5 is fixed, but Tests 1–4 still use the old dynamic arm selection and raw-pixel overlay. I recommend moving them onto `displayMapping` and the anatomical arm lock.
+- The 2D pose cannot measure true 3D abduction or elevation; these values are projections.
+- The camera was not available in this session. The mapping and arm lock follow the CSS transforms and MediaPipe's anatomical labels as read in the code, and they need a live check.
+
+**Tests.** Backend: `cd backend && node --test tests/` (13 pass). Frontend ROM: `cd frontend && CI=true npx react-scripts test --watchAll=false --testPathPattern=src/pages/assessment/tests` (17 pass).
 

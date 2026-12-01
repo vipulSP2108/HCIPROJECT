@@ -1,10 +1,9 @@
 // Toggle this to false when pushing to production/Vercel
-export const IS_LOCAL = false;
+export const IS_LOCAL = true;
 
 // ─── Sidebar Navigation Configuration ─────────────────────────────────────────
 // Toggle to show/hide Assessment button in the frontend sidebar by default
 export const DEFAULT_SHOW_ASSESSMENT_SIDEBAR = true;
-
 // ─── Lighting Detection Configuration ────────────────────────────────────────
 // Toggle poor lighting detection on/off globally
 export const ENABLE_LIGHTING_DETECTION = true;
@@ -173,60 +172,60 @@ export const ASSESSMENT_PHASES = ['pre', 'ongoing', 'post'];
 // Track A (game-session metrics) was retired from assessments. Only the clinical battery is used.
 
 // Track B — Test 1 (Gross Arm Reach) thresholds
-export const CLINICAL_REACH_TARGET_RADIUS   = 0.065; // normalised canvas radius for anatomical target (tightened from 0.10)
-export const CLINICAL_REACH_FAST_THRESHOLD  = 3000;  // ms → ARAT score 3
-export const CLINICAL_REACH_SLOW_THRESHOLD  = 6000;  // ms → ARAT score 2
-export const CLINICAL_REACH_PARTIAL_RATIO   = 0.50;  // 50% of target radius = partial (score 1)
-export const CLINICAL_REACH_COMP_THRESHOLD  = 15;    // trunk lean degrees → compensation detected
+export const CLINICAL_REACH_TARGET_RADIUS = 0.065; // normalised canvas radius for anatomical target (tightened from 0.10)
+export const CLINICAL_REACH_FAST_THRESHOLD = 3000;  // ms → ARAT score 3
+export const CLINICAL_REACH_SLOW_THRESHOLD = 6000;  // ms → ARAT score 2
+export const CLINICAL_REACH_PARTIAL_RATIO = 0.50;  // 50% of target radius = partial (score 1)
+export const CLINICAL_REACH_COMP_THRESHOLD = 15;    // trunk lean degrees → compensation detected
 export const CLINICAL_REACH_ZONES = ['mouth', 'top_head', 'behind_head'];
 
 // Track B — Test 2 (Object Transfer) thresholds
 export const CLINICAL_TRANSFER_DURATION_SEC = 60;    // BBT standard 60-second window
 export const CLINICAL_TRANSFER_ARAT_DIVISOR = 5;     // blocks per ARAT proxy point (0–3)
-export const CLINICAL_TRANSFER_PICK_RADIUS  = 0.065; // normalised pickup precision radius (tightened from 0.14)
+export const CLINICAL_TRANSFER_PICK_RADIUS = 0.065; // normalised pickup precision radius (tightened from 0.14)
 export const CLINICAL_TRANSFER_DWELL_PICK_MS = 280;  // dwell to pick a block
 export const CLINICAL_TRANSFER_DWELL_DROP_MS = 280;  // dwell to drop a block
 export const CLINICAL_TRANSFER_WALL_CLEAR_Y = 0.40;  // normalised Y barrier clearance threshold
 
 // Track B — Test 3 (Finger Spread & Pinch) thresholds
-export const CLINICAL_PINCH_DWELL_MS         = 600;  // required hold duration
-export const CLINICAL_PINCH_CLEAN_THRESHOLD  = 0.04; // normalised tip distance → score 3
-export const CLINICAL_PINCH_PARTIAL_THRESHOLD= 0.08; // normalised tip distance → score 2
-export const CLINICAL_PINCH_ATTEMPT_THRESHOLD= 0.15; // normalised tip distance → score 1
-export const CLINICAL_HAND_SPREAD_MIN        = 0.20; // min spread to count as full open
-export const CLINICAL_PINCH_FINGERS         = ['open', 'index', 'middle', 'ring', 'pinky']; // 5 poses total, max 15pts
-export const CLINICAL_PINCH_MAX_SCORE        = 15;   // 5 poses × 3 pts each
+export const CLINICAL_PINCH_DWELL_MS = 600;  // required hold duration
+export const CLINICAL_PINCH_CLEAN_THRESHOLD = 0.04; // normalised tip distance → score 3
+export const CLINICAL_PINCH_PARTIAL_THRESHOLD = 0.08; // normalised tip distance → score 2
+export const CLINICAL_PINCH_ATTEMPT_THRESHOLD = 0.15; // normalised tip distance → score 1
+export const CLINICAL_HAND_SPREAD_MIN = 0.20; // min spread to count as full open
+export const CLINICAL_PINCH_FINGERS = ['open', 'index', 'middle', 'ring', 'pinky']; // 5 poses total, max 15pts
+export const CLINICAL_PINCH_MAX_SCORE = 15;   // 5 poses × 3 pts each
 
 // Track B — Test 4 (Timed Reaction Strike) thresholds
-export const CLINICAL_REACTION_TRIALS        = 10;   // number of reaction targets
+export const CLINICAL_REACTION_TRIALS = 10;   // number of reaction targets
 export const CLINICAL_REACTION_TARGET_RADIUS = 0.052; // normalised canvas target size (tightened from 0.08)
-export const CLINICAL_REACTION_BEST_RT_MS    = 200;  // → normalised score 10
-export const CLINICAL_REACTION_WORST_RT_MS   = 1200; // → normalised score 0
+export const CLINICAL_REACTION_BEST_RT_MS = 200;  // → normalised score 10
+export const CLINICAL_REACTION_WORST_RT_MS = 1200; // → normalised score 0
 
 // Track B — Test 5 (ROM Sweep) thresholds (degrees)
-export const CLINICAL_ROM_SHOULDER_FULL      = 120;  // deg → score 3
-export const CLINICAL_ROM_SHOULDER_HALF      = 75;   // deg → score 2
-export const CLINICAL_ROM_SHOULDER_LOW       = 30;   // deg → score 1
-export const CLINICAL_ROM_ELBOW_FULL         = 140;  // deg → score 3
-export const CLINICAL_ROM_ELBOW_HALF         = 90;   // deg → score 2
-export const CLINICAL_ROM_ELBOW_LOW          = 45;   // deg → score 1
-export const CLINICAL_ROM_VERTICAL_FULL      = 65;   // deg → score 3
-export const CLINICAL_ROM_VERTICAL_HALF      = 40;   // deg → score 2
-export const CLINICAL_ROM_VERTICAL_LOW       = 15;   // deg → score 1
+export const CLINICAL_ROM_SHOULDER_FULL = 120;  // deg → score 3
+export const CLINICAL_ROM_SHOULDER_HALF = 75;   // deg → score 2
+export const CLINICAL_ROM_SHOULDER_LOW = 30;   // deg → score 1
+export const CLINICAL_ROM_ELBOW_FULL = 140;  // deg → score 3
+export const CLINICAL_ROM_ELBOW_HALF = 90;   // deg → score 2
+export const CLINICAL_ROM_ELBOW_LOW = 45;   // deg → score 1
+export const CLINICAL_ROM_VERTICAL_FULL = 65;   // deg → score 3
+export const CLINICAL_ROM_VERTICAL_HALF = 40;   // deg → score 2
+export const CLINICAL_ROM_VERTICAL_LOW = 15;   // deg → score 1
 
 // Track B — composite score weights (must sum to 1.0)
-export const CLINICAL_WEIGHT_GROSS           = 0.25;
-export const CLINICAL_WEIGHT_GRASP           = 0.20;
-export const CLINICAL_WEIGHT_PINCH           = 0.25;
-export const CLINICAL_WEIGHT_REACTION        = 0.15;
-export const CLINICAL_WEIGHT_ROM             = 0.15;
+export const CLINICAL_WEIGHT_GROSS = 0.25;
+export const CLINICAL_WEIGHT_GRASP = 0.20;
+export const CLINICAL_WEIGHT_PINCH = 0.25;
+export const CLINICAL_WEIGHT_REACTION = 0.15;
+export const CLINICAL_WEIGHT_ROM = 0.15;
 
 
 // ─── MCID (Minimal Clinically Important Difference) for frontend badges ───────
 // Source: Beebe & Lang (2009), van der Lee et al., Chen et al. for FMA
-export const CLINICAL_MCID_GROSS_SCORE         = 1;    // ARAT Gross: 1 pt
-export const CLINICAL_MCID_BLOCKS_TRANSFERRED  = 5.5;  // BBT: 5.5 blocks (Lang et al.)
-export const CLINICAL_MCID_PINCH_SCORE         = 1;    // ARAT Pinch: 1 pt
-export const CLINICAL_MCID_REACTION_SCORE      = 0.5;  // WMFT Proxy: 0.5 pts
-export const CLINICAL_MCID_ROM_SCORE           = 1;    // FMA Proximal: ~1 pt tier (~4°)
-export const CLINICAL_MCID_OVERALL_SCORE       = 5;    // Overall composite: 5 pts
+export const CLINICAL_MCID_GROSS_SCORE = 1;    // ARAT Gross: 1 pt
+export const CLINICAL_MCID_BLOCKS_TRANSFERRED = 5.5;  // BBT: 5.5 blocks (Lang et al.)
+export const CLINICAL_MCID_PINCH_SCORE = 1;    // ARAT Pinch: 1 pt
+export const CLINICAL_MCID_REACTION_SCORE = 0.5;  // WMFT Proxy: 0.5 pts
+export const CLINICAL_MCID_ROM_SCORE = 1;    // FMA Proximal: ~1 pt tier (~4°)
+export const CLINICAL_MCID_OVERALL_SCORE = 5;    // Overall composite: 5 pts

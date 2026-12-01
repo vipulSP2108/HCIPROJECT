@@ -22,14 +22,11 @@ import {
   CLINICAL_REACTION_TARGET_RADIUS,
   CLINICAL_REACTION_BEST_RT_MS,
   CLINICAL_REACTION_WORST_RT_MS,
-  CLINICAL_ROM_SHOULDER_FULL,
-  CLINICAL_ROM_ELBOW_FULL,
-  CLINICAL_ROM_VERTICAL_FULL,
 } from "../../../constants";
 
 import { CLINICAL_TESTS, S } from "../constants/clinicalTestBattery";
 import { playAudioFeedback } from "../utils/audioFeedback";
-import { ptDist, vecSub, vecAngle, clamp, validateRealWrist } from "../utils/vectorMath";
+import { ptDist, vecSub, vecAngle, clamp } from "../utils/vectorMath";
 import { KinematicTaskBuffer } from "../utils/kinematicsEngine";
 import {
   drawClinicalStageBackground,
@@ -42,7 +39,16 @@ import { drawTest1Zones } from "../tests/test1GrossReach";
 import { drawTest2Transfer } from "../tests/test2ObjectTransfer";
 import { drawTest3Pinch } from "../tests/test3Pinch";
 import { drawTest4Reaction } from "../tests/test4ReactionStrike";
-import { drawTest5ROM, drawRomPrecheckFramingHUD } from "../tests/test5RomSweep";
+import {
+  computeRomFrame,
+  createRomState,
+  updateRomState,
+  summarizeRom,
+  romPrecheck,
+  drawTest5ROM,
+  drawRomPrecheckFramingHUD,
+} from "../tests/test5RomSweep";
+import { createDisplayMapping, mapPoseToDisplay } from "../utils/displayMapping";
 
 import TopModesBar from "../components/TopModesBar";
 import SplitViewSidebar from "../components/SplitViewSidebar";
@@ -50,6 +56,9 @@ import BriefingScreen from "../components/BriefingScreen";
 import PrecheckScreen from "../components/PrecheckScreen";
 import ActiveStageOverlay from "../components/ActiveStageOverlay";
 import TestResultModal from "../components/TestResultModal";
+
+// Mean of a list of per-frame values, or null when nothing was measured.
+const meanOrNull = (arr) => (arr && arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null);
 
 export default function TestBatteryRunner({
   test,
@@ -177,43 +186,25 @@ export default function TestBatteryRunner({
   const t4TrialJerksRef = useRef([]);
   const t4KinematicsRef = useRef(new KinematicTaskBuffer(384));
 
-  // Test 5 refs
-  const t5PhaseRef = useRef("cw_straight");
-  const t5PeakVerticalRef = useRef(0);
-  const t5PeakShoulderRef = useRef(0);
-  const t5PeakElbowRef = useRef(0);
-  const t5HandTrailRef = useRef([]);
-  const t5AngleSectorsRef = useRef(new Set());
-  const t5KinematicsRef = useRef({
-    prevAngle: null,
-    cumulativeDeg: 0,
-    accuracySamples: [],
-    speedSamples: [],
-  });
-
-  // Test 5: Calibration State & Refs (Shoulder Reticle & Arm Span Reach)
+  // Test 5 (ROM) state. Measurements accumulate over the whole test window (never reset by phase).
+  const t5RomStateRef = useRef(createRomState());
+  const t5PrevFrameRef = useRef(null);
+  const t5PrecheckHoldRef = useRef(0);
+  const romPrecheckKeyRef = useRef("");
+  const [romPrecheckView, setRomPrecheckView] = useState({ ok: false, message: "Waiting for camera…", progress: 0 });
+  // Per-frame joint angles for the whole test (mean is reported for Transfer). null frames are not stored.
+  const angleAccRef = useRef({ shoulder: [], elbow: [] });
   const currentTestIdRef = useRef(test.id);
-  const [romCalibStep, setRomCalibStep] = useState(1);
-  const romCalibStepRef = useRef(1);
-  const [romCalibRadius, setRomCalibRadius] = useState(null);
-  const romCalibShoulderRef = useRef(null);
-  const romCalibRadiusRef = useRef(null);
-  const romStep1HoldRef = useRef(0);
-  const romStep2HoldRef = useRef(0);
-  const t5PrevValidWristRef = useRef(null);
 
   useEffect(() => {
     currentTestIdRef.current = test.id;
+    angleAccRef.current = { shoulder: [], elbow: [] };
     if (test.id === "test5_romSweep") {
       latestHandsRef.current = null;
-      t5PrevValidWristRef.current = null;
-      romCalibStepRef.current = 1;
-      setRomCalibStep(1);
-      romCalibShoulderRef.current = null;
-      romCalibRadiusRef.current = null;
-      setRomCalibRadius(null);
-      romStep1HoldRef.current = 0;
-      romStep2HoldRef.current = 0;
+      t5RomStateRef.current = createRomState();
+      t5PrevFrameRef.current = null;
+      t5PrecheckHoldRef.current = 0;
+      romPrecheckKeyRef.current = "";
     }
   }, [test.id, activeArm]);
 
@@ -420,13 +411,8 @@ export default function TestBatteryRunner({
     setT4LiveStats({ trialIdx: 0, lastRT: null, hits: 0, lastScore: null });
 
     // Reset Test 5
-    t5PhaseRef.current = "cw_straight";
-    t5PeakVerticalRef.current = 0;
-    t5PeakShoulderRef.current = 0;
-    t5PeakElbowRef.current = 0;
-    t5HandTrailRef.current = [];
-    t5AngleSectorsRef.current = new Set();
-    t5KinematicsRef.current = { prevAngle: null, cumulativeDeg: 0, accuracySamples: [], speedSamples: [] };
+    t5RomStateRef.current = createRomState();
+    t5PrevFrameRef.current = null;
   }, [test.id, test.duration]);
 
   // ── Fullscreen API Listener ──
@@ -499,39 +485,17 @@ export default function TestBatteryRunner({
     }
   };
 
-  // Clear ROM trail/sectors if active arm changes
+  // Clear ROM measurements if the active arm changes
   useEffect(() => {
-    t5HandTrailRef.current = [];
-    t5AngleSectorsRef.current = new Set();
-    t5KinematicsRef.current = { prevAngle: null, cumulativeDeg: 0, accuracySamples: [], speedSamples: [] };
+    t5RomStateRef.current = createRomState();
+    t5PrevFrameRef.current = null;
   }, [activeArm]);
 
   const handleStartFromPrecheck = () => {
+    if (!romPrecheckView.ok) return;
     playAudioFeedback("success");
-    t5HandTrailRef.current = [];
-    t5AngleSectorsRef.current = new Set();
-    t5KinematicsRef.current = { prevAngle: null, cumulativeDeg: 0, accuracySamples: [], speedSamples: [] };
-    t5PhaseRef.current = "cw_straight";
-    if (!romCalibShoulderRef.current) {
-      const w = canvasRef.current?.width || 640;
-      const h = canvasRef.current?.height || 480;
-      romCalibShoulderRef.current = { x: w * 0.5, y: h * 0.44 };
-    }
-    if (!romCalibRadiusRef.current) {
-      const w = canvasRef.current?.width || 640;
-      const h = canvasRef.current?.height || 480;
-      const boxW = w * 0.84;
-      const boxX = (w - boxW) / 2;
-      const gateW = 84;
-      const isLeft = String(activeArm).toLowerCase() === "left";
-      const gateX = isLeft ? (boxX + 14) : (boxX + boxW - gateW - 14);
-      const anchorSx = romCalibShoulderRef.current ? romCalibShoulderRef.current.x : w * 0.5;
-      const defaultR = Math.round(Math.abs(gateX + gateW / 2 - anchorSx)) || Math.round(Math.min(w, h) * 0.42);
-      romCalibRadiusRef.current = defaultR;
-      setRomCalibRadius(defaultR);
-    }
-    setRomCalibStep(3);
-    romCalibStepRef.current = 3;
+    t5RomStateRef.current = createRomState();
+    t5PrevFrameRef.current = null;
     setStep("countdown");
     setCountdown(3);
   };
@@ -543,10 +507,9 @@ export default function TestBatteryRunner({
       setStep("active");
       playAudioFeedback("success");
       testEndTimeRef.current = Date.now() + test.duration * 1000;
-      t5HandTrailRef.current = [];
-      t5AngleSectorsRef.current = new Set();
-      t5KinematicsRef.current = { prevAngle: null, cumulativeDeg: 0, accuracySamples: [], speedSamples: [] };
-      t5PhaseRef.current = "cw_straight";
+      t5RomStateRef.current = createRomState();
+      t5PrevFrameRef.current = null;
+      angleAccRef.current = { shoulder: [], elbow: [] };
 
       const nowTs = Date.now();
       if (test.id === "test1_grossReach") {
@@ -670,8 +633,8 @@ export default function TestBatteryRunner({
         peakVelocity,
         trajectorySmoothness: avgSmoothness,
         totalCorrectiveMovements,
-        elbowAngle_mean: Math.round(telemetryRef.current.elbow || 95),
-        shoulderAngle_mean: Math.round(telemetryRef.current.shoulder || 65),
+        elbowAngle_mean: meanOrNull(angleAccRef.current.elbow),
+        shoulderAngle_mean: meanOrNull(angleAccRef.current.shoulder),
         aratProxyScore: aratProxy,
         trials,
         score: finalScore,
@@ -780,73 +743,11 @@ export default function TestBatteryRunner({
         score: finalScore,
       };
     } else if (test.id === "test5_romSweep") {
-      const sh = Math.round(t5PeakShoulderRef.current);
-      const el = Math.round(t5PeakElbowRef.current);
-      const vt = Math.round(t5PeakVerticalRef.current);
-
-      const sectorsCount = t5AngleSectorsRef.current?.size || 0;
-      const coveragePct = Math.min(100, Math.round((sectorsCount / 60) * 100)); // 360° base
-
-      const kin = t5KinematicsRef.current;
-      const cumulativeDeg = Math.round(kin.cumulativeDeg || coveragePct * 3.6);
-      const lapsCompleted = Math.round((cumulativeDeg / 360) * 10) / 10;
-
-      const accSamples = kin.accuracySamples || [];
-      const pathSimilarityPct = accSamples.length
-        ? Math.round((accSamples.reduce((a, b) => a + b, 0) / accSamples.length) * 100)
-        : coveragePct >= 50
-        ? 85
-        : 60;
-
-      const spdSamples = kin.speedSamples || [];
-      const avgAngularSpeed = spdSamples.length
-        ? Math.round(spdSamples.reduce((a, b) => a + b, 0) / spdSamples.length)
-        : 45;
-      const peakAngularSpeed = spdSamples.length ? Math.round(Math.max(...spdSamples)) : 65;
-
-      let computedJerk = 0.14;
-      if (spdSamples.length >= 8) {
-        const meanSpd = spdSamples.reduce((a, b) => a + b, 0) / spdSamples.length;
-        const variance = spdSamples.reduce((a, b) => a + Math.pow(b - meanSpd, 2), 0) / spdSamples.length;
-        const stdDev = Math.sqrt(variance);
-        computedJerk = Math.round(Math.min(0.95, Math.max(0.04, stdDev / Math.max(1, meanSpd))) * 100) / 100;
-      }
-      const romSmoothness = clamp(parseFloat((1 / (1 + computedJerk * 4)).toFixed(2)), 0.1, 1.0);
-      let speedHesitations = 0;
-      for (let i = 1; i < spdSamples.length; i++) {
-        if (spdSamples[i] < spdSamples[i - 1] * 0.6) speedHesitations++;
-      }
-
-      const arcScore = coveragePct >= 95 ? 3 : coveragePct >= 75 ? 2 : coveragePct >= 50 ? 1 : 0;
-      const pathScore = pathSimilarityPct >= 85 ? 3 : pathSimilarityPct >= 70 ? 2 : pathSimilarityPct >= 50 ? 1 : 0;
-      const bioScore =
-        (sh >= CLINICAL_ROM_SHOULDER_FULL ? 1 : 0) +
-        (el >= CLINICAL_ROM_ELBOW_FULL ? 1 : 0) +
-        (vt >= CLINICAL_ROM_VERTICAL_FULL ? 1 : 0);
-      const lapBonus = cumulativeDeg >= 720 ? 2 : cumulativeDeg >= 360 ? 1 : 0;
-      const totalScore = Math.min(9, Math.max(0, arcScore + pathScore + bioScore + lapBonus));
-
+      // All values come from the measured frames. Anything not measured is null.
+      const rom = summarizeRom(t5RomStateRef.current, test.duration - (timeLeft ?? 0));
       resultObj = {
-        maxShoulderAbduction_deg: sh,
-        maxElbowExtension_deg: el,
-        maxVerticalAngle_deg: vt,
-        circleCoveragePct: coveragePct,
-        cumulativeDegreesSwept: cumulativeDeg,
-        lapsCompleted: lapsCompleted,
-        pathSimilarityPct: pathSimilarityPct,
-        avgAngularSpeed_deg_s: avgAngularSpeed,
-        avgVelocity: avgAngularSpeed,
-        peakVelocity: peakAngularSpeed,
-        arcScore,
-        pathScore,
-        bioScore,
-        lapBonus,
-        trajectoryJerk: computedJerk,
-        trajectorySmoothness: romSmoothness,
-        correctiveMovements: speedHesitations,
-        sweepDuration_ms: (test.duration - timeLeft) * 1000,
-        totalScore,
-        score: totalScore,
+        ...rom,
+        score: rom.totalScore,
       };
     }
 
@@ -877,33 +778,6 @@ export default function TestBatteryRunner({
       const remaining = Math.max(0, Math.ceil((testEndTimeRef.current - Date.now()) / 1000));
       setTimeLeft(remaining);
 
-      if (test.id === "test5_romSweep") {
-        const sixth = Math.floor(test.duration / 6);
-        const prevPhase = t5PhaseRef.current;
-        let newPhase = "cw_straight";
-        if (remaining <= sixth) {
-          newPhase = "ccw_folded";
-        } else if (remaining <= sixth * 2) {
-          newPhase = "ccw_slight_bend";
-        } else if (remaining <= sixth * 3) {
-          newPhase = "ccw_straight";
-        } else if (remaining <= sixth * 4) {
-          newPhase = "cw_folded";
-        } else if (remaining <= sixth * 5) {
-          newPhase = "cw_slight_bend";
-        } else {
-          newPhase = "cw_straight";
-        }
-        if (newPhase !== prevPhase) {
-          t5PhaseRef.current = newPhase;
-          t5AngleSectorsRef.current = new Set();
-          if (t5KinematicsRef.current) {
-            t5KinematicsRef.current.prevAngle = null;
-            t5KinematicsRef.current.cumulativeDeg = 0;
-          }
-          playAudioFeedback("tick");
-        }
-      }
 
       if (remaining <= 0) {
         clearInterval(interval);
@@ -984,6 +858,16 @@ export default function TestBatteryRunner({
 
       const pl = latestPoseRef.current;
       const hl = latestHandsRef.current;
+      // Landmarks as the user sees them: mirrored video, cropped to the container (object-fit: cover).
+      const videoEl = videoRef.current;
+      const poseMapping = createDisplayMapping({
+        cssW: w,
+        cssH: h,
+        videoW: videoEl?.videoWidth || 0,
+        videoH: videoEl?.videoHeight || 0,
+        mirror: true,
+      });
+      const plD = mapPoseToDisplay(pl, poseMapping);
 
       const isRight = String(activeArm).toLowerCase() === "right";
       const isLeft = !isRight;
@@ -1122,9 +1006,10 @@ export default function TestBatteryRunner({
         activeWrist = activeHandPoint;
       }
 
-      let shoulderAngle = 60,
-        elbowAngle = 100,
-        verticalAngle = 45,
+      // null = not measured in this frame. No defaults and no synthetic values.
+      let shoulderAngle = null,
+        elbowAngle = null,
+        verticalAngle = null,
         trunkLean = 0,
         compDetected = false;
       let postureOk = false;
@@ -1194,12 +1079,21 @@ export default function TestBatteryRunner({
             isRomDistOk = true;
           }
 
-          if (el && el.visibility > 0.3) {
-            shoulderAngle = Math.round(vecAngle(vecSub(otherSh, sh), vecSub(el, sh)));
-            verticalAngle = Math.round(vecAngle(vecSub(el, sh), { x: 0, y: 1 }));
-            if (wr && wr.visibility > 0.25) {
-              elbowAngle = Math.round(vecAngle(vecSub(sh, el), vecSub(wr, el)));
-            }
+          // Angles use display-space landmarks (mirror and crop corrected), so they are aspect-correct.
+          // shoulderAngle = abduction: upper arm vs trunk-down (shoulder→hip). 0 = hanging, 90 = horizontal, 180 = overhead.
+          // verticalAngle = elevation: upper arm vs image vertical. elbowAngle = interior elbow angle (180 = straight).
+          const dSh = plD?.[shIdx];
+          const dEl = plD?.[elIdx];
+          const dWr = plD?.[wristIdx];
+          const dHip = plD?.[hipIdx];
+          if (dSh && dEl && dSh.visibility > 0.5 && dEl.visibility > 0.5) {
+            const upperVec = vecSub(dEl, dSh);
+            const downVec = dHip && dHip.visibility > 0.5 ? vecSub(dHip, dSh) : { x: 0, y: 1 };
+            shoulderAngle = Math.round(vecAngle(upperVec, downVec));
+            verticalAngle = Math.round(vecAngle(upperVec, { x: 0, y: 1 }));
+          }
+          if (dSh && dEl && dWr && dEl.visibility > 0.5 && dWr.visibility > 0.5) {
+            elbowAngle = Math.round(vecAngle(vecSub(dSh, dEl), vecSub(dWr, dEl)));
           }
           if (hip && otherHip) {
             const midSh = { x: (sh.x + otherSh.x) / 2, y: (sh.y + otherSh.y) / 2 };
@@ -1209,23 +1103,6 @@ export default function TestBatteryRunner({
             compDetected = trunkLean > CLINICAL_REACH_COMP_THRESHOLD;
           }
         }
-      } else if (activeHandPoint) {
-        const shX = isRight ? 0.65 : 0.35;
-        const shY = 0.45;
-        const dx = activeHandPoint.x - shX;
-        const dy = activeHandPoint.y - shY;
-        shoulderAngle = clamp(Math.round(45 + Math.hypot(dx, dy) * 125), 20, 180);
-        elbowAngle = clamp(Math.round(90 + (activeHandPoint.y - 0.4) * 95), 30, 160);
-        verticalAngle = clamp(Math.round(Math.abs(dx) * 130), 10, 170);
-        trunkLean = 0;
-        postureOk = true;
-        isXOk = true;
-        isDistOk = true;
-        isTiltOk = true;
-        isRomDistOk = true;
-        romDistStatus = "perfect";
-        romDistMsg = "Interactive simulation active (Ready)";
-        isArmFramed = true;
       }
 
       livePostureRef.current = {
@@ -1243,6 +1120,15 @@ export default function TestBatteryRunner({
         trunkLean,
         compDetected,
       };
+
+      if (shoulderAngle != null) {
+        angleAccRef.current.shoulder.push(shoulderAngle);
+        if (angleAccRef.current.shoulder.length > 5000) angleAccRef.current.shoulder.shift();
+      }
+      if (elbowAngle != null) {
+        angleAccRef.current.elbow.push(elbowAngle);
+        if (angleAccRef.current.elbow.length > 5000) angleAccRef.current.elbow.shift();
+      }
 
       telemetryRef.current = {
         shoulder: shoulderAngle,
@@ -1294,120 +1180,20 @@ export default function TestBatteryRunner({
       if (step === "briefing") {
         drawCameraPostureFramingHUD(ctx, w, h, pl, livePostureRef.current, test.color);
       } else if (step === "precheck") {
-        const targetDotX = w * 0.5;
-        const targetDotY = h * 0.44;
-
-        const s11 = pl && pl[11] && pl[11].visibility > 0.25 ? pl[11] : null;
-        const s12 = pl && pl[12] && pl[12].visibility > 0.25 ? pl[12] : null;
-
-        if (romCalibStepRef.current === 1) {
-          let activeSh = null;
-          if (s11 && s12) {
-            activeSh = isLeft ? (s11.x < s12.x ? s11 : s12) : (s12.x > s11.x ? s12 : s11);
-          } else {
-            activeSh = isLeft ? s11 || s12 : s12 || s11;
-          }
-
-          let isShInTarget = false;
-          if (activeSh) {
-            const shX = activeSh.x * w;
-            const shY = activeSh.y * h;
-            const dSh = Math.hypot(shX - targetDotX, shY - targetDotY);
-            if (dSh < 56) {
-              isShInTarget = true;
-            }
-          } else if (usingMouseFallback) {
-            isShInTarget = true;
-          }
-
-          if (isShInTarget) {
-            romStep1HoldRef.current += dt;
-            if (romStep1HoldRef.current >= 1.0) {
-              const lockY = activeSh ? clamp(activeSh.y * h, h * 0.38, h * 0.5) : targetDotY;
-              romCalibShoulderRef.current = { x: targetDotX, y: lockY, normX: 0.5, normY: lockY / h };
-              romCalibStepRef.current = 2;
-              setRomCalibStep(2);
-              playAudioFeedback("success");
-            }
-          } else {
-            romStep1HoldRef.current = Math.max(0, romStep1HoldRef.current - dt * 1.5);
-          }
-        } else if (romCalibStepRef.current === 2) {
-          const anchorSx = romCalibShoulderRef.current ? romCalibShoulderRef.current.x : targetDotX;
-          const anchorSy = romCalibShoulderRef.current ? romCalibShoulderRef.current.y : targetDotY;
-
-          const boxW = w * 0.84;
-          const boxH = h * 0.86;
-          const boxX = (w - boxW) / 2;
-          const boxY = (h - boxH) / 2;
-
-          // Gate box placed right at camera boundary (outer border of big framing box)
-          const gateW = 84;
-          const gateH = 84;
-          const gateX = isLeft ? (boxX + 14) : (boxX + boxW - gateW - 14);
-          const gateY = clamp(anchorSy - gateH / 2, boxY + 20, boxY + boxH - gateH - 20);
-
-          const wr = validateRealWrist(pl, isRight, w, h);
-
-          // Extended arm constraint disabled (as requested: remove concept of extended arm)
-          const REQUIRE_EXTENDED_ARM = false;
-          const isArmStraight = REQUIRE_EXTENDED_ARM ? (usingMouseFallback || (elbowAngle >= 148)) : true;
-
-          // Wrist landmark completes calibration without requiring extended elbow
-          let isWrInGate = false;
-          if (wr) {
-            const wx = wr.x;
-            const wy = wr.y;
-            const isWrInsideGateRegion = (
-              (wx >= gateX - 25 && wx <= gateX + gateW + 25 && wy >= gateY - 30 && wy <= gateY + gateH + 30) ||
-              (isLeft ? (wx <= gateX + gateW + 20 && Math.abs(wy - (gateY + gateH / 2)) < 70) : (wx >= gateX - 20 && Math.abs(wy - (gateY + gateH / 2)) < 70))
-            );
-
-            if (isWrInsideGateRegion && isArmStraight) {
-              isWrInGate = true;
-            }
-          } else if (usingMouseFallback) {
-            isWrInGate = true;
-          }
-
-          if (isWrInGate) {
-            romStep2HoldRef.current += dt;
-            if (romStep2HoldRef.current >= 1.0) {
-              const curWrX = wr ? (wr.x <= 1 ? wr.x * w : wr.x) : (gateX + gateW / 2);
-              const curWrY = wr ? (wr.y <= 1 ? wr.y * h : wr.y) : (gateY + gateH / 2);
-              const measuredR = Math.round(Math.hypot(curWrX - anchorSx, curWrY - anchorSy));
-              // Respect user's real straight arm reach without capping away their arm length
-              const maxPossibleR = Math.round(Math.hypot(Math.max(anchorSx, w - anchorSx), Math.max(anchorSy, h - anchorSy)));
-              const clampedR = Math.max(80, Math.min(maxPossibleR - 10, measuredR));
-              romCalibRadiusRef.current = clampedR;
-              setRomCalibRadius(clampedR);
-              romCalibStepRef.current = 3;
-              setRomCalibStep(3);
-              playAudioFeedback("success");
-              setTimeout(() => {
-                setStep("countdown");
-                setCountdown(3);
-              }, 750);
-            }
-          } else {
-            romStep2HoldRef.current = Math.max(0, romStep2HoldRef.current - dt * 1.5);
-          }
+        // Framing + steady hold. No target is forced: the live shoulder is the pivot.
+        const pre = romPrecheck(plD, activeArm);
+        if (pre.ok) {
+          t5PrecheckHoldRef.current = Math.min(1.5, t5PrecheckHoldRef.current + dt);
+        } else {
+          t5PrecheckHoldRef.current = Math.max(0, t5PrecheckHoldRef.current - dt * 1.5);
         }
-
-        drawRomPrecheckFramingHUD(
-          ctx,
-          w,
-          h,
-          pl,
-          livePostureRef.current,
-          test.color,
-          activeArm,
-          romCalibStepRef.current,
-          romStep1HoldRef.current,
-          romStep2HoldRef.current,
-          romCalibShoulderRef.current,
-          romCalibRadiusRef.current
-        );
+        const progress = clamp(t5PrecheckHoldRef.current / 1.0, 0, 1);
+        drawRomPrecheckFramingHUD(ctx, w, h, pre, progress, test.color);
+        const key = `${pre.ok}|${pre.message}|${Math.round(progress * 10)}`;
+        if (key !== romPrecheckKeyRef.current) {
+          romPrecheckKeyRef.current = key;
+          setRomPrecheckView({ ok: pre.ok, message: pre.message, progress });
+        }
       }
 
       if (step === "active" && !isPaused) {
@@ -1895,55 +1681,11 @@ export default function TestBatteryRunner({
             test.color
           );
         } else if (test.id === "test5_romSweep") {
-          // Pure wrist tracking: ONLY strictly real wrist of active arm, zero prediction, zero hallucination
-          let pureWrist = null;
-          if (pl) {
-            pureWrist = validateRealWrist(pl, isRight, w, h, t5PrevValidWristRef.current);
-          } else if (usingMouseFallback) {
-            pureWrist = mouseCoordRef.current;
-          }
-
-          if (pureWrist) {
-            t5PrevValidWristRef.current = { x: pureWrist.x, y: pureWrist.y, time: Date.now() };
-          } else {
-            if (t5PrevValidWristRef.current && Date.now() - t5PrevValidWristRef.current.time > 150) {
-              t5PrevValidWristRef.current = null;
-            }
-          }
-
-          const ph = t5PhaseRef.current;
-          if (verticalAngle > t5PeakVerticalRef.current) {
-            t5PeakVerticalRef.current = verticalAngle;
-          }
-          if (shoulderAngle > t5PeakShoulderRef.current) {
-            t5PeakShoulderRef.current = shoulderAngle;
-          }
-          if (elbowAngle > t5PeakElbowRef.current) {
-            t5PeakElbowRef.current = elbowAngle;
-          }
-
-          drawTest5ROM(
-            ctx,
-            w,
-            h,
-            ph,
-            shoulderAngle,
-            elbowAngle,
-            verticalAngle,
-            t5PeakShoulderRef.current,
-            t5PeakElbowRef.current,
-            t5PeakVerticalRef.current,
-            test.color,
-            pl,
-            activeArm,
-            t5HandTrailRef.current,
-            t5AngleSectorsRef.current,
-            t5KinematicsRef.current,
-            dt,
-            romCalibShoulderRef.current,
-            romCalibRadiusRef.current,
-            pureWrist
-          );
+          // Measure this frame from the selected arm's landmarks, then fold it into the test state.
+          const frame = computeRomFrame(plD, activeArm, t5PrevFrameRef.current);
+          t5PrevFrameRef.current = frame.valid ? frame : null;
+          updateRomState(t5RomStateRef.current, frame, Date.now() / 1000);
+          drawTest5ROM(ctx, w, h, frame, t5RomStateRef.current, test.color);
         }
       }
 
@@ -1986,15 +1728,10 @@ export default function TestBatteryRunner({
       {/* ── PHASE: ROM SWEEP PRECHECK ── */}
       {step === "precheck" && (
         <PrecheckScreen
-          romCalibStep={romCalibStep}
           activeArm={activeArm}
           onChangeActiveArm={onChangeActiveArm}
+          view={romPrecheckView}
           onStart={handleStartFromPrecheck}
-          onStartTest={handleStartFromPrecheck}
-          onSkip={handleStartFromPrecheck}
-          romCalibShoulderRef={romCalibShoulderRef}
-          romCalibRadius={romCalibRadius}
-          romCalibRadiusRef={romCalibRadiusRef}
         />
       )}
 
@@ -2030,7 +1767,6 @@ export default function TestBatteryRunner({
             activeArm={activeArm}
             t1ZoneIdx={t1ZoneIdxRef.current}
             t3PoseIdx={t3PoseIdxRef.current}
-            t5Phase={t5PhaseRef.current}
             telemetry={telemetry}
             timeLeft={timeLeft}
             isLowTime={isLowTime}
@@ -2088,7 +1824,6 @@ export default function TestBatteryRunner({
               t2Misses={t2LiveStats.misses}
               t4LiveStats={t4LiveStats}
               t3PoseIdx={t3PoseIdxRef.current}
-              t5Phase={t5PhaseRef.current}
               isDrawerOpen={isDrawerOpen}
               setIsDrawerOpen={setIsDrawerOpen}
               onFinalize={() => finalizeCurrentTestRef.current?.()}

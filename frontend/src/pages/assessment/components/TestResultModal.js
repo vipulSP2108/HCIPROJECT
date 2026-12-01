@@ -90,7 +90,7 @@ export default function TestResultModal({
                       1. MOUTH REACH
                     </span>
                     <span style={{ color: m.score === 3 ? "#34d399" : m.score > 0 ? "#fbbf24" : "#f87171", fontWeight: 900, fontSize: "1.1rem" }}>
-                      {m.score ?? 0} / 3 pts
+                      {m.score ?? "—"} / 3 pts
                     </span>
                   </div>
                   <div>
@@ -98,7 +98,7 @@ export default function TestResultModal({
                       2. TOP OF HEAD
                     </span>
                     <span style={{ color: t.score === 3 ? "#34d399" : t.score > 0 ? "#fbbf24" : "#f87171", fontWeight: 900, fontSize: "1.1rem" }}>
-                      {t.score ?? 0} / 3 pts
+                      {t.score ?? "—"} / 3 pts
                     </span>
                   </div>
                   <div>
@@ -106,7 +106,7 @@ export default function TestResultModal({
                       3. BEHIND HEAD
                     </span>
                     <span style={{ color: b.score === 3 ? "#34d399" : b.score > 0 ? "#fbbf24" : "#f87171", fontWeight: 900, fontSize: "1.1rem" }}>
-                      {b.score ?? 0} / 3 pts
+                      {b.score ?? "—"} / 3 pts
                     </span>
                   </div>
                 </div>
@@ -124,12 +124,12 @@ export default function TestResultModal({
                 >
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>COMPLETION TIME</span>
-                    <div style={{ color: "#38bdf8", fontWeight: 800 }}>{currentResult.avgCompletionTime_ms ?? 0} ms</div>
+                    <div style={{ color: "#38bdf8", fontWeight: 800 }}>{currentResult.avgCompletionTime_ms ?? "—"} ms</div>
                   </div>
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>HAND VELOCITY</span>
                     <div style={{ color: "#fbbf24", fontWeight: 800 }}>
-                      {currentResult.avgVelocity ?? 0} u/s <span style={{ fontSize: "0.7rem", color: "#64748b" }}>(Peak: {currentResult.peakVelocity ?? 0})</span>
+                      {currentResult.avgVelocity ?? "—"} u/s <span style={{ fontSize: "0.7rem", color: "#64748b" }}>(Peak: {currentResult.peakVelocity ?? "—"})</span>
                     </div>
                   </div>
                   <div>
@@ -141,7 +141,7 @@ export default function TestResultModal({
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>CORRECTIVE MOVEMENTS</span>
                     <div style={{ color: (currentResult.totalCorrectiveMovements || 0) === 0 ? "#34d399" : "#fbbf24", fontWeight: 800 }}>
-                      {currentResult.totalCorrectiveMovements ?? 0} submovements
+                      {currentResult.totalCorrectiveMovements ?? "—"} submovements
                     </div>
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export default function TestResultModal({
               BLOCKS TRANSFERRED (+1.0 ea)
             </span>
             <span style={{ color: "#fbbf24", fontWeight: 900, fontSize: "1.15rem" }}>
-              {currentResult.blocksTransferred ?? 0} blocks
+              {currentResult.blocksTransferred ?? "—"} blocks
             </span>
           </div>
           <div>
@@ -189,7 +189,7 @@ export default function TestResultModal({
               TRANSPORT TIME (ONSET-TO-OFFSET)
             </span>
             <span style={{ color: "#38bdf8", fontWeight: 900, fontSize: "0.95rem" }}>
-              {currentResult.avgCompletionTime_ms ?? 0} ms
+              {currentResult.avgCompletionTime_ms ?? "—"} ms
             </span>
           </div>
           <div>
@@ -197,7 +197,7 @@ export default function TestResultModal({
               HAND VELOCITY
             </span>
             <span style={{ color: "#fbbf24", fontWeight: 900, fontSize: "0.95rem" }}>
-              {currentResult.avgVelocity ?? 0} u/s <span style={{ fontSize: "0.7rem", color: "#64748b" }}>(Peak: {currentResult.peakVelocity ?? 0})</span>
+              {currentResult.avgVelocity ?? "—"} u/s <span style={{ fontSize: "0.7rem", color: "#64748b" }}>(Peak: {currentResult.peakVelocity ?? "—"})</span>
             </span>
           </div>
           <div>
@@ -213,7 +213,7 @@ export default function TestResultModal({
               CORRECTIVE ADJUSTMENTS
             </span>
             <span style={{ color: (currentResult.totalCorrectiveMovements || 0) === 0 ? "#34d399" : "#fbbf24", fontWeight: 900, fontSize: "0.95rem" }}>
-              {currentResult.totalCorrectiveMovements ?? 0} adjustments
+              {currentResult.totalCorrectiveMovements ?? "—"} adjustments
             </span>
           </div>
           <div style={{ gridColumn: "span 2", borderTop: "1px solid rgba(245, 158, 11, 0.2)", paddingTop: "6px" }}>
@@ -221,7 +221,7 @@ export default function TestResultModal({
               FINAL SCORE (UNCAPPED)
             </span>
             <span style={{ color: "#34d399", fontWeight: 900, fontSize: "1.15rem" }}>
-              {currentResult.score ?? 0} pts
+              {currentResult.score ?? "—"} pts
             </span>
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function TestResultModal({
                 >
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>CLOSURE TIME</span>
-                    <div style={{ color: "#38bdf8", fontWeight: 800 }}>{currentResult.avgCompletionTime_ms ?? 0} ms</div>
+                    <div style={{ color: "#38bdf8", fontWeight: 800 }}>{currentResult.avgCompletionTime_ms ?? "—"} ms</div>
                   </div>
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>PINCH SMOOTHNESS</span>
@@ -294,12 +294,12 @@ export default function TestResultModal({
                   </div>
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>PINCH VELOCITY</span>
-                    <div style={{ color: "#fbbf24", fontWeight: 800 }}>{currentResult.avgVelocity ?? 0} u/s</div>
+                    <div style={{ color: "#fbbf24", fontWeight: 800 }}>{currentResult.avgVelocity ?? "—"} u/s</div>
                   </div>
                   <div>
                     <span style={{ color: "#94a3b8", fontSize: "0.68rem", fontWeight: 700 }}>CORRECTIVE ADJUSTMENTS</span>
                     <div style={{ color: (currentResult.totalCorrectiveMovements || 0) === 0 ? "#34d399" : "#fbbf24", fontWeight: 800 }}>
-                      {currentResult.totalCorrectiveMovements ?? 0} adjustments
+                      {currentResult.totalCorrectiveMovements ?? "—"} adjustments
                     </div>
                   </div>
                 </div>
@@ -331,7 +331,7 @@ export default function TestResultModal({
               AVG REACTION TIME
             </span>
             <span style={{ color: "#38bdf8", fontWeight: 900, fontSize: "1.15rem" }}>
-              {currentResult.avgReactionTime_ms ?? 0} ms
+              {currentResult.avgReactionTime_ms ?? "—"} ms
             </span>
           </div>
           <div>
@@ -339,7 +339,7 @@ export default function TestResultModal({
               MOVEMENT COMPLETION TIME
             </span>
             <span style={{ color: "#34d399", fontWeight: 900, fontSize: "1.15rem" }}>
-              {currentResult.avgCompletionTime_ms ?? currentResult.avgReactionTime_ms ?? 0} ms
+              {currentResult.avgCompletionTime_ms ?? currentResult.avgReactionTime_ms ?? "—"} ms
             </span>
           </div>
           <div>
@@ -347,7 +347,7 @@ export default function TestResultModal({
               HAND VELOCITY
             </span>
             <span style={{ color: "#fbbf24", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.avgVelocity ?? 0} u/s <span style={{ fontSize: "0.7rem", color: "#64748b" }}>(Peak: {currentResult.peakVelocity ?? 0})</span>
+              {currentResult.avgVelocity ?? "—"} u/s <span style={{ fontSize: "0.7rem", color: "#64748b" }}>(Peak: {currentResult.peakVelocity ?? "—"})</span>
             </span>
           </div>
           <div>
@@ -363,7 +363,7 @@ export default function TestResultModal({
               CORRECTIVE SUBMOVEMENTS
             </span>
             <span style={{ color: (currentResult.totalCorrectiveMovements || 0) === 0 ? "#34d399" : "#fbbf24", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.totalCorrectiveMovements ?? 0} corrections
+              {currentResult.totalCorrectiveMovements ?? "—"} corrections
             </span>
           </div>
           <div>
@@ -371,7 +371,7 @@ export default function TestResultModal({
               SUCCESSFUL REACHES
             </span>
             <span style={{ color: "#38bdf8", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.trials?.filter((t) => t.hit).length ?? 0} / {currentResult.trials?.length ?? 10} hits
+              {currentResult.trials?.filter((t) => t.hit).length ?? "—"} / {currentResult.trials?.length ?? 10} hits
             </span>
           </div>
           {currentResult.trials && currentResult.trials.length > 0 && (
@@ -394,7 +394,7 @@ export default function TestResultModal({
                     }}
                     title={t.hit ? `Hit in ${t.reactionTime_ms}ms (MT: ${t.completionTime_ms ?? t.reactionTime_ms}ms, ${t.correctiveMovements || 0} corrections)` : "Missed"}
                   >
-                    #{i + 1}: {t.hit ? `+${t.score ?? 1.0}` : "0"}
+                    #{i + 1}: {t.hit ? `+${t.score ?? "—"}` : "0"}
                   </div>
                 ))}
               </div>
@@ -403,89 +403,59 @@ export default function TestResultModal({
         </div>
       )}
 
-      {test.id === "test5_romSweep" && (
-        <div
-          style={{
-            background: "rgba(16, 185, 129, 0.08)",
-            border: "1px solid rgba(16, 185, 129, 0.3)",
-            borderRadius: "14px",
-            padding: "12px 20px",
-            marginBottom: "1.25rem",
-            width: "100%",
-            maxWidth: "480px",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "10px",
-            textAlign: "left",
-            fontSize: "0.85rem",
-          }}
-        >
+      {test.id === "test5_romSweep" && (() => {
+        // Every value is a measurement from the test. "—" means it was not measured.
+        const v = (x, suffix = "") => (x == null ? "—" : `${x}${suffix}`);
+        const cell = (label, value, color) => (
           <div>
-            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>
-              CIRCLE COVERAGE (360° BASE)
-            </span>
-            <span style={{ color: "#34d399", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.circleCoveragePct ?? 100}%
-            </span>
+            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>{label}</span>
+            <span style={{ color, fontWeight: 900, fontSize: "1.05rem" }}>{value}</span>
           </div>
-          <div>
-            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>
-              CONTINUOUS ROTATION
-            </span>
-            <span style={{ color: "#38bdf8", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.cumulativeDegreesSwept ?? 360}° ({currentResult.lapsCompleted ?? 1.0} Laps)
-            </span>
+        );
+        return (
+          <div
+            style={{
+              background: "rgba(16, 185, 129, 0.08)",
+              border: "1px solid rgba(16, 185, 129, 0.3)",
+              borderRadius: "14px",
+              padding: "12px 20px",
+              marginBottom: "1.25rem",
+              width: "100%",
+              maxWidth: "480px",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "10px",
+              textAlign: "left",
+              fontSize: "0.85rem",
+            }}
+          >
+            {cell("DIRECTION COVERAGE", v(currentResult.sectorCoveragePct, "%"), "#34d399")}
+            {cell("MAX ABDUCTION (vs trunk)", v(currentResult.maxShoulderAbduction_deg, "°"), "#38bdf8")}
+            {cell("MAX ELEVATION", v(currentResult.maxVerticalAngle_deg, "°"), "#c084fc")}
+            {cell("MAX ELBOW (180° = straight)", v(currentResult.maxElbowExtension_deg, "°"), "#a78bfa")}
+            {cell("MAX REACH (of arm length)", v(currentResult.maxReachRatio != null ? Math.round(currentResult.maxReachRatio * 100) : null, "%"), "#fbbf24")}
+            {cell("SPEED (mean / peak)", v(currentResult.avgAngularSpeed_deg_s, "°/s") + " / " + v(currentResult.peakAngularSpeed_deg_s, "°/s"), "#fbbf24")}
+            {cell("TRACKING QUALITY", v(currentResult.validFrameFraction != null ? Math.round(currentResult.validFrameFraction * 100) : null, "%"), currentResult.lowQuality ? "#f87171" : "#34d399")}
+            {cell("SWEEP SMOOTHNESS", currentResult.trajectorySmoothness != null ? `${Math.round(currentResult.trajectorySmoothness * 100)}%` : "—", "#34d399")}
+            {currentResult.lowQuality && (
+              <div
+                style={{
+                  gridColumn: "span 2",
+                  background: "rgba(248, 113, 113, 0.15)",
+                  borderRadius: "8px",
+                  padding: "4px 10px",
+                  textAlign: "center",
+                  color: "#fca5a5",
+                  fontWeight: 800,
+                  fontSize: "0.78rem",
+                }}
+              >
+                Low tracking quality: the arm was not in frame for enough of the test. Treat these values with caution.
+              </div>
+            )}
           </div>
-          <div>
-            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>
-              PATH ACCURACY
-            </span>
-            <span style={{ color: "#c084fc", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.pathSimilarityPct ?? 90}% Match
-            </span>
-          </div>
-          <div>
-            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>
-              ROTATIONAL SPEED & JERK
-            </span>
-            <span style={{ color: "#fbbf24", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.avgAngularSpeed_deg_s ?? 45}°/s · {currentResult.trajectoryJerk ?? 0.14} jerk
-            </span>
-          </div>
-          <div>
-            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>
-              SWEEP SMOOTHNESS
-            </span>
-            <span style={{ color: "#34d399", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.trajectorySmoothness != null ? `${Math.round(currentResult.trajectorySmoothness * 100)}%` : "—"}
-            </span>
-          </div>
-          <div>
-            <span style={{ color: "#94a3b8", display: "block", fontSize: "0.72rem", fontWeight: 700 }}>
-              CORRECTIVE HESITATIONS
-            </span>
-            <span style={{ color: (currentResult.correctiveMovements || 0) === 0 ? "#34d399" : "#fbbf24", fontWeight: 900, fontSize: "1.05rem" }}>
-              {currentResult.correctiveMovements ?? 0} pauses
-            </span>
-          </div>
-          {currentResult.lapBonus > 0 && (
-            <div
-              style={{
-                gridColumn: "span 2",
-                background: "rgba(16, 185, 129, 0.2)",
-                borderRadius: "8px",
-                padding: "4px 10px",
-                textAlign: "center",
-                color: "#6ee7b7",
-                fontWeight: 800,
-                fontSize: "0.78rem",
-              }}
-            >
-              🌟 Lap 2 Bonus Awarded (+{currentResult.lapBonus} pt) for exceeding 360°!
-            </div>
-          )}
-        </div>
-      )}
+        );
+      })()}
 
       <div
         style={{

@@ -26,6 +26,7 @@ const PINCH_PARTIAL_DWELL_MS    = 400;
 const REACTION_BEST_RT_MS       = 200;
 const REACTION_WORST_RT_MS      = 1200;
 const REACTION_TRIALS           = 10;
+const REACTION_TIME_FLOOR       = 0.5;   // a hit is never worth less than 50% of its points (games paradigm)
 
 const ROM_SHOULDER_THRESHOLDS   = { full: 120, half: 75, low: 30 };  // degrees
 const ROM_ELBOW_THRESHOLDS      = { full: 140, half: 90, low: 45 };
@@ -46,7 +47,9 @@ exports.MCID = MCID;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
+// Missing values stay missing. Number(null) is 0, so null and '' must be handled first.
 const safeNum = (v, fallback = null) => {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return fallback;
   const n = Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
@@ -283,18 +286,19 @@ const computeReactionMetrics = (test4) => {
   const smooth    = avgJerk !== null ? clamp(1 / (1 + avgJerk), 0, 1) : null;
 
   const avgRT     = mean(rts);
-  // Normalise RT: BEST_RT -> 10, WORST_RT -> 0, linear
-  const rtNorm    = avgRT !== null
-    ? clamp(10 * (1 - (avgRT - REACTION_BEST_RT_MS) / (REACTION_WORST_RT_MS - REACTION_BEST_RT_MS)), 0, 10)
-    : null;
+  const hitRate   = trials.length > 0 ? hits.length / trials.length : 0;
 
-  // Final reaction score accounts for both RT quality AND hit rate
-  const hitRate = trials.length > 0 ? hits.length / trials.length : 0;
-  const reactionScore = safeNum(test4.reactionScore, safeNum(test4.score, null)) !== null
-    ? safeNum(test4.reactionScore, safeNum(test4.score, null))
-    : rtNorm !== null
-    ? Math.round(rtNorm * hitRate * 10) / 10
-    : null;
+  // Per trial, as in the games: a miss scores 0. A hit scores 10 x time factor, where the time factor
+  // runs from 1 at REACTION_BEST_RT_MS down to REACTION_TIME_FLOOR at REACTION_WORST_RT_MS.
+  // A hit that was slow still earns points, but never less than the floor. The score is the mean over
+  // recorded trials (0–10). The client-side reactionScore is ignored: the server computes it from the trials.
+  const trialPoints = trials.map((t) => {
+    if (!t.hit) return 0;
+    const rt = safeNum(t.reactionTime_ms);
+    const z = rt === null ? 0 : clamp((REACTION_WORST_RT_MS - rt) / (REACTION_WORST_RT_MS - REACTION_BEST_RT_MS), 0, 1);
+    return 10 * (REACTION_TIME_FLOOR + (1 - REACTION_TIME_FLOOR) * z);
+  });
+  const reactionScore = trialPoints.length ? Math.round((trialPoints.reduce((a, b) => a + b, 0) / trialPoints.length) * 10) / 10 : null;
 
   return {
     reaction_avgRT_ms:             avgRT,
@@ -324,28 +328,29 @@ const computeROMMetrics = (test5) => {
   if (!test5 || [test5.maxShoulderAbduction_deg, test5.maxElbowExtension_deg, test5.maxVerticalAngle_deg]
       .every((v) => v == null)) return {};
 
-  const shoulderScore  = scoreByThresholds(safeNum(test5.maxShoulderAbduction_deg), ROM_SHOULDER_THRESHOLDS);
-  const elbowScore     = scoreByThresholds(safeNum(test5.maxElbowExtension_deg),    ROM_ELBOW_THRESHOLDS);
-  const verticalScore  = scoreByThresholds(safeNum(test5.maxVerticalAngle_deg),     ROM_VERTICAL_THRESHOLDS);
-  const bioTotal       = shoulderScore + elbowScore + verticalScore;
-  const total          = test5.totalScore != null ? safeNum(test5.totalScore) : bioTotal;
+  const band = (v, t) => (v == null ? null : scoreByThresholds(v, t));
+  const bands = [
+    band(safeNum(test5.maxShoulderAbduction_deg), ROM_SHOULDER_THRESHOLDS),
+    band(safeNum(test5.maxElbowExtension_deg), ROM_ELBOW_THRESHOLDS),
+    band(safeNum(test5.maxVerticalAngle_deg), ROM_VERTICAL_THRESHOLDS),
+  ];
+  // The score needs all three maxima. A partial sweep is reported but not scored.
+  const total = bands.every((v) => v !== null) ? bands.reduce((a, b) => a + b, 0) : null;
 
   return {
-    rom_maxShoulderAbduction: safeNum(test5.maxShoulderAbduction_deg),
-    rom_maxElbowExtension:    safeNum(test5.maxElbowExtension_deg),
-    rom_maxVerticalAngle:     safeNum(test5.maxVerticalAngle_deg),
-    rom_circleCoveragePct:    safeNum(test5.circleCoveragePct),
-    rom_cumulativeDeg:        safeNum(test5.cumulativeDegreesSwept),
-    rom_lapsCompleted:        safeNum(test5.lapsCompleted),
-    rom_pathSimilarityPct:    safeNum(test5.pathSimilarityPct),
-    rom_avgAngularSpeed:      safeNum(test5.avgAngularSpeed_deg_s),
-    rom_avgVelocity:          safeNum(test5.avgVelocity, safeNum(test5.avgAngularSpeed_deg_s)),
-    rom_peakVelocity:         safeNum(test5.peakVelocity),
-    rom_trajectoryJerk:       safeNum(test5.trajectoryJerk),
-    rom_trajectorySmoothness: safeNum(test5.trajectorySmoothness, safeNum(test5.trajectoryJerk) != null ? clamp(1 / (1 + safeNum(test5.trajectoryJerk) * 4), 0, 1) : null),
-    rom_correctiveMovements:  safeNum(test5.correctiveMovements, 0),
-    rom_sweepDuration_ms:     safeNum(test5.sweepDuration_ms),
-    rom_totalScore:           total,
+    rom_maxShoulderAbduction:  safeNum(test5.maxShoulderAbduction_deg),
+    rom_maxElbowExtension:     safeNum(test5.maxElbowExtension_deg),
+    rom_maxVerticalAngle:      safeNum(test5.maxVerticalAngle_deg),
+    rom_sectorCoveragePct:     safeNum(test5.sectorCoveragePct),
+    rom_maxReachRatio:         safeNum(test5.maxReachRatio),
+    rom_validFrameFraction:    safeNum(test5.validFrameFraction),
+    rom_lowQuality:            test5.lowQuality == null ? null : (test5.lowQuality ? 1 : 0),
+    rom_avgAngularSpeed:       safeNum(test5.avgAngularSpeed_deg_s),
+    rom_peakAngularSpeed:      safeNum(test5.peakAngularSpeed_deg_s),
+    rom_trajectorySmoothness:  safeNum(test5.trajectorySmoothness),
+    rom_speedDips:             safeNum(test5.speedDips),
+    rom_sweepDuration_ms:      safeNum(test5.sweepDuration_ms),
+    rom_totalScore:            total,
   };
 };
 

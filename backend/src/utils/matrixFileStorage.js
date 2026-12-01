@@ -97,17 +97,18 @@ function buildJsonMatrixReport(user, assessment, clinicalSession) {
         continuousReactionScore: `${t4.score ?? 0} pts`,
       },
       "Test 5 - Active ROM Sweep": {
-        fmaProximalScore: `${t5.totalScore ?? 0} / 9 pts`,
-        sweepMode: "Natural Active Coronal Reach",
-        circleCoveragePct: `${t5.circleCoveragePct ?? 100}% (360° Base)`,
-        continuousDegreesSwept: `${t5.cumulativeDegreesSwept ?? 360}° (${t5.lapsCompleted ?? 1.0} Laps)`,
-        pathRadialSimilarity: `${t5.pathSimilarityPct ?? 90}% Match`,
-        avgRotationalSpeed: `${t5.avgAngularSpeed_deg_s ?? 45}°/s`,
-        peakAngularSpeed: `${t5.peakVelocity ?? 65}°/s`,
-        trajectorySmoothness_pct: `${Math.round((t5.trajectorySmoothness || 0.85) * 100)}%`,
-        correctiveHesitations: t5.correctiveMovements ?? 0,
-        shoulderAbduction_deg: `${t5.maxShoulderAbduction_deg ?? 0}°`,
-        verticalAngle_deg: `${t5.maxVerticalAngle_deg ?? 0}°`,
+        fmaProximalScore: t5.totalScore ?? null,
+        maxShoulderAbduction_deg: t5.maxShoulderAbduction_deg ?? null,
+        maxElbowExtension_deg: t5.maxElbowExtension_deg ?? null,
+        maxVerticalAngle_deg: t5.maxVerticalAngle_deg ?? null,
+        directionCoveragePct: t5.sectorCoveragePct ?? null,
+        maxReachRatio: t5.maxReachRatio ?? null,
+        trackingQualityPct: t5.validFrameFraction != null ? Math.round(t5.validFrameFraction * 100) : null,
+        lowQuality: typeof t5.lowQuality === "boolean" ? t5.lowQuality : null,
+        avgAngularSpeed_deg_s: t5.avgAngularSpeed_deg_s ?? null,
+        peakAngularSpeed_deg_s: t5.peakAngularSpeed_deg_s ?? null,
+        trajectorySmoothness_pct: t5.trajectorySmoothness != null ? Math.round(t5.trajectorySmoothness * 100) : null,
+        speedDips: t5.speedDips ?? null,
       },
     },
     granularTrialDatasets: {
@@ -116,17 +117,17 @@ function buildJsonMatrixReport(user, assessment, clinicalSession) {
       test3_pinch_attempts: t3.pinchAttempts || [],
       test4_reactionStrike_trials: t4.trials || [],
       test5_romSweep_summary: {
-        maxShoulder: t5.maxShoulderAbduction_deg,
-        maxElbow: t5.maxElbowExtension_deg,
-        maxVertical: t5.maxVerticalAngle_deg,
-        coveragePct: t5.circleCoveragePct,
-        cumulativeDeg: t5.cumulativeDegreesSwept,
-        laps: t5.lapsCompleted,
-        pathSimilarity: t5.pathSimilarityPct,
-        avgAngularSpeed: t5.avgAngularSpeed_deg_s,
-        jerk: t5.trajectoryJerk,
-        smoothness: t5.trajectorySmoothness,
-        hesitations: t5.correctiveMovements,
+        maxShoulder: t5.maxShoulderAbduction_deg ?? null,
+        maxElbow: t5.maxElbowExtension_deg ?? null,
+        maxVertical: t5.maxVerticalAngle_deg ?? null,
+        directionCoveragePct: t5.sectorCoveragePct ?? null,
+        maxReachRatio: t5.maxReachRatio ?? null,
+        validFrameFraction: t5.validFrameFraction ?? null,
+        lowQuality: t5.lowQuality ?? null,
+        avgAngularSpeed: t5.avgAngularSpeed_deg_s ?? null,
+        peakAngularSpeed: t5.peakAngularSpeed_deg_s ?? null,
+        smoothness: t5.trajectorySmoothness ?? null,
+        speedDips: t5.speedDips ?? null,
       },
     },
     metricDefinitionsGlossary: {
@@ -274,15 +275,16 @@ function buildCsvFromReport(report) {
   rows.push(["--- TEST 5: ACTIVE ROM CORONAL SWEEP (KINEMATIC SUMMARY) ---"]);
   rows.push(["Metric", "Value"]);
   const t5s = report.granularTrialDatasets?.test5_romSweep_summary || {};
-  rows.push(["Active Coronal Coverage", `${t5s.coveragePct ?? 0}%`]);
-  rows.push(["Cumulative Degrees Swept", `${t5s.cumulativeDeg ?? 0}°`]);
-  rows.push(["Laps Completed", `${t5s.laps ?? 0}`]);
-  rows.push(["Path Radial Similarity", `${t5s.pathSimilarity ?? 0}%`]);
-  rows.push(["Avg Angular Velocity", `${t5s.avgAngularSpeed ?? 0}°/s`]);
-  rows.push(["Trajectory Smoothness", `${t5s.smoothness ?? 0}`]);
-  rows.push(["Corrective Hesitations", `${t5s.hesitations ?? 0}`]);
-  rows.push(["Max Shoulder Abduction", `${t5s.maxShoulder ?? 0}°`]);
-  rows.push(["Max Vertical Reach", `${t5s.maxVertical ?? 0}°`]);
+  const dash = (v, suffix = "") => (v == null ? "—" : `${v}${suffix}`);
+  rows.push(["Direction Coverage (around shoulder)", dash(t5s.directionCoveragePct, "%")]);
+  rows.push(["Max Abduction (vs trunk)", dash(t5s.maxShoulder, "°")]);
+  rows.push(["Max Elevation", dash(t5s.maxVertical, "°")]);
+  rows.push(["Max Elbow (180 = straight)", dash(t5s.maxElbow, "°")]);
+  rows.push(["Max Reach Ratio", dash(t5s.maxReachRatio)]);
+  rows.push(["Tracking Valid Frames", dash(t5s.validFrameFraction != null ? Math.round(t5s.validFrameFraction * 100) : null, "%")]);
+  rows.push(["Low Quality Flag", dash(t5s.lowQuality)]);
+  rows.push(["Avg Angular Speed", dash(t5s.avgAngularSpeed, "°/s")]);
+  rows.push(["Smoothness", dash(t5s.smoothness)]);
 
   return rows
     .map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(","))

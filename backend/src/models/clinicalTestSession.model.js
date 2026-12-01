@@ -153,7 +153,15 @@ const clinicalTestSessionSchema = new mongoose.Schema({
     trajectorySmoothness:      { type: Number },
     correctiveMovements:       { type: Number },
     sweepDuration_ms:          { type: Number },
-    totalScore:                { type: Number },  // 0–9
+    totalScore:                { type: Number },  // 0–9 (recomputed on the server from the maxima)
+    // Current ROM measurement (test5RomSweep.js). Older records may only have the legacy fields above.
+    sectorCoveragePct:         { type: Number },
+    maxReachRatio:             { type: Number },
+    validFrameFraction:        { type: Number },
+    lowQuality:                { type: Boolean },
+    peakAngularSpeed_deg_s:    { type: Number },
+    speedDips:                 { type: Number },
+    scoreBreakdown:            { type: mongoose.Schema.Types.Mixed },
   },
 
 }, { timestamps: true });

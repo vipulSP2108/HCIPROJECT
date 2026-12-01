@@ -172,7 +172,7 @@ export default function ClinicalSummaryScreen({
                       <span className="font-bold text-sm text-gray-900 dark:text-white">{t.title}</span>
                     </div>
                     <span className="text-sm font-black" style={{ color: t.color }}>
-                      {res?.score ?? 0}{t.maxScore ? ` / ${t.maxScore}` : ""} pts
+                      {res?.score ?? "—"}{t.maxScore ? ` / ${t.maxScore}` : ""} pts
                     </span>
                   </div>
 
@@ -187,25 +187,25 @@ export default function ClinicalSummaryScreen({
                           </b>
                         </span>
                       ))}
-                      <span>Time: <b className="text-sky-500 font-bold">{res.avgCompletionTime_ms ?? 0}ms</b></span>
-                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? 0} u/s</b></span>
+                      <span>Time: <b className="text-sky-500 font-bold">{res.avgCompletionTime_ms ?? "—"}ms</b></span>
+                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? "—"} u/s</b></span>
                       <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
-                      <span>Corrections: <b className="text-emerald-500 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
+                      <span>Corrections: <b className="text-emerald-500 font-bold">{res.totalCorrectiveMovements ?? "—"}</b></span>
                     </div>
                   )}
 
                   {/* Test 2 Details */}
                   {t.id === "test2_objectTransfer" && res && (
                     <div className="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap gap-x-3 gap-y-1 font-medium pl-8">
-                      <span>Transfers: <b className="text-emerald-500 font-bold">{res.blocksTransferred ?? 0} blocks</b></span>
-                      <span>Collisions: <b className={res.missCount ? "text-rose-500 font-bold" : "text-emerald-500 font-bold"}>{res.missCount ?? 0} {res.missCount ? `(-${(res.missCount * 0.1).toFixed(1)} pts)` : ""}</b></span>
-                      <span>First Transfer: <b className="text-sky-500 font-bold">{res.firstTransferLatency_sec ?? 0}s</b></span>
-                      <span>Steady State: <b className="text-emerald-500 font-bold">{res.steadyStateAvgDuration_sec ?? 0}s</b></span>
-                      <span>Fatigue: <b className="text-purple-400 font-bold">{res.fatigueIndex ?? 1.0}</b></span>
-                      <span>Transport Time: <b className="text-sky-500 font-bold">{res.avgCompletionTime_ms ?? 0}ms</b></span>
-                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? 0} u/s</b></span>
+                      <span>Transfers: <b className="text-emerald-500 font-bold">{res.blocksTransferred ?? "—"} blocks</b></span>
+                      <span>Collisions: <b className={res.missCount ? "text-rose-500 font-bold" : "text-emerald-500 font-bold"}>{res.missCount ?? "—"} {res.missCount ? `(-${(res.missCount * 0.1).toFixed(1)} pts)` : ""}</b></span>
+                      <span>First Transfer: <b className="text-sky-500 font-bold">{res.firstTransferLatency_sec ?? "—"}s</b></span>
+                      <span>Steady State: <b className="text-emerald-500 font-bold">{res.steadyStateAvgDuration_sec ?? "—"}s</b></span>
+                      <span>Fatigue: <b className="text-purple-400 font-bold">{res.fatigueIndex ?? "—"}</b></span>
+                      <span>Transport Time: <b className="text-sky-500 font-bold">{res.avgCompletionTime_ms ?? "—"}ms</b></span>
+                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? "—"} u/s</b></span>
                       <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
-                      <span>Corrections: <b className="text-emerald-500 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
+                      <span>Corrections: <b className="text-emerald-500 font-bold">{res.totalCorrectiveMovements ?? "—"}</b></span>
                     </div>
                   )}
 
@@ -218,36 +218,35 @@ export default function ClinicalSummaryScreen({
                           {pa.finger}: <b className={pa.score >= 3 ? "text-emerald-500 font-bold" : "text-amber-500 font-bold"}>{pa.score} pts</b>
                         </span>
                       ))}
-                      <span>Touch Latency: <b className="text-sky-500 font-bold">{res.avgTimeToTouch_ms ?? 0}ms</b></span>
+                      <span>Touch Latency: <b className="text-sky-500 font-bold">{res.avgTimeToTouch_ms ?? "—"}ms</b></span>
                       {res.totalSpeedBonus ? (
                         <span>Speed Bonus: <b className="text-emerald-500 font-bold">+{res.totalSpeedBonus} pts</b></span>
                       ) : null}
                       <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
-                      <span>Corrections: <b className="text-sky-400 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
+                      <span>Corrections: <b className="text-sky-400 font-bold">{res.totalCorrectiveMovements ?? "—"}</b></span>
                     </div>
                   )}
 
                   {/* Test 4 Details */}
                   {t.id === "test4_reactionStrike" && res && (
                     <div className="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap gap-x-3 gap-y-1 font-medium pl-8">
-                      <span>Score: <b className="text-amber-500 font-bold">{res.score ?? 0} pts</b></span>
-                      <span>Reaches: <b className="text-emerald-500 font-bold">{res.trials?.filter(t => t.hit).length ?? 0}/{res.trials?.length ?? 10} hits</b></span>
-                      <span>Reaction: <b className="text-sky-500 font-bold">{res.avgReactionTime_ms ?? 0} ms</b></span>
-                      <span>Move Time: <b className="text-emerald-500 font-bold">{res.avgCompletionTime_ms ?? 0} ms</b></span>
-                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? 0} u/s</b></span>
+                      <span>Score: <b className="text-amber-500 font-bold">{res.score ?? "—"} pts</b></span>
+                      <span>Reaches: <b className="text-emerald-500 font-bold">{res.trials?.filter(t => t.hit).length ?? "—"}/{res.trials?.length ?? 10} hits</b></span>
+                      <span>Reaction: <b className="text-sky-500 font-bold">{res.avgReactionTime_ms ?? "—"} ms</b></span>
+                      <span>Move Time: <b className="text-emerald-500 font-bold">{res.avgCompletionTime_ms ?? "—"} ms</b></span>
+                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgVelocity ?? "—"} u/s</b></span>
                       <span>Smooth: <b className="text-purple-400 font-bold">{Math.round((res.smoothnessScore || 0) * 100)}%</b></span>
-                      <span>Corrections: <b className="text-sky-400 font-bold">{res.totalCorrectiveMovements ?? 0}</b></span>
+                      <span>Corrections: <b className="text-sky-400 font-bold">{res.totalCorrectiveMovements ?? "—"}</b></span>
                     </div>
                   )}
 
                   {/* Test 5 Details */}
                   {t.id === "test5_romSweep" && res && (
                     <div className="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap gap-x-3 gap-y-1 font-medium pl-8">
-                      <span>Coverage: <b className="text-emerald-500 font-bold">{res.circleCoveragePct ?? 100}%</b></span>
-                      <span>Total: <b className="text-sky-500 font-bold">{res.cumulativeDegreesSwept ?? 360}°</b> ({res.lapsCompleted ?? 1.0} Laps)</span>
-                      <span>Speed: <b className="text-amber-500 font-bold">{res.avgAngularSpeed_deg_s ?? 45}°/s</b></span>
-                      <span>Smooth: <b className="text-purple-400 font-bold">{res.trajectorySmoothness != null ? `${Math.round(res.trajectorySmoothness * 100)}%` : "—"}</b></span>
-                      <span>Hesitations: <b className="text-sky-400 font-bold">{res.correctiveMovements ?? 0}</b></span>
+                      <span>Direction coverage: <b className="text-emerald-500 font-bold">{res.sectorCoveragePct != null ? `${res.sectorCoveragePct}%` : "—"}</b></span>
+                      <span>Abduction: <b className="text-sky-500 font-bold">{res.maxShoulderAbduction_deg != null ? `${res.maxShoulderAbduction_deg}°` : "—"}</b></span>
+                      <span>Elevation: <b className="text-purple-400 font-bold">{res.maxVerticalAngle_deg != null ? `${res.maxVerticalAngle_deg}°` : "—"}</b></span>
+                      <span>Tracking: <b className={`font-bold ${res.lowQuality ? "text-red-400" : "text-emerald-500"}`}>{res.validFrameFraction != null ? `${Math.round(res.validFrameFraction * 100)}%` : "—"}</b></span>
                     </div>
                   )}
                 </div>

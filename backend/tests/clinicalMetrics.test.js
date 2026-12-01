@@ -108,3 +108,59 @@ test('a skipped test (payload with only nulls) produces no score, not a zero', (
   assert.equal(m.clinical_testsCompleted, 0);
   assert.equal(m.clinical_overallScore, null);
 });
+
+// ── Reaction: per-trial scoring with the games' time factor (tier + floor) ──────
+
+test('reaction: a miss scores 0, a fast hit scores 10, a slow hit keeps the floor (5)', () => {
+  const fast = computeClinicalMetrics({ test4_reactionStrike: { trials: [{ hit: true, reactionTime_ms: 150 }] } });
+  assert.equal(fast.reaction_reactionScore, 10); // at or below the best RT: full points
+  const slow = computeClinicalMetrics({ test4_reactionStrike: { trials: [{ hit: true, reactionTime_ms: 1500 }] } });
+  assert.equal(slow.reaction_reactionScore, 5); // past the worst RT: floor = 50% of 10
+  const miss = computeClinicalMetrics({ test4_reactionStrike: { trials: [{ hit: false }] } });
+  assert.equal(miss.reaction_reactionScore, 0);
+});
+
+test('reaction: the server computes the score and ignores a client-supplied reactionScore', () => {
+  const m = computeClinicalMetrics({
+    test4_reactionStrike: { reactionScore: 9.9, trials: [{ hit: true, reactionTime_ms: 1200 }, { hit: false }] },
+  });
+  // trial 1: worst RT → floor 5; trial 2: miss 0 → mean 2.5
+  assert.equal(m.reaction_reactionScore, 2.5);
+});
+
+test('reaction: hit-rate and time combine as a mean over recorded trials', () => {
+  const trials = [
+    { hit: true, reactionTime_ms: 200 },  // 10
+    { hit: true, reactionTime_ms: 700 },  // z = (1200-700)/1000 = 0.5 → 10 × (0.5 + 0.25) = 7.5
+    { hit: false },                       // 0
+    { hit: false },                       // 0
+  ];
+  const m = computeClinicalMetrics({ test4_reactionStrike: { trials } });
+  assert.equal(m.reaction_reactionScore, 4.4); // (10 + 7.5) / 4 = 4.375 → rounded to 1 dp
+});
+
+// ── ROM: scored from the maxima on the server; partial sweeps reported but not scored ──
+
+test('ROM: total is the sum of the three bands, computed on the server', () => {
+  const m = computeClinicalMetrics({
+    test5_romSweep: { maxShoulderAbduction_deg: 130, maxElbowExtension_deg: 150, maxVerticalAngle_deg: 70, totalScore: 1 },
+  });
+  assert.equal(m.rom_totalScore, 9); // client totalScore (1) is ignored
+});
+
+test('ROM: a partial sweep (one maximum missing) is reported but not scored', () => {
+  const m = computeClinicalMetrics({
+    test5_romSweep: { maxShoulderAbduction_deg: 130, maxElbowExtension_deg: 150, maxVerticalAngle_deg: null, sectorCoveragePct: 40 },
+  });
+  assert.equal(m.rom_totalScore, null);
+  assert.equal(m.rom_maxShoulderAbduction, 130);
+  assert.equal(m.rom_sectorCoveragePct, 40);
+});
+
+test('ROM: tracking quality is carried through as a measurement', () => {
+  const m = computeClinicalMetrics({
+    test5_romSweep: { maxShoulderAbduction_deg: 90, maxElbowExtension_deg: 90, maxVerticalAngle_deg: 90, validFrameFraction: 0.31, lowQuality: true },
+  });
+  assert.equal(m.rom_validFrameFraction, 0.31);
+  assert.equal(m.rom_lowQuality, 1);
+});
